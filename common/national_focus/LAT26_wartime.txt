@@ -1,0 +1,284 @@
+# Each tree imports the two common roots and their descendants.
+shared_focus = {
+	id = LAT26_broadcast
+	icon = GFX_focus_generic_radio_communication
+	x = 2
+	y = 0
+	cost = 1
+	available = {
+		LAT26_internal_war = yes
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	ai_will_do = { factor = 1 }
+	completion_reward = {
+		add_stability = 0.03
+		add_political_power = 15
+	}
+}
+
+shared_focus = {
+	id = LAT26_aid_stations
+	icon = GFX_goal_generic_consumer_goods
+	x = 1
+	y = 1
+	cost = 1
+	prerequisite = { focus = LAT26_broadcast }
+	available = {
+		LAT26_internal_war = yes
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	ai_will_do = { factor = 1 }
+	completion_reward = {
+		add_stability = 0.04
+		if = {
+			limit = { has_global_flag = LAT26_shelters_ready }
+			add_stability = 0.04
+			custom_effect_tooltip = LAT26_aid_tt
+			hidden_effect = {
+				add_to_variable = { LAT26_cash = 20 }
+				clamp_variable = { var = LAT26_cash max = 9999 }
+			}
+		}
+	}
+}
+
+shared_focus = {
+	id = LAT26_notes
+	icon = GFX_goal_generic_trade
+	x = 3
+	y = 1
+	cost = 1
+	prerequisite = { focus = LAT26_broadcast }
+	available = {
+		LAT26_internal_war = yes
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	ai_will_do = { factor = 1 }
+	completion_reward = {
+		custom_effect_tooltip = LAT26_notes_tt
+		hidden_effect = {
+			add_to_variable = { LAT26_cash = 60 }
+			clamp_variable = { var = LAT26_cash max = 9999 }
+		}
+		add_stability = -0.02
+	}
+}
+
+shared_focus = {
+	id = LAT26_muster
+	icon = GFX_goal_generic_allies_build_infantry
+	x = 10
+	y = 0
+	cost = 1
+	available = {
+		LAT26_internal_war = yes
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	ai_will_do = { factor = 1 }
+	completion_reward = {
+		add_manpower = 900
+		add_equipment_to_stockpile = { type = LAT26_rifle_kit amount = 120 }
+		if = {
+			limit = { has_global_flag = LAT26_rosters_ready }
+			add_manpower = 900
+			add_equipment_to_stockpile = { type = LAT26_rifle_kit amount = 120 }
+		}
+	}
+}
+
+shared_focus = {
+	id = LAT26_dig_in
+	icon = GFX_goal_generic_defence
+	x = 9
+	y = 1
+	cost = 1
+	prerequisite = { focus = LAT26_muster }
+	mutually_exclusive = { focus = LAT26_mobile_columns }
+	available = {
+		LAT26_internal_war = yes
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	ai_will_do = { factor = 1 }
+	completion_reward = {
+		add_timed_idea = { idea = LAT26_district_defence days = 28 }
+	}
+}
+
+shared_focus = {
+	id = LAT26_mobile_columns
+	icon = GFX_goal_generic_army_motorized
+	x = 11
+	y = 1
+	cost = 1
+	prerequisite = { focus = LAT26_muster }
+	mutually_exclusive = { focus = LAT26_dig_in }
+	available = {
+		LAT26_internal_war = yes
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	ai_will_do = { factor = 1 }
+	completion_reward = {
+		add_timed_idea = { idea = LAT26_light_columns days = 28 }
+		add_fuel = 3000
+	}
+}
+
+focus_tree = {
+	id = LAT26_riga_war
+	country = { factor = 0 }
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = LAT26_daugava_bridges }
+	shared_focus = LAT26_broadcast
+	shared_focus = LAT26_muster
+
+	focus = {
+		id = LAT26_daugava_bridges
+		icon = GFX_goal_generic_fortify_city
+		x = 6
+		y = 0
+		cost = 1
+		available = {
+			LAT26_internal_war = yes
+			controls_state = 808
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			808 = { add_building_construction = { type = bunker level = 1 province = 9340 instant_build = yes } }
+			add_command_power = 15
+		}
+	}
+
+	focus = {
+		id = LAT26_tram_depots
+		icon = GFX_goal_generic_production2
+		x = 6
+		y = 1
+		cost = 1
+		prerequisite = { focus = LAT26_daugava_bridges }
+		available = {
+			LAT26_internal_war = yes
+			controls_state = 808
+			LAT26_afford_40 = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			LAT26_pay_40 = yes
+			add_equipment_to_stockpile = { type = LAT26_logistics_truck amount = 60 }
+			add_equipment_to_stockpile = { type = LAT26_wheeled_ifv amount = 12 }
+		}
+	}
+}
+
+focus_tree = {
+	id = LAT26_liepaja_war
+	country = { factor = 0 }
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = LAT26_freeport_stores }
+	shared_focus = LAT26_broadcast
+	shared_focus = LAT26_muster
+
+	focus = {
+		id = LAT26_freeport_stores
+		icon = GFX_goal_generic_occupy_states_coastal
+		x = 6
+		y = 0
+		cost = 1
+		available = {
+			LAT26_internal_war = yes
+			controls_state = 1082
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_fuel = 6000
+			add_equipment_to_stockpile = { type = LAT26_logistics_truck amount = 45 }
+		}
+	}
+
+	focus = {
+		id = LAT26_karosta_nights
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 6
+		y = 1
+		cost = 1
+		prerequisite = { focus = LAT26_freeport_stores }
+		available = {
+			LAT26_internal_war = yes
+			controls_state = 1082
+			LAT26_afford_40 = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			LAT26_pay_40 = yes
+			add_equipment_to_stockpile = { type = LAT26_wheeled_ifv amount = 24 }
+			army_experience = 10
+		}
+	}
+}
+
+focus_tree = {
+	id = LAT26_daugavpils_war
+	country = { factor = 0 }
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = LAT26_fortress_stores }
+	shared_focus = LAT26_broadcast
+	shared_focus = LAT26_muster
+
+	focus = {
+		id = LAT26_fortress_stores
+		icon = GFX_goal_generic_occupy_states_ongoing_war
+		x = 6
+		y = 0
+		cost = 1
+		available = {
+			LAT26_internal_war = yes
+			controls_state = 1083
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 6 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = LAT26_rifle_kit amount = 260 }
+			add_manpower = 600
+		}
+	}
+
+	focus = {
+		id = LAT26_rail_workshops
+		icon = GFX_focus_generic_reinforcing_the_supply_network
+		x = 6
+		y = 1
+		cost = 1
+		prerequisite = { focus = LAT26_fortress_stores }
+		available = {
+			LAT26_internal_war = yes
+			controls_state = 1083
+			LAT26_afford_40 = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			LAT26_pay_40 = yes
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 }
+			add_equipment_to_stockpile = { type = LAT26_logistics_truck amount = 65 }
+			add_fuel = 3000
+		}
+	}
+}

@@ -3,3 +3,11 @@ LAT26_before_vote = {
 	NOT = { has_global_flag = LAT26_split }
 	date < 2026.3.26
 }
+
+# The eastern government is a dynamic country outside the native revolt.
+LAT26_internal_war = {
+	original_tag = LAT
+	has_global_flag = LAT26_split
+	any_enemy_country = { original_tag = LAT }
+	NOT = { has_country_flag = LAT26_recognition }
+}

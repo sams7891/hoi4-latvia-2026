@@ -234,4 +234,105 @@ focus_tree = {
 			add_political_power = 120
 		}
 	}
+
+	# Optional emergency measures do not count towards ratifying the compact.
+	focus = {
+		id = LAT26_crisis_council
+		icon = GFX_focus_generic_radio_communication
+		x = 14
+		y = 1
+		cost = 1
+		prerequisite = { focus = LAT26_hearing }
+		available = { LAT26_before_vote = yes }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_political_power = 25
+			add_command_power = 10
+		}
+	}
+
+	focus = {
+		id = LAT26_order_martial_law
+		icon = GFX_focus_LAT_suspend_constitution_of_latvia
+		x = 12
+		y = 2
+		cost = 1
+		prerequisite = { focus = LAT26_crisis_council }
+		mutually_exclusive = { focus = LAT26_civil_authority }
+		available = { LAT26_before_vote = yes }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 3 }
+		completion_reward = {
+			add_timed_idea = { idea = LAT26_martial_law days = 90 }
+			add_command_power = 25
+			add_stability = -0.05
+			custom_effect_tooltip = LAT26_deadline_tt
+		}
+	}
+
+	focus = {
+		id = LAT26_civil_authority
+		icon = GFX_goal_generic_national_unity
+		x = 16
+		y = 2
+		cost = 1
+		prerequisite = { focus = LAT26_crisis_council }
+		mutually_exclusive = { focus = LAT26_order_martial_law }
+		available = { LAT26_before_vote = yes }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			add_stability = 0.06
+			add_war_support = -0.03
+			custom_effect_tooltip = LAT26_deadline_tt
+		}
+	}
+
+	focus = {
+		id = LAT26_reserve_lists
+		icon = GFX_focus_LAT_aizsargi
+		x = 12
+		y = 3
+		cost = 1
+		prerequisite = { focus = LAT26_order_martial_law }
+		available = {
+			LAT26_before_vote = yes
+			LAT26_afford_40 = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			LAT26_pay_40 = yes
+			army_experience = 10
+			set_global_flag = LAT26_rosters_ready
+			custom_effect_tooltip = LAT26_rosters_tt
+		}
+	}
+
+	focus = {
+		id = LAT26_stock_shelters
+		icon = GFX_focus_DEN_civilian_preparations
+		x = 16
+		y = 3
+		cost = 1
+		prerequisite = { focus = LAT26_civil_authority }
+		available = {
+			LAT26_before_vote = yes
+			LAT26_afford_40 = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 4 }
+		completion_reward = {
+			LAT26_pay_40 = yes
+			add_stability = 0.02
+			set_global_flag = LAT26_shelters_ready
+			custom_effect_tooltip = LAT26_shelters_tt
+		}
+	}
 }

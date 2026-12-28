@@ -94,5 +94,9 @@ LAT26_start_war = {
 	LAT26_forecast = yes
 	event_target:LAT26_west = { LAT26_forecast = yes }
 	event_target:LAT26_east = { LAT26_forecast = yes }
+	# Assign trees after both breakaways exist so no side copies another city's orders.
+	load_focus_tree = LAT26_riga_war
+	event_target:LAT26_west = { load_focus_tree = LAT26_liepaja_war }
+	event_target:LAT26_east = { load_focus_tree = LAT26_daugavpils_war }
 	log = "LAT26: [ROOT.GetName] faces [LAT26_west.GetName] and [LAT26_east.GetName]"
 }

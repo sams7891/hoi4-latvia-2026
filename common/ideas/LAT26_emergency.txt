@@ -1,0 +1,34 @@
+ideas = {
+	country = {
+		LAT26_martial_law = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.10
+				command_power_gain_mult = 0.25
+			}
+		}
+
+		LAT26_district_defence = {
+			picture = generic_reserve_divisions
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.08
+				dig_in_speed_factor = 0.30
+			}
+		}
+
+		LAT26_light_columns = {
+			picture = generic_volunteer_expedition_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.20
+				command_power_gain_mult = 0.25
+			}
+		}
+	}
+}

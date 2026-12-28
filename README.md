@@ -4,7 +4,12 @@ A single-player, English-language Hearts of Iron IV scenario for the 1.20.2 seri
 
 ## Playing the opening
 
-Open the national focus tree and take **A Hearing in the Saeima**. Follow the countdown in Decisions. One uninterrupted run fits the hearing and five more two-week projects. Ratifying the whole compact takes 175 days. The calendar event fires after 84 days even if you ignore the tree or accelerate focus progress.
+Open the national focus tree and take **A Hearing in the Saeima**. Follow the countdown in Decisions. After the hearing, you have ten weeks to divide between two-week projects and one-week emergency orders. Ratifying the whole compact takes 175 days. The calendar event fires after 84 days even if you ignore the tree or accelerate focus progress.
+
+On the right, **Convene the Crisis Council** opens two mutually exclusive routes. Each takes three weeks including the council and the final EUR 40M preparation. Districts keep their supplies and records when the country splits, so the preparation benefits all three commands.
+
+- **Order Martial Law** grants 25 command power and costs five points of stability. For 90 days it raises war support and command power gain. **Issue Reserve Call-up Lists** doubles the wartime guard muster to 1,800 reservists and 240 rifle kits.
+- **Keep the Mayors in Charge** grants six points of stability and costs three points of war support. **Stock Municipal Shelters** gives two more points of stability. Opening aid stations during the war then grants eight points of stability and EUR 20M.
 
 | Command | Starting territory | Project that helps it |
 | --- | --- | --- |
@@ -13,6 +18,18 @@ Open the national focus tree and take **A Hearing in the Saeima**. Follow the co
 | Daugavpils Workers’ Congress | Daugavpils and Latgale | Daugavpils Training Guarantee adds 3,500 reservists and 500 rifle kits. |
 
 Choose a side in **Three orders for the same train**. The fighting begins as the window opens. Pause before deciding. The AI stays with Rīga. Each side relies on territorial battalions and wheeled infantry fighting vehicles.
+
+## Wartime focuses
+
+Each command gets eight one-week options while fighting another Latvian government. Keep local radio on air to open aid stations or issue emergency notes worth EUR 60M. Muster the local guard to choose between four weeks of stronger district defence or lower supply consumption and faster command power gain.
+
+The centre branch requires control of your city. The first order is free and the follow-up costs EUR 40M.
+
+| City | First week | Follow-up |
+| --- | --- | --- |
+| Rīga | Guard the Daugava bridges for a fort and 15 command power | Reopen tram depots for 60 trucks and 12 IFVs |
+| Liepāja | Unlock free port stores for 6,000 fuel and 45 trucks | Pay the Karosta night shift for 24 IFVs and 10 army experience |
+| Daugavpils | Open the fortress armoury for 600 reservists and 260 rifle kits | Restart locomotive works for eight trains, 65 trucks and 3,000 fuel |
 
 ## Money and international support
 
@@ -59,19 +76,23 @@ For another Steam library, supply `--game "path to Hearts of Iron IV"` to both s
 - `interface/LAT26_treasury.gui`, `common/scripted_guis/` and `common/scripted_localisation/` provide the counter, ledger and membership labels. The finance and diplomacy scripts live alongside the crisis scripts in `common/`.
 - `localisation/english/` supplies the English text. The mod reuses game icons, generic portraits, flags and a period bookmark illustration. Custom modern artwork, faction flags, portraits and unit models are absent.
 - `tools/LAT26_prepare.py` generates local copies of building positions, background country files, dated state overrides, script enums, title styles and inactive WWII identifiers. Those generated files are excluded from Git. The inactive IDs satisfy references in vanilla characters, ideas and interface conditions.
-- `tools/LAT26_check.py` checks the province partition, script braces, localisation, sprite references, focus prices, membership lists, timing and player handover references. With `--history "$hoi\history_dump"` it also checks the February through April snapshots from a fresh `-debug -hands_off` run.
+- `tools/LAT26_check.py` checks the province partition, script braces, localisation, sprite references, focus prices, membership lists, timing and player handover references. With `--history "$hoi\history_dump"` it also checks the February through April snapshots from a fresh `-debug -hands_off` run. Let it run to 1 May to check wartime focus completions for all three commands.
 
 ## Test results
 
 An unattended HOI4 1.20.2.1 run recorded 32 NATO members and six CSTO members at startup. The February snapshot showed all eight Latvian states and ground forces in each of 108 other active countries. Latvia received EUR 20M in EU transfers in February and March. The AI used the EU, NATO, CSTO and AUKUS decisions.
 
-The split began at noon on 26 March. After Latvia completed the clinics and Karosta projects in March, EUR 146M remained. Rīga received EUR 48M and each other side received EUR 49M. The April snapshot showed three mutually hostile commands with six formations apiece and no EU transfers. These balances vary with the projects selected.
+In a run with the emergency branches, Latvia retained civilian authority and stocked shelters. The split began at noon on 26 March. The April snapshot showed three mutually hostile commands with six formations apiece, EUR 12M each before monthly settlement and no EU transfers. On 2 April all three completed their first city order. By 14 May all six city projects had been completed.
+
+In a second run with temporary AI priorities, the cabinet convened the council on 21 January, activated Martial Law on 28 January and issued reserve lists on 2 March. The split still occurred at noon on 26 March.
 
 HOI4 reported internal trade influence and army theatre assertions during the split. An earlier run also reported a front assignment assertion. The simulation continued. The interactive ledger, tag switching, countdown display, visual placement of buildings and postwar recognition still need manual verification.
 
 ## Manual test
 
 Launch with `-debug` and the mod enabled. Start as Latvia, verify the city map labels and inspect the focus and decision screens. Before unpausing, click the EUR 300M counter. Check for EU, NATO and JEF membership and close the ledger. Buy a motor pool for EUR 60M and check that EUR 240M remains. Save just before the March vote and try each option from the same save. Check the controlled side, its capital, cash balance and two enemies. For a quick handover test, enter `event lat26.3 LAT` in a fresh campaign. Review `logs/error.log` and `logs/game.log` in the HOI4 documents folder.
+
+Save after convening the council to try both emergency routes. Check the martial law spirit in Politics and the wartime muster or aid station reward in the focus tree. Confirm that losing the city cancels an active city order and that peace closes the wartime options.
 
 ## Inspiration
 
