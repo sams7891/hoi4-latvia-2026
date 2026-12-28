@@ -11,3 +11,9 @@ LAT26_internal_war = {
 	any_enemy_country = { original_tag = LAT }
 	NOT = { has_country_flag = LAT26_recognition }
 }
+
+LAT26_reconstruction = {
+	original_tag = LAT
+	has_global_flag = LAT26_peace
+	has_country_flag = LAT26_united
+}

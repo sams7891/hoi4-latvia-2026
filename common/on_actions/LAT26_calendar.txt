@@ -29,7 +29,15 @@ on_actions = {
 			}
 		}
 	}
-	# HOI4 already scopes this hook to each country.
+	# Check the three claimants after the peace conference has settled.
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { original_tag = LAT has_global_flag = LAT26_split }
+				LAT26_check_recovery = yes
+			}
+		}
+	}
 	on_monthly = {
 		effect = { LAT26_close_month = yes }
 	}

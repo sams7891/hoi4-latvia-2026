@@ -1,18 +1,29 @@
 # All figures are millions of EUR. The top bar shows the last budget estimate.
 LAT26_open_accounts = {
 	set_variable = { LAT26_cash = 300 }
+	set_variable = { LAT26_debt = 0 }
+	LAT26_update_eu = yes
 	set_variable = { LAT26_tax_bonus = 0 }
 	LAT26_forecast = yes
 }
 
 LAT26_forecast = {
-	set_variable = { LAT26_receipts = num_of_civilian_factories }
-	multiply_variable = { LAT26_receipts = 2 }
-	add_to_variable = { LAT26_receipts = 32 }
+	set_variable = { LAT26_receipts = 20 }
+	every_controlled_state = {
+		set_variable = { LAT26_local_tax = non_damaged_building_level@industrial_complex }
+		multiply_variable = { LAT26_local_tax = 2 }
+		add_to_variable = { LAT26_local_tax = non_damaged_building_level@infrastructure }
+		if = {
+			limit = { state = 1082 has_global_flag = LAT26_quay }
+			add_to_variable = { LAT26_local_tax = 8 }
+		}
+		round_variable = LAT26_local_tax
+		add_to_variable = { PREV.LAT26_receipts = LAT26_local_tax }
+	}
 	add_to_variable = { LAT26_receipts = LAT26_tax_bonus }
 	if = {
-		limit = { has_global_flag = LAT26_quay controls_state = 1082 }
-		add_to_variable = { LAT26_receipts = 8 }
+		limit = { has_idea = LAT26_treasurer }
+		add_to_variable = { LAT26_receipts = 10 }
 	}
 	set_variable = { LAT26_transfers = 0 }
 	if = {
@@ -24,6 +35,7 @@ LAT26_forecast = {
 		add_to_variable = { LAT26_transfers = 15 }
 	}
 	set_variable = { LAT26_upkeep = num_divisions }
+	multiply_variable = { LAT26_upkeep = 2 }
 	set_variable = { LAT26_war_cost = 0 }
 	if = {
 		limit = { has_war = yes }
@@ -45,10 +57,16 @@ LAT26_close_month = {
 	add_to_variable = { LAT26_cash = LAT26_net }
 	if = {
 		limit = { check_variable = { LAT26_cash < 0 } }
+		# Arrears accrue only up to the amount of the missed payroll.
+		set_temp_variable = { LAT26_gap = LAT26_cash }
+		multiply_temp_variable = { LAT26_gap = -1 }
+		clamp_temp_variable = { var = LAT26_gap max = LAT26_upkeep }
+		add_to_variable = { LAT26_debt = LAT26_gap }
 		add_stability = -0.02
 		add_political_power = -15
 	}
 	clamp_variable = { var = LAT26_cash min = 0 max = 9999 }
+	LAT26_settle_payroll = yes
 	if = {
 		limit = { original_tag = LAT }
 		log = "LAT26 budget [This.GetName] cash [?LAT26_cash|0] net [?LAT26_net|0] transfers [?LAT26_transfers|0]"
@@ -71,6 +89,9 @@ LAT26_freeze_accounts = {
 
 LAT26_regional_accounts = {
 	set_variable = { LAT26_cash = global.LAT26_share }
+	set_variable = { LAT26_debt = 0 }
+	country_lock_all_division_template = no
+	LAT26_settle_payroll = yes
 	set_variable = { LAT26_tax_bonus = 0 }
 	set_rule = { can_join_factions = no }
 }
@@ -108,4 +129,43 @@ LAT26_pay_160 = {
 LAT26_pay_240 = {
 	custom_effect_tooltip = LAT26_spend_240
 	hidden_effect = { subtract_from_variable = { LAT26_cash = 240 } }
+}
+
+LAT26_settle_payroll = {
+	if = {
+		limit = { check_variable = { LAT26_debt > 0 } }
+		set_temp_variable = { LAT26_payment = LAT26_cash }
+		clamp_temp_variable = { var = LAT26_payment min = 0 max = LAT26_debt }
+		subtract_from_variable = { LAT26_cash = LAT26_payment }
+		subtract_from_variable = { LAT26_debt = LAT26_payment }
+	}
+	if = {
+		limit = {
+			check_variable = { LAT26_debt > 0 }
+			NOT = { has_idea = LAT26_unpaid }
+		}
+		add_ideas = LAT26_unpaid
+		country_lock_all_division_template = { is_locked = yes desc = LAT26_pay_lock }
+		log = "LAT26 payroll locked [This.GetName] debt [?LAT26_debt|0]"
+	}
+	if = {
+		limit = {
+			check_variable = { LAT26_debt < 1 }
+			has_idea = LAT26_unpaid
+		}
+		remove_ideas = LAT26_unpaid
+		country_lock_all_division_template = no
+		log = "LAT26 payroll restored [This.GetName] debt [?LAT26_debt|0]"
+	}
+}
+
+LAT26_update_eu = {
+	if = {
+		limit = { LAT26_in_eu = yes NOT = { has_idea = LAT26_union } }
+		add_ideas = LAT26_union
+	}
+	if = {
+		limit = { LAT26_in_eu = no has_idea = LAT26_union }
+		remove_ideas = LAT26_union
+	}
 }

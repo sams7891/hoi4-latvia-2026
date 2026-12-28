@@ -1,0 +1,10 @@
+﻿l_english:
+ LAT26_settle: "Pay Outstanding Army Wages"
+ LAT26_settle_desc: "The army is owed EUR [?LAT26_debt|0]M. Use current reserves to pay the oldest wages. Recruitment resumes once the debt is cleared."
+ LAT26_settle_tt: "Pay as much of the EUR [?LAT26_debt|0]M arrears as current reserves allow."
+ LAT26_reinholds: "Oskars Reinholds"
+ LAT26_reinholds_desc: "A parliamentary clerk who can keep a divided cabinet on schedule."
+ LAT26_ozolins: "Artūrs Ozoliņš"
+ LAT26_ozolins_desc: "A former port engineer who brings regional contractors into national infrastructure projects."
+ LAT26_kalns: "Jānis Kalns"
+ LAT26_kalns_desc: "The Daugavpils machine works director coordinates defence contracts with local suppliers."

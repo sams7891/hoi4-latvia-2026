@@ -1,0 +1,6 @@
+LAT26_replace_minister = {
+	add_political_power = -35
+	if = { limit = { has_idea = LAT26_treasurer } remove_ideas = LAT26_treasurer }
+	if = { limit = { has_idea = LAT26_engineer } remove_ideas = LAT26_engineer }
+	if = { limit = { has_idea = LAT26_quartermaster } remove_ideas = LAT26_quartermaster }
+}

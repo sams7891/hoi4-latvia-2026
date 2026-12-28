@@ -13,3 +13,14 @@
 /common/national_focus/00_titlebar_styles.txt
 /common/decisions/LAT26_inactive.txt
 __pycache__/
+
+/common/countries/
+/common/country_tags/LAT26_countries.txt
+/localisation/english/replace/LAT26_world_l_english.yml
+/interface/countrytechtreeview.gui
+/common/technology_tags/00_technology.txt
+/map/*.bmp
+/map/strategicregions/
+/map/unitstacks.txt
+/map/definition.csv
+/common/names/LAT26_pools.txt

@@ -1,4 +1,16 @@
 LAT26_public_budget = {
+	LAT26_settle = {
+		icon = generic_army_support
+		visible = { has_idea = LAT26_unpaid }
+		available = { check_variable = { LAT26_cash > 0 } }
+		cost = 0
+		complete_effect = {
+			custom_effect_tooltip = LAT26_settle_tt
+			hidden_effect = { LAT26_settle_payroll = yes }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
 	LAT26_levy = {
 		icon = generic_political_address
 		available = { check_variable = { LAT26_cash < 300 } }
@@ -9,6 +21,7 @@ LAT26_public_budget = {
 			hidden_effect = {
 				add_to_variable = { LAT26_cash = 160 }
 				clamp_variable = { var = LAT26_cash max = 9999 }
+				LAT26_settle_payroll = yes
 			}
 			add_stability = -0.04
 		}
@@ -70,6 +83,7 @@ LAT26_public_budget = {
 	}
 
 	LAT26_reserves = {
+		available = { NOT = { has_idea = LAT26_unpaid } }
 		icon = generic_army_support
 		custom_cost_trigger = { LAT26_afford_100 = yes }
 		custom_cost_text = LAT26_cost_100
@@ -262,6 +276,7 @@ LAT26_cooperation = {
 		complete_effect = {
 			LAT26_pay_80 = yes
 			set_country_flag = LAT26_recognition
+			LAT26_update_eu = yes
 			set_rule = { can_join_factions = yes }
 			USA = { add_to_faction = ROOT }
 			hidden_effect = { LAT26_forecast = yes }

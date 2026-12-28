@@ -335,4 +335,177 @@ focus_tree = {
 			custom_effect_tooltip = LAT26_shelters_tt
 		}
 	}
+
+	focus = {
+		id = LAT26_ministry
+		icon = GFX_goal_generic_political_pressure
+		x = 21
+		y = 1
+		cost = 1
+		prerequisite = { focus = LAT26_hearing }
+		available = {
+			LAT26_before_vote = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			add_stability = -0.02
+			add_political_power = 45
+		}
+	}
+
+	focus = {
+		id = LAT26_tenders
+		icon = GFX_goal_generic_improve_relations
+		x = 19
+		y = 2
+		cost = 1
+		prerequisite = { focus = LAT26_ministry }
+		mutually_exclusive = { focus = LAT26_banks }
+		available = {
+			LAT26_before_vote = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = LAT26_banks
+		icon = GFX_goal_generic_trade
+		x = 23
+		y = 2
+		cost = 1
+		prerequisite = { focus = LAT26_ministry }
+		mutually_exclusive = { focus = LAT26_tenders }
+		available = {
+			LAT26_before_vote = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			custom_effect_tooltip = LAT26_guarantee_tt
+			hidden_effect = { add_to_variable = { LAT26_cash = 100 } }
+			add_stability = -0.04
+		}
+	}
+
+	focus = {
+		id = LAT26_bids
+		icon = GFX_goal_generic_production
+		x = 19
+		y = 3
+		cost = 2
+		prerequisite = { focus = LAT26_tenders }
+		available = {
+			LAT26_before_vote = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			add_to_variable = { LAT26_tax_bonus = 10 }
+			custom_effect_tooltip = LAT26_rent_tt
+			LAT26_forecast = yes
+		}
+	}
+
+	focus = {
+		id = LAT26_credit
+		icon = GFX_goal_generic_consumer_goods
+		x = 23
+		y = 3
+		cost = 1
+		prerequisite = { focus = LAT26_banks }
+		available = {
+			LAT26_before_vote = yes
+			LAT26_afford_40 = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			LAT26_pay_40 = yes
+			add_stability = 0.07
+		}
+	}
+
+	focus = {
+		id = LAT26_port_board
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 3
+		y = 2
+		cost = 1
+		prerequisite = { focus = LAT26_metalurgs }
+		available = {
+			LAT26_before_vote = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			add_stability = 0.025
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = LAT26_port_college
+		icon = GFX_goal_generic_production
+		x = 3
+		y = 3
+		cost = 1
+		prerequisite = { focus = LAT26_port_board }
+		available = {
+			LAT26_before_vote = yes
+			LAT26_afford_40 = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			LAT26_pay_40 = yes
+			set_global_flag = LAT26_technicians
+			custom_effect_tooltip = LAT26_night_tt
+		}
+	}
+
+	focus = {
+		id = LAT26_rail_local
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 7
+		y = 2
+		cost = 1
+		prerequisite = { focus = LAT26_iecava }
+		mutually_exclusive = { focus = LAT26_rail_freight }
+		available = {
+			LAT26_before_vote = yes
+			LAT26_afford_40 = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			LAT26_pay_40 = yes
+			add_stability = 0.06
+		}
+	}
+
+	focus = {
+		id = LAT26_rail_freight
+		icon = GFX_goal_generic_trade
+		x = 11
+		y = 2
+		cost = 1
+		prerequisite = { focus = LAT26_iecava }
+		mutually_exclusive = { focus = LAT26_rail_local }
+		available = {
+			LAT26_before_vote = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			custom_effect_tooltip = LAT26_audit_tt
+			hidden_effect = { add_to_variable = { LAT26_cash = 60 } }
+			add_stability = -0.02
+		}
+	}
 }

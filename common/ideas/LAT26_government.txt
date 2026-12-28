@@ -1,0 +1,60 @@
+ideas = {
+	country = {
+		LAT26_unpaid = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { army_morale_factor = -0.15 }
+		}
+		LAT26_union = {
+			picture = generic_research_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { research_speed_factor = 0.03 }
+		}
+		LAT26_treasurer = {
+			picture = generic_captain_of_industry_eastern_european_2d
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { political_power_gain = 0.10 }
+		}
+		LAT26_engineer = {
+			picture = generic_fortification_engineer_eastern_european_2d
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { industry_repair_factor = 0.25 production_speed_buildings_factor = 0.05 }
+		}
+		LAT26_quartermaster = {
+			picture = generic_army_log_eastern_european_2d
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { supply_consumption_factor = -0.12 army_org_factor = 0.05 }
+		}
+		LAT26_grant = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { industry_repair_factor = 0.35 production_speed_buildings_factor = 0.10 }
+		}
+		LAT26_exchange = {
+			picture = generic_research_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { research_speed_factor = 0.10 }
+		}
+		LAT26_repairs = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			allowed_civil_war = { always = no }
+			removal_cost = -1
+			modifier = { industry_repair_factor = 0.5 }
+		}
+	}
+}

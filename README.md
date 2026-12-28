@@ -11,6 +11,8 @@ On the right, **Convene the Crisis Council** opens two mutually exclusive routes
 - **Order Martial Law** grants 25 command power and costs five points of stability. For 90 days it raises war support and command power gain. **Issue Reserve Call-up Lists** doubles the wartime guard muster to 1,800 reservists and 240 rifle kits.
 - **Keep the Mayors in Charge** grants six points of stability and costs three points of war support. **Stock Municipal Shelters** gives two more points of stability. Opening aid stations during the war then grants eight points of stability and EUR 20M.
 
+The economics minister can also be dismissed. Choose a public tender register and recurring lease revenue or a bank guarantee and immediate cash. The port board can train a night shift that supplies 50 trucks to Liepāja. The Rail Baltica committee can protect regional stops or sell early freight slots. Each choice takes time away from the original compact.
+
 | Command | Starting territory | Project that helps it |
 | --- | --- | --- |
 | Rīga Emergency Government | Rīga, Pierīga, Vidzeme and Zemgale | Rīga Central Interchange supplies 150 trucks and 25 trains. |
@@ -31,11 +33,23 @@ The centre branch requires control of your city. The first order is free and the
 | Liepāja | Unlock free port stores for 6,000 fuel and 45 trucks | Pay the Karosta night shift for 24 IFVs and 10 army experience |
 | Daugavpils | Open the fortress armoury for 600 reservists and 260 rifle kits | Restart locomotive works for eight trains, 65 trucks and 3,000 fuel |
 
+## Emergency government and peace
+
+The outbreak makes international news and damages roads in six states. In **Decisions → Civil War Cabinet**, hire repair crews, evacuate families, raise donations or call up a territorial group. Rīga can reopen the government switchboard, Liepāja can charter a Danish ship and Daugavpils can recover railway stores.
+
+Once one claimant holds all three cities at peace, the weekly check opens the capital vote. Choose Rīga, Liepāja or Daugavpils. The winner determines the reconstruction tree regardless of the capital choice. Each tree combines resettlement, repairs and a new compact with three local projects. Rīga reopens parliament, Liepāja expands Baltic freight trade and Daugavpils funds a polytechnic.
+
 ## Money and international support
 
 The counter below command power shows treasury reserves and the estimated monthly change, in millions of euros. Click it to open the ledger. Open **Decisions → National Budget** to buy supplies, equip reserves, build workshops, pay heating bills, modernise tax collection or impose an emergency levy.
 
-Each government starts with EUR 300M. Every month it takes in EUR 32M plus EUR 2M per civilian factory. Army payroll costs EUR 1M per division, and wartime operations cost another EUR 30M. Reserves are capped at EUR 9,999M. A monthly shortfall empties the reserve and costs two percentage points of stability and 15 political power. All figures are game balance choices.
+Each government starts with EUR 300M and receives EUR 20M per month plus its state taxes. Select a state to see the last estimate. Each working civilian factory contributes EUR 2M and each working infrastructure level contributes EUR 1M. Road damage cuts revenue until repairs finish.
+
+Payroll costs EUR 2M per division each month. Wartime operations cost EUR 30M. A shortfall costs two points of stability and 15 political power. Unpaid wages lock division templates and block new call-ups. Raise an emergency levy or use **Pay Outstanding Army Wages** to pay the debt. Monthly surpluses repay arrears automatically. Reserves are capped at EUR 9,999M. The figures are game balance choices.
+
+Open **Politics** to see unpaid wages and appoint a revenue, transport or civil defence commissioner for 35 political power. The three fictional political advisors in the regular slots cost 60 each. Open **European Union** in the cabinet panel to co-finance a six-month research exchange or reconstruction programme for EUR 60M. Members also receive the EU national spirit.
+
+Open **Research → Industry** for five modern branches covering digital government, industrial automation, energy, land systems and transport. Each has four technologies from 2026 through 2032. Scroll down to find the original industrial research.
 
 The Saeima hearing releases EUR 60M. Keep the listed cost of each subsequent focus in reserve until it finishes. Spending below the threshold cancels the focus. For example, the southern railway needs EUR 120M up front and refunds EUR 60M on completion through the EU programme. Berth No. 46 adds EUR 8M a month for whoever controls Liepāja.
 
@@ -49,15 +63,13 @@ The Saeima hearing releases EUR 60M. Keep the listed cost of each subsequent foc
 | [Quad](https://www.state.gov/releases/office-of-the-spokesperson/2026/09/joint-statement-on-the-quad-tabletop-exercise-in-tokyo-to-advance-indo-pacific-logistics-network/) | Disaster relief equipment and fuel |
 | [Mercosur](https://www.mercosur.int/acerca-del-mercosur/paises) | EUR 15M monthly and customs cooperation |
 
-NATO and the CSTO use HOI4's faction system. The other five groups can overlap and unlock programmes under **International Agreements**. The scenario assigns states to twelve missing members at startup using the available vanilla state boundaries. This approximates borders and treats all six CSTO signatories as active.
+NATO and the CSTO use HOI4's faction system. The other five groups can overlap and unlock programmes under **International Agreements**. The scenario treats all six CSTO signatories as active.
 
 In the fictional March crisis Latvia leaves NATO and suspends EU and JEF programmes. Each regional government takes a rounded third of the treasury and Rīga keeps the remainder. The side holding all three cities at peace can spend EUR 80M to restore the Latvian seat while the US leads NATO.
 
 ## Install
 
-This workspace is prepared locally. Select **Latvia 2026 - Eighty-Four Days** in the Paradox launcher, enable it alone in a playset and start a fresh campaign. The previous playset is unchanged.
-
-A fresh Git checkout needs one preparation pass. Python 3.10 or later reads the local game installation and writes a launcher descriptor and text overrides. From the repository root in PowerShell, run
+Download and extract the repository. A fresh checkout needs one preparation pass. Python 3.10 or later reads a local HOI4 1.20.2 installation and writes the map, interface overrides and launcher descriptor. From the repository root in PowerShell, run
 
 ```powershell
 $hoi = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "Paradox Interactive\Hearts of Iron IV"
@@ -65,28 +77,29 @@ python tools/LAT26_prepare.py --register "$hoi"
 python tools/LAT26_check.py
 ```
 
-For another Steam library, supply `--game "path to Hearts of Iron IV"` to both scripts. Re-run preparation after moving the folder or updating the generator. Check the state IDs and building coordinates before porting to another game version. No game installation files are modified.
+For another Steam library, supply `--game "path to Hearts of Iron IV"` to both scripts. Re-run preparation after updating the generator. Enable **Latvia 2026 - Eighty-Four Days** alone in a launcher playset. Start a fresh campaign for the new province map.
 
 ## Scope and files
 
 - `descriptor.mod`, `common/bookmarks/LAT26_january.txt` and `common/defines/LAT26_dates.lua` define the 2026–2046 scenario and isolate historical scripts.
 - `history/states/` contains five intentional Latvian overrides and the three additions 1082–1084. City provinces 9340, 9262 and 310 are single-province states. All 29 original Latvian provinces are retained. Populations and factory counts are gameplay estimates.
-- `common/national_focus/`, `common/continuous_focus/`, `common/decisions/`, `common/on_actions/`, `common/scripted_triggers/`, `common/scripted_effects/` and `events/LAT26_crisis.txt` implement the opening and handover. Only Latvia has playable national focuses. There is no postwar tree yet.
-- `history/countries/LAT - Latvia.txt`, `history/units/`, `common/units/` and `interface/LAT26_units.gfx` define the armies and equipment. Other countries use a common placeholder government and four ground formations per active country. The map outside Latvia is based on the earlier vanilla borders. Worldwide borders, politicians, research, aviation and fleets have not been converted to 2026.
+- `common/national_focus/`, `common/continuous_focus/`, `common/decisions/`, `common/on_actions/`, `common/scripted_triggers/`, `common/scripted_effects/` and `events/` implement the opening, war and recovery. Latvia and its claimants have 50 unique focuses. Other countries have empty focus trees.
+- `history/countries/LAT - Latvia.txt`, `history/units/`, `common/units/` and `interface/LAT26_units.gfx` define the armies and equipment. Other countries use placeholder governments and start with four ground formations. The scenario retains historical population and industry estimates outside edited states, legacy research, aircraft and ships.
+- `tools/LAT26_world.py`, `tools/LAT26_labels.py` and `tools/LAT26_provinces.py` produce 198 starting countries and 17 additional states outside Latvia. The map uses approximate peacetime borders. Ukraine includes Crimea, Taiwan and Kosovo are separately playable, and Western Sahara is separate. The Korean border, West Bank and Gaza, and several islands follow coarse province boundaries. The six new provinces for Andorra, Liechtenstein, Monaco, San Marino, Tonga and Vatican City are enlarged for playability.
+- `common/technologies/LAT26_modern.txt`, `interface/LAT26_modern.gfx` and `tools/LAT26_research.py` supply the modern research section. The script positions the original industry grid below it.
+- `common/characters/LAT26_advisors.txt`, `common/ideas/LAT26_government.txt` and `interface/LAT26_politics.gui` provide the political advisors, appointed commissioners, EU panel and state revenue display.
 - `interface/LAT26_treasury.gui`, `common/scripted_guis/` and `common/scripted_localisation/` provide the counter, ledger and membership labels. The finance and diplomacy scripts live alongside the crisis scripts in `common/`.
-- `localisation/english/` supplies the English text. The mod reuses game icons, generic portraits, flags and a period bookmark illustration. Custom modern artwork, faction flags, portraits and unit models are absent.
+- `localisation/english/` supplies the English text. The mod reuses game icons, generic portraits, unit models and a period bookmark illustration. Liepāja uses the three city flag sizes supplied in the [earlier Latvia mod](https://github.com/sams7891/hoi4_latvia_mod/tree/master/gfx/flags). Additional flags use [flag-icons 7.3.2](https://github.com/lipis/flag-icons) under the [MIT license](gfx/flags/flag-icons-LICENSE.txt).
 - `tools/LAT26_prepare.py` generates local copies of building positions, background country files, dated state overrides, script enums, title styles and inactive WWII identifiers. Those generated files are excluded from Git. The inactive IDs satisfy references in vanilla characters, ideas and interface conditions.
 - `tools/LAT26_check.py` checks the province partition, script braces, localisation, sprite references, focus prices, membership lists, timing and player handover references. With `--history "$hoi\history_dump"` it also checks the February through April snapshots from a fresh `-debug -hands_off` run. Let it run to 1 May to check wartime focus completions for all three commands.
 
 ## Test results
 
-An unattended HOI4 1.20.2.1 run recorded 32 NATO members and six CSTO members at startup. The February snapshot showed all eight Latvian states and ground forces in each of 108 other active countries. Latvia received EUR 20M in EU transfers in February and March. The AI used the EU, NATO, CSTO and AUKUS decisions.
+An unattended HOI4 1.20.2.1 run recorded 32 NATO members, six CSTO members, 27 EU spirits and ground forces in all 198 countries. The three commands split on 26 March, used the territorial call-up decision and completed wartime focuses. Liepāja's initial tax estimate was EUR 7M.
 
-In a run with the emergency branches, Latvia retained civilian authority and stocked shelters. The split began at noon on 26 March. The April snapshot showed three mutually hostile commands with six formations apiece, EUR 12M each before monthly settlement and no EU transfers. On 2 April all three completed their first city order. By 14 May all six city projects had been completed.
+In an accelerated debug run the arrears spirit persisted through two missed payrolls and a partial payment, then cleared on full repayment. A forced Liepāja victory activated its reconstruction tree. The AI completed the civilian transition and road repairs, restored recognition and received EU funding again.
 
-In a second run with temporary AI priorities, the cabinet convened the council on 21 January, activated Martial Law on 28 January and issued reserve lists on 2 March. The split still occurred at noon on 26 March.
-
-HOI4 reported internal trade influence and army theatre assertions during the split. An earlier run also reported a front assignment assertion. The simulation continued. The interactive ledger, tag switching, countdown display, visual placement of buildings and postwar recognition still need manual verification.
+HOI4 reported internal trade influence, theatre and division naming assertions during simulation. The campaign continued. Manual verification still covers the interactive side switch, recruitment buttons, all capital choices, map placement and interface layout at different resolutions.
 
 ## Manual test
 

@@ -1,0 +1,54 @@
+LAT26_emergency_damage = {
+	808 = { damage_building = { type = infrastructure damage = 1.0 } }
+	1082 = { damage_building = { type = infrastructure damage = 1.0 } }
+	1083 = { damage_building = { type = infrastructure damage = 1.0 } }
+	809 = { damage_building = { type = infrastructure damage = 1.5 } }
+	190 = { damage_building = { type = infrastructure damage = 1.0 } }
+	810 = { damage_building = { type = infrastructure damage = 1.0 } }
+}
+
+LAT26_suspend_eu = {
+	LAT26_update_eu = yes
+	if = { limit = { has_idea = LAT26_grant } remove_ideas = LAT26_grant }
+	if = { limit = { has_idea = LAT26_exchange } remove_ideas = LAT26_exchange }
+	LAT26_forecast = yes
+}
+
+LAT26_check_recovery = {
+	if = {
+		limit = {
+			original_tag = LAT
+			has_global_flag = LAT26_split
+			NOT = { has_global_flag = LAT26_peace }
+			has_war = no
+			controls_state = 808
+			controls_state = 1082
+			controls_state = 1083
+		}
+		set_global_flag = LAT26_peace
+		if = {
+			limit = { has_country_flag = LAT26_port_authority }
+			load_focus_tree = LAT26_liepaja_peace
+			log = "LAT26 reconstruction Liepaja"
+		}
+		else_if = {
+			limit = { has_country_flag = LAT26_congress_authority }
+			load_focus_tree = LAT26_daugavpils_peace
+			log = "LAT26 reconstruction Daugavpils"
+		}
+		else = {
+			load_focus_tree = LAT26_riga_peace
+			log = "LAT26 reconstruction Riga"
+		}
+		country_event = { id = lat26.5 }
+	}
+}
+
+LAT26_restore_republic = {
+	set_cosmetic_tag = LAT26_REPUBLIC
+	set_country_flag = LAT26_united
+	add_stability = 0.06
+	add_political_power = 80
+	LAT26_forecast = yes
+	capital_scope = { log = "LAT26 government restored in [This.GetName]" }
+}

@@ -1,0 +1,82 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_LAT26_digital_1_medium"
+		texturefile = "gfx/interface/technologies/computing_machine.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_digital_2_medium"
+		texturefile = "gfx/interface/technologies/computing_machine.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_digital_3_medium"
+		texturefile = "gfx/interface/technologies/computing_machine.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_digital_4_medium"
+		texturefile = "gfx/interface/technologies/computing_machine.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_industry_1_medium"
+		texturefile = "gfx/interface/technologies/basic_machine_tools.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_industry_2_medium"
+		texturefile = "gfx/interface/technologies/basic_machine_tools.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_industry_3_medium"
+		texturefile = "gfx/interface/technologies/basic_machine_tools.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_industry_4_medium"
+		texturefile = "gfx/interface/technologies/basic_machine_tools.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_energy_1_medium"
+		texturefile = "gfx/interface/technologies/fuel_refining1.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_energy_2_medium"
+		texturefile = "gfx/interface/technologies/fuel_refining1.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_energy_3_medium"
+		texturefile = "gfx/interface/technologies/fuel_refining1.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_energy_4_medium"
+		texturefile = "gfx/interface/technologies/fuel_refining1.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_guard_1_medium"
+		texturefile = "gfx/interface/technologies/radio.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_guard_2_medium"
+		texturefile = "gfx/interface/technologies/radio.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_guard_3_medium"
+		texturefile = "gfx/interface/technologies/radio.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_guard_4_medium"
+		texturefile = "gfx/interface/technologies/radio.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_mobility_1_medium"
+		texturefile = "gfx/interface/technologies/motorized_equipment_0.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_mobility_2_medium"
+		texturefile = "gfx/interface/technologies/motorized_equipment_0.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_mobility_3_medium"
+		texturefile = "gfx/interface/technologies/motorized_equipment_0.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_mobility_4_medium"
+		texturefile = "gfx/interface/technologies/motorized_equipment_0.dds"
+	}
+}

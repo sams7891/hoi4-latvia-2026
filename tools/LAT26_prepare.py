@@ -6,6 +6,9 @@ import struct
 from collections import defaultdict
 from pathlib import Path
 
+from LAT26_world import EXTRA, NATIONS, MOVED, PARENTS, PORTS, SPLITS, ISLAND_PORTS, state_setup
+from LAT26_provinces import province_map
+
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT = Path(r"C:\Program Files (x86)\Steam\steamapps\common\Hearts of Iron IV")
 
@@ -15,26 +18,29 @@ def write(path, data):
     path.write_text(data, encoding="utf-8", newline="\n")
 
 
-def countries(game):
+def countries(game, owners):
     # Keep country files small and avoid running 1939 focus completions in 2026.
     tags = re.findall(r"^([A-Z0-9]{3})\s*=", (game / "common/country_tags/00_countries.txt")
                       .read_text(encoding="utf-8-sig"), re.M)
+    assert EXTRA.isdisjoint(tags)
+    tags += sorted(EXTRA)
     for tag in tags:
         if tag == "LAT":
             continue
-        src, = (game / "history/countries").glob(tag + "*.txt")
-        text = src.read_text(encoding="utf-8-sig", errors="replace")
-        capital = re.search(r"^\s*capital\s*=\s*(\d+)", text, re.M)
-        # PRC assigns its capital by DLC rather than using the history field.
-        first = "capital = " + capital[1] if capital else ""
-        if tag == "PRC":
-            first = ("if = {\n\tlimit = { has_dlc = \"No Compromise, No Surrender\" }\n"
-                     "\tset_capital = { state = 622 }\n\telse = { set_capital = { state = 1032 } }\n}")
-        if not first:
-            raise ValueError(f"No capital for {tag}")
-        # A Greek organization checks this advisor token on every tick.
+        if tag in NATIONS:
+            capital = NATIONS[tag][1]
+        else:
+            src, = (game / "history/countries").glob(tag + "*.txt")
+            text = src.read_text(encoding="utf-8-sig", errors="replace")
+            capital = int(re.search(r"^\s*capital\s*=\s*(\d+)", text, re.M)[1])
+        if tag in owners and capital not in owners[tag]:
+            capital = min(owners[tag])
+        first = f"capital = {capital}"
+        # Vanilla organizations reference these characters when selected.
         if tag == "GRE":
             first += "\nrecruit_character = GRE_aristotle_onassis"
+        if tag == "NZL":
+            first += "\nrecruit_character = NZL_leslie_lefeaux"
         write(ROOT / f"history/countries/{tag} - LAT26.txt",
               first + '\nset_convoys = 20\nLAT26_world_start = yes\noob = "LAT26_modern"\n')
     print(f"Prepared {len(tags)-1} background countries")
@@ -42,13 +48,13 @@ def countries(game):
 
 def buildings(game):
     # Province BMP pixels are BGR and the bottom row is stored first, like map Z.
-    data = (game / "map/provinces.bmp").read_bytes()
+    data = (ROOT / "map/provinces.bmp").read_bytes()
     offset = struct.unpack_from("<I", data, 10)[0]
     width, height = struct.unpack_from("<ii", data, 18)
     assert height > 0 and struct.unpack_from("<H", data, 28)[0] == 24
     stride = (width * 3 + 3) & ~3
     colors = {}
-    for row in (game / "map/definition.csv").read_text(encoding="latin1").splitlines():
+    for row in (ROOT / "map/definition.csv").read_text(encoding="latin1").splitlines():
         p, r, g, b, *_ = row.split(";")
         if p.isdigit():
             colors[bytes([int(b), int(g), int(r)])] = int(p)
@@ -64,33 +70,51 @@ def buildings(game):
             return 1083
         if p in (9240, 10323):
             return 1084
-        return old
+        return MOVED.get(p, old) if old in PARENTS else old
 
     lines = []
     positions = defaultdict(dict)
     for row in (game / "map/buildings.txt").read_text(encoding="utf-8-sig").splitlines():
-        if row.partition(";")[0] in ("190", "808", "810"):
+        key = row.partition(";")[0]
+        # Move any locator covered by a new enclave to nearby land in its parent.
+        if key in {"2", "161", "848", "851", "31"}:
+            fields = row.split(";")
+            x, z = float(fields[2]), float(fields[4])
+            if (at(x, z) or 0) >= 13414:
+                fields[2], fields[4] = {
+                    "2": ("3008", "1360"), "161": ("2999", "1400"),
+                    "848": ("2959", "1462"), "851": ("2907", "1389"),
+                    "31": ("2835", "1378")
+                }[key]
+                row = ";".join(fields)
+        if key.isdigit() and int(key) in PARENTS | {190, 808, 810}:
             old, kind, x, y, z, angle, link = row.split(";")
             province = int(link) if kind == "floating_harbor" else at(float(x), float(z))
             dest = state(province, int(old))
             if kind == "naval_base_spawn":
-                dest = {3134: 1082, 3187: 1084, 3182: 808}.get(int(float(x)), dest)
+                dest = PORTS.get((int(old), round(float(x))), int(old)) if int(old) in PARENTS else {3134: 1082, 3187: 1084, 3182: 808}.get(int(float(x)), dest)
             row = ";".join([str(dest), kind, x, y, z, angle, link])
             positions[dest][kind] = (x, y, z, angle)
         lines.append(row)
 
     # Every new state needs its own factory locator, even on a one-province map.
+    for sid, (_, _, _, _, _, (x, z)) in SPLITS.items():
+        if sid in ISLAND_PORTS:
+            port = (str(x), "9.50", str(z - (1 if sid == 1099 else 2)), "0")
+            lines.append(";".join([str(sid), "naval_base_spawn", *port, str(ISLAND_PORTS[sid])]))
+            positions[sid]["naval_base_spawn"] = port
+        positions[sid].setdefault("anchor", (str(x), "10.0", str(z), "0"))
     for sid, slots in positions.items():
-        anchor = slots["supply_node"]
-        for kind in ("arms_factory", "industrial_complex", "air_base", "anti_air_building",
+        anchor = slots.get("supply_node") or slots.get("anchor") or next(iter(slots.values()))
+        for kind in ("supply_node", "arms_factory", "industrial_complex", "air_base", "anti_air_building",
                      "radar_station", "fuel_silo", "synthetic_refinery", "rocket_site_spawn",
                      "nuclear_reactor_spawn", "stronghold_network"):
             if kind not in slots:
                 lines.append(";".join([str(sid), kind, *anchor, "0"]))
         if "naval_base_spawn" in slots and "dockyard" not in slots:
             lines.append(";".join([str(sid), "dockyard", *slots["naval_base_spawn"], "0"]))
-        print(sid, " ".join(slots))
-    assert set(positions) == {190, 808, 810, 1082, 1083, 1084}
+
+    assert set(positions) == {190, 808, 810, 1082, 1083, 1084} | PARENTS | SPLITS.keys()
     write(ROOT / "map/buildings.txt", "\n".join(lines))
 
 
@@ -137,18 +161,42 @@ def compatibility(game):
         line, line + "\n\tLAT26_rifle_kit\n\tLAT26_wheeled_ifv\n\tLAT26_logistics_truck"))
 
 
-def background_states(game):
-    # Avoid applying 1938/39 occupations to a peacetime world. Move those dated
-    # history blocks beyond this scenario, retaining the original province data.
-    for path in (game / "history/states").glob("*.txt"):
-        src = path.read_text(encoding="utf-8-sig", errors="replace")
-        out = re.sub(r"(?m)^(\s*)19(3[89]\.\d+\.\d+\s*=)", r"\g<1>22\2", src)
-        if src != out:
-            target = ROOT / "history/states" / path.name
-            header = "# LAT26 generated background state\n"
-            if target.exists() and not target.read_text(encoding="utf-8").startswith(header):
-                raise ValueError(f"Refusing to overwrite custom state {target}")
-            write(target, header + out)
+def border_files(game):
+    colors = (game / "common/countries/colors.txt").read_text(encoding="utf-8-sig")
+    tags = []
+    # Reuse neighbouring name pools for small tags that lack one in vanilla.
+    pools = (game / "common/names/00_names.txt").read_text(encoding="utf-8-sig")
+    extra_names = []
+    sources = {"VAT": "ITA", "SMR": "ITA", "MCO": "FRA", "LIE": "GER",
+               "AND": "SPR", "NKR": "KOR", "COM": "FRA", "STP": "POR",
+               "ESW": "SAF", "LSO": "SAF", "SSD": "SUD"}
+    for i, tag in enumerate(sorted(EXTRA)):
+        color = " ".join(str(55 + i * c % 167) for c in (71, 37, 127))
+        donor = sources.get(tag, "ENG")
+        pool = re.search(rf"(?ms)^{donor}\s*=\s*(\{{.*?^\}})", pools)
+        if not pool:
+            pool = re.search(r"(?ms)^ENG\s*=\s*(\{.*?^\})", pools)
+        extra_names.append(f"{tag} = " + pool[1])
+        tags.append(f'{tag} = "countries/LAT26_{tag}.txt"')
+        colors += f"\n{tag} = {{ color = rgb {{ {color} }} color_ui = rgb {{ {color} }} }}\n"
+        write(ROOT / f"common/countries/LAT26_{tag}.txt",
+              "graphical_culture = western_european_gfx\ngraphical_culture_2d = western_european_2d\n"
+              + f"color = {{ {color} }}\n")
+    write(ROOT / "common/country_tags/LAT26_countries.txt", "\n".join(tags) + "\n")
+    write(ROOT / "common/countries/colors.txt", colors)
+    write(ROOT / "common/names/LAT26_pools.txt", "\n".join(extra_names))
+    keys = {}
+    for tag, (_, _, name) in NATIONS.items():
+        for suffix in ("", "_DEF", "_democratic", "_democratic_DEF"):
+            keys[tag + suffix] = name
+        if tag in EXTRA:
+            keys[tag + "_ADJ"] = keys[tag + "_democratic_ADJ"] = name
+    for sid, (_, _, name, *_) in SPLITS.items():
+        keys[f"STATE_{sid}"] = name
+    from LAT26_labels import LABELS
+    keys.update(LABELS)
+    write(ROOT / "localisation/english/replace/LAT26_world_l_english.yml",
+          "\ufeffl_english:\n" + "".join(f' {k}: "{v}"\n' for k, v in keys.items()))
 
 
 def register(folder):
@@ -169,9 +217,13 @@ if __name__ == "__main__":
     version = json.loads((args.game / "launcher-settings.json").read_text(encoding="utf-8-sig"))["rawVersion"]
     if not version.startswith("1.20.2."):
         raise ValueError(f"Recheck state IDs and map positions before using version {version}")
-    countries(args.game)
+    owners = state_setup(ROOT, args.game, write)
+    countries(args.game, owners)
+    border_files(args.game)
+    province_map(ROOT, args.game, write)
     buildings(args.game)
     compatibility(args.game)
-    background_states(args.game)
+    from LAT26_research import research
+    research(ROOT, args.game, write)
     if args.register:
         register(args.register)

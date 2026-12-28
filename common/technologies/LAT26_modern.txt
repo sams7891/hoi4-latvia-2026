@@ -1,0 +1,177 @@
+technologies = {
+	LAT26_digital_1 = {
+		research_speed_factor = 0.035
+		research_cost = 1.1
+		start_year = 2026
+		folder = { name = industry_folder position = { x = 0 y = 0 } }
+		categories = { electronics }
+		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_digital_2 research_cost_coeff = 1 }
+	}
+	LAT26_digital_2 = {
+		production_speed_buildings_factor = 0.04
+		research_cost = 1.4
+		start_year = 2028
+		folder = { name = industry_folder position = { x = 0 y = 2 } }
+		categories = { electronics }
+		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_digital_3 research_cost_coeff = 1 }
+	}
+	LAT26_digital_3 = {
+		research_speed_factor = 0.05
+		research_cost = 1.7
+		start_year = 2030
+		folder = { name = industry_folder position = { x = 0 y = 4 } }
+		categories = { electronics }
+		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_digital_4 research_cost_coeff = 1 }
+	}
+	LAT26_digital_4 = {
+		industry_repair_factor = 0.12
+		research_cost = 2
+		start_year = 2032
+		folder = { name = industry_folder position = { x = 0 y = 6 } }
+		categories = { electronics }
+		ai_will_do = { factor = 80 }
+	}
+	LAT26_industry_1 = {
+		production_factory_efficiency_gain_factor = 0.06
+		research_cost = 1.1
+		start_year = 2026
+		folder = { name = industry_folder position = { x = 0 y = 0 } }
+		categories = { industry }
+		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_industry_2 research_cost_coeff = 1 }
+	}
+	LAT26_industry_2 = {
+		industrial_capacity_factory = 0.05
+		research_cost = 1.4
+		start_year = 2028
+		folder = { name = industry_folder position = { x = 0 y = 2 } }
+		categories = { industry }
+		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_industry_3 research_cost_coeff = 1 }
+	}
+	LAT26_industry_3 = {
+		industry_repair_factor = 0.1
+		research_cost = 1.7
+		start_year = 2030
+		folder = { name = industry_folder position = { x = 0 y = 4 } }
+		categories = { industry }
+		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_industry_4 research_cost_coeff = 1 }
+	}
+	LAT26_industry_4 = {
+		production_factory_max_efficiency_factor = 0.06
+		research_cost = 2
+		start_year = 2032
+		folder = { name = industry_folder position = { x = 0 y = 6 } }
+		categories = { industry }
+		ai_will_do = { factor = 80 }
+	}
+	LAT26_energy_1 = {
+		production_speed_buildings_factor = 0.04
+		research_cost = 1.1
+		start_year = 2026
+		folder = { name = industry_folder position = { x = 0 y = 0 } }
+		categories = { industry }
+		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_energy_2 research_cost_coeff = 1 }
+	}
+	LAT26_energy_2 = {
+		industrial_capacity_factory = 0.04
+		research_cost = 1.4
+		start_year = 2028
+		folder = { name = industry_folder position = { x = 0 y = 2 } }
+		categories = { industry }
+		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_energy_3 research_cost_coeff = 1 }
+	}
+	LAT26_energy_3 = {
+		supply_consumption_factor = -0.04
+		research_cost = 1.7
+		start_year = 2030
+		folder = { name = industry_folder position = { x = 0 y = 4 } }
+		categories = { industry }
+		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_energy_4 research_cost_coeff = 1 }
+	}
+	LAT26_energy_4 = {
+		fuel_gain_factor = 0.12
+		research_cost = 2
+		start_year = 2032
+		folder = { name = industry_folder position = { x = 0 y = 6 } }
+		categories = { industry }
+		ai_will_do = { factor = 80 }
+	}
+	LAT26_guard_1 = {
+		army_org_factor = 0.04
+		research_cost = 1.1
+		start_year = 2026
+		folder = { name = industry_folder position = { x = 0 y = 0 } }
+		categories = { infantry_weapons }
+		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_guard_2 research_cost_coeff = 1 }
+	}
+	LAT26_guard_2 = {
+		army_defence_factor = 0.04
+		research_cost = 1.4
+		start_year = 2028
+		folder = { name = industry_folder position = { x = 0 y = 2 } }
+		categories = { infantry_weapons }
+		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_guard_3 research_cost_coeff = 1 }
+	}
+	LAT26_guard_3 = {
+		army_attack_factor = 0.04
+		research_cost = 1.7
+		start_year = 2030
+		folder = { name = industry_folder position = { x = 0 y = 4 } }
+		categories = { infantry_weapons }
+		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_guard_4 research_cost_coeff = 1 }
+	}
+	LAT26_guard_4 = {
+		army_defence_factor = 0.05
+		research_cost = 2
+		start_year = 2032
+		folder = { name = industry_folder position = { x = 0 y = 6 } }
+		categories = { infantry_weapons }
+		ai_will_do = { factor = 80 }
+	}
+	LAT26_mobility_1 = {
+		supply_consumption_factor = -0.04
+		research_cost = 1.1
+		start_year = 2026
+		folder = { name = industry_folder position = { x = 0 y = 0 } }
+		categories = { motorized_equipment }
+		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_mobility_2 research_cost_coeff = 1 }
+	}
+	LAT26_mobility_2 = {
+		army_speed_factor = 0.03
+		research_cost = 1.4
+		start_year = 2028
+		folder = { name = industry_folder position = { x = 0 y = 2 } }
+		categories = { motorized_equipment }
+		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_mobility_3 research_cost_coeff = 1 }
+	}
+	LAT26_mobility_3 = {
+		army_morale_factor = 0.05
+		research_cost = 1.7
+		start_year = 2030
+		folder = { name = industry_folder position = { x = 0 y = 4 } }
+		categories = { motorized_equipment }
+		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_mobility_4 research_cost_coeff = 1 }
+	}
+	LAT26_mobility_4 = {
+		supply_consumption_factor = -0.05
+		research_cost = 2
+		start_year = 2032
+		folder = { name = industry_folder position = { x = 0 y = 6 } }
+		categories = { motorized_equipment }
+		ai_will_do = { factor = 80 }
+	}
+}

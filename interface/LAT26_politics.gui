@@ -1,0 +1,171 @@
+guiTypes = {
+	containerWindowType = {
+		name = "LAT26_state_tax"
+		position = { x = 435 y = 12 }
+		size = { width = 307 height = 45 }
+		background = {
+			name = "LAT26_state_tax_bg"
+			quadTextureSprite = "GFX_tiled_window_1b_border"
+		}
+		instantTextBoxType = {
+			name = "LAT26_state_income_text"
+			position = { x = 16 y = 13 }
+			text = "LAT26_state_income"
+			font = "hoi_18mbs"
+			maxWidth = 282
+			maxHeight = 23
+			format = left
+			fixedsize = yes
+			pdx_tooltip = "LAT26_state_income_tt"
+		}
+	}
+	containerWindowType = {
+		name = "LAT26_cabinet"
+		position = { x = 554 y = 8 }
+		size = { width = 338 height = 267 }
+		background = {
+			name = "LAT26_cabinet_bg"
+			quadTextureSprite = "GFX_tiled_window_1b_border"
+		}
+		instantTextBoxType = {
+			name = "LAT26_politics_heading_text"
+			position = { x = 16 y = 15 }
+			text = "LAT26_politics_heading"
+			font = "hoi_18mbs"
+			maxWidth = 300
+			maxHeight = 25
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_politics_debt_text"
+			position = { x = 16 y = 44 }
+			text = "LAT26_politics_debt"
+			font = "hoi_18mbs"
+			maxWidth = 300
+			maxHeight = 25
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_politics_cost_text"
+			position = { x = 16 y = 73 }
+			text = "LAT26_politics_cost"
+			font = "hoi_18mbs"
+			maxWidth = 300
+			maxHeight = 64
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_current_text"
+			position = { x = 16 y = 142 }
+			text = "LAT26_current"
+			font = "hoi_18mbs"
+			maxWidth = 300
+			maxHeight = 25
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "LAT26_treasurer_button"
+			position = { x = 16 y = 174 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "LAT26_treasurer_btn"
+			pdx_tooltip = "LAT26_treasurer_tip"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "LAT26_engineer_button"
+			position = { x = 171 y = 174 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "LAT26_engineer_btn"
+			pdx_tooltip = "LAT26_engineer_tip"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "LAT26_quartermaster_button"
+			position = { x = 16 y = 214 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "LAT26_quartermaster_btn"
+			pdx_tooltip = "LAT26_quartermaster_tip"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "LAT26_eu_button"
+			position = { x = 171 y = 214 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "LAT26_eu_open"
+			pdx_tooltip = "LAT26_eu_open_tt"
+			clicksound = click_default
+		}
+	}
+	containerWindowType = {
+		name = "LAT26_eu_menu"
+		position = { x = 554 y = 277 }
+		size = { width = 338 height = 218 }
+		background = {
+			name = "LAT26_eu_menu_bg"
+			quadTextureSprite = "GFX_tiled_window_1b_border"
+		}
+		instantTextBoxType = {
+			name = "LAT26_eu_header_text"
+			position = { x = 16 y = 15 }
+			text = "LAT26_eu_header"
+			font = "hoi_18mbs"
+			maxWidth = 300
+			maxHeight = 25
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_eu_status_text"
+			position = { x = 16 y = 46 }
+			text = "LAT26_eu_status"
+			font = "hoi_18mbs"
+			maxWidth = 300
+			maxHeight = 86
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_eu_plan_text"
+			position = { x = 16 y = 135 }
+			text = "LAT26_eu_plan"
+			font = "hoi_18mbs"
+			maxWidth = 300
+			maxHeight = 25
+			format = left
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "LAT26_grant_button"
+			position = { x = 16 y = 169 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "LAT26_grant_btn"
+			pdx_tooltip = "LAT26_grant_tip"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "LAT26_exchange_button"
+			position = { x = 171 y = 169 }
+			quadTextureSprite = "GFX_button_148x34"
+			buttonFont = "hoi_16mbs"
+			buttonText = "LAT26_exchange_btn"
+			pdx_tooltip = "LAT26_exchange_tip"
+			clicksound = click_default
+		}
+	}
+}

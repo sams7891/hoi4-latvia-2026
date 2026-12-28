@@ -1,0 +1,36 @@
+defined_text = {
+	name = LAT26_minister
+	text = {
+		trigger = { has_idea = LAT26_treasurer }
+		localization_key = LAT26_treasurer
+	}
+	text = {
+		trigger = { has_idea = LAT26_engineer }
+		localization_key = LAT26_engineer
+	}
+	text = {
+		trigger = { has_idea = LAT26_quartermaster }
+		localization_key = LAT26_quartermaster
+	}
+	text = { localization_key = LAT26_empty_office }
+}
+defined_text = {
+	name = LAT26_programme
+	text = {
+		trigger = { has_idea = LAT26_grant }
+		localization_key = LAT26_grant
+	}
+	text = {
+		trigger = { has_idea = LAT26_exchange }
+		localization_key = LAT26_exchange
+	}
+	text = { localization_key = LAT26_no_plan }
+}
+defined_text = {
+	name = LAT26_europe_status
+	text = {
+		trigger = { LAT26_in_eu = yes }
+		localization_key = LAT26_eu_joined
+	}
+	text = { localization_key = LAT26_eu_out }
+}

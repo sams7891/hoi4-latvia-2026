@@ -1,0 +1,6 @@
+LAT26_eu_project = {
+	LAT26_in_eu = yes
+	LAT26_afford_60 = yes
+	NOT = { has_idea = LAT26_grant }
+	NOT = { has_idea = LAT26_exchange }
+}

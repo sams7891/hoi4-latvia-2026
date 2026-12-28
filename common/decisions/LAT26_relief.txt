@@ -1,0 +1,95 @@
+LAT26_war_cabinet = {
+	LAT26_brigade = {
+		icon = generic_army_support
+		visible = { LAT26_internal_war = yes }
+		custom_cost_trigger = { LAT26_afford_80 = yes }
+		custom_cost_text = LAT26_cost_80
+		available = { NOT = { has_idea = LAT26_unpaid } }
+		days_re_enable = 35
+		complete_effect = {
+			LAT26_pay_80 = yes
+			capital_scope = {
+				create_unit = {
+					division = "division_template = \"Territorial Defence Group\" start_experience_factor = 0.15 start_equipment_factor = 1.0"
+					owner = PREV
+				}
+			}
+			LAT26_forecast = yes
+		}
+		ai_will_do = { factor = 0.2 }
+	}
+	LAT26_work_gangs = {
+		icon = generic_construction
+		visible = { LAT26_internal_war = yes }
+		custom_cost_trigger = { LAT26_afford_40 = yes }
+		custom_cost_text = LAT26_cost_40
+		days_re_enable = 40
+		complete_effect = {
+			LAT26_pay_40 = yes
+			add_timed_idea = { idea = LAT26_repairs days = 30 }
+		}
+		ai_will_do = { factor = 0.2 }
+	}
+	LAT26_evacuation = {
+		icon = generic_trucks
+		visible = { LAT26_internal_war = yes }
+		custom_cost_trigger = { LAT26_afford_40 = yes }
+		custom_cost_text = LAT26_cost_40
+		days_re_enable = 21
+		complete_effect = {
+			LAT26_pay_40 = yes
+			add_stability = 0.04
+			add_war_support = 0.02
+		}
+		ai_will_do = { factor = 0.2 }
+	}
+	LAT26_danish = {
+		icon = generic_trucks
+		visible = { LAT26_internal_war = yes has_country_flag = LAT26_port_authority controls_state = 1082 }
+		custom_cost_trigger = { LAT26_afford_60 = yes }
+		custom_cost_text = LAT26_cost_60
+		days_re_enable = 28
+		complete_effect = {
+			LAT26_pay_60 = yes
+			add_fuel = 5000
+			add_equipment_to_stockpile = { type = LAT26_logistics_truck amount = 55 }
+		}
+		ai_will_do = { factor = 0.2 }
+	}
+	LAT26_radio_appeal = {
+		icon = generic_political_address
+		visible = { LAT26_internal_war = yes }
+		cost = 20
+		days_re_enable = 35
+		complete_effect = {
+			custom_effect_tooltip = LAT26_notes_tt
+			hidden_effect = {
+				add_to_variable = { LAT26_cash = 60 }
+				LAT26_settle_payroll = yes
+			}
+			add_stability = -0.035
+		}
+		ai_will_do = { factor = 1 }
+	}
+	LAT26_depots = {
+		icon = generic_military
+		visible = { LAT26_internal_war = yes has_country_flag = LAT26_congress_authority controls_state = 1083 }
+		cost = 20
+		days_re_enable = 30
+		complete_effect = {
+			add_equipment_to_stockpile = { type = LAT26_rifle_kit amount = 240 }
+		}
+		ai_will_do = { factor = 0.2 }
+	}
+	LAT26_command_post = {
+		icon = generic_political_discourse
+		visible = { LAT26_internal_war = yes has_cosmetic_tag = LAT26_CENTRE controls_state = 808 }
+		cost = 20
+		days_re_enable = 30
+		complete_effect = {
+			add_command_power = 20
+			army_experience = 10
+		}
+		ai_will_do = { factor = 0.2 }
+	}
+}

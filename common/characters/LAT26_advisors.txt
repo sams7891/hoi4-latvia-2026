@@ -1,0 +1,44 @@
+characters = {
+	LAT26_reinholds = {
+		name = LAT26_reinholds
+		portraits = {
+			army = { small = "GFX_idea_generic_head_of_intelligence_eastern_european_2d" }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = LAT26_reinholds
+			allowed = { original_tag = LAT }
+			cost = 60
+			traits = { silent_workhorse }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	LAT26_ozolins = {
+		name = LAT26_ozolins
+		portraits = {
+			army = { small = "GFX_idea_generic_captain_of_industry_eastern_european_2d" }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = LAT26_ozolins
+			allowed = { original_tag = LAT }
+			cost = 60
+			traits = { captain_of_industry }
+			ai_will_do = { factor = 1 }
+		}
+	}
+	LAT26_kalns = {
+		name = LAT26_kalns
+		portraits = {
+			army = { small = "GFX_idea_generic_war_industrialist_eastern_european_2d" }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = LAT26_kalns
+			allowed = { original_tag = LAT }
+			cost = 60
+			traits = { war_industrialist }
+			ai_will_do = { factor = 1 }
+		}
+	}
+}

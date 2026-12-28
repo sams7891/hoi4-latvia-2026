@@ -6,7 +6,9 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
-from LAT26_prepare import DEFAULT, ROOT
+from LAT26_prepare import DEFAULT, ROOT, EXTRA, SPLITS
+from LAT26_world import NATIONS
+from LAT26_provinces import MICRO
 
 
 def read(path):
@@ -47,7 +49,7 @@ def check(game):
     assert set(states) == {12, 190, 808, 809, 810, 1082, 1083, 1084}
     assert Counter(sum(states.values(), [])) == Counter(original)
     assert states[808] == [9340] and states[1082] == [9262] and states[1083] == [310]
-    assert len(list((ROOT / "history/countries").glob("*.txt"))) == 364
+    assert len(list((ROOT / "history/countries").glob("*.txt"))) == 364 + len(EXTRA)
     buildings = (ROOT / "map/buildings.txt").read_text(encoding="utf-8").splitlines()
     assert all(len(line.split(";")) == 7 for line in buildings)
     for sid in (808, 1082, 1083):
@@ -65,7 +67,8 @@ def check(game):
     for key in ("LAT26_march_vote", "LAT26_emergency_session"):
         assert key in loc and key + "_desc" in loc
     events = read(ROOT / "events/LAT26_crisis.txt")
-    for key in re.findall(r"(?:title|desc|name|custom_effect_tooltip) = ([\w.]+)", events + opening + wartime):
+    more = read(ROOT / "events/LAT26_recovery.txt") + read(ROOT / "common/national_focus/LAT26_recovery.txt")
+    for key in re.findall(r"(?:title|desc|name|custom_effect_tooltip) = ([\w.]+)", events + opening + wartime + more):
         assert key in loc, key
     assert events.count("change_tag_from = ROOT") == 2
     for target in ("west", "east"):
@@ -73,12 +76,65 @@ def check(game):
     for texture in re.findall(r'textureFile = "([^"]+)"', read(ROOT / "interface/LAT26_units.gfx")):
         assert (game / texture).exists(), texture
     check_finance(game, loc)
+    check_world(game, buildings, loc)
     print(f"{len(original)} provinces, {len(states)} states, {len(loc)} English keys, {days} days for the compact in {deadline} days")
+
+
+def check_world(game, buildings, loc):
+    base = {p.name: p for p in (game / "history/states").glob("*.txt")}
+    merged = base | {p.name: p for p in (ROOT / "history/states").glob("*.txt")}
+    partitions = {}
+    owners = {}
+    for path in merged.values():
+        text = re.sub(r"#[^\n]*", "", path.read_text(encoding="utf-8-sig", errors="replace"))
+        sid = int(re.search(r"\bid\s*=\s*(\d+)", text)[1])
+        assert sid not in partitions, path
+        partitions[sid] = list(map(int, re.search(r"provinces\s*=\s*\{([^}]+)", text)[1].split()))
+        owners[sid] = re.search(r"\bowner\s*=\s*(\w+)", text)[1]
+    expected = Counter(p for path in base.values() for p in provinces(path))
+    expected.update(row[0] for row in MICRO)
+    assert Counter(p for ps in partitions.values() for p in ps) == expected
+    assert len(set(owners.values())) == 198
+    for tag, (_, capital, _) in NATIONS.items():
+        assert owners[capital] == tag, tag
+    for sid, (_, tag, _, ids, *_) in SPLITS.items():
+        assert partitions[sid] == ids and owners[sid] == tag
+        assert any(row.startswith(f"{sid};supply_node;") for row in buildings)
+    for folder, size in (("", (82, 52)), ("medium", (41, 26)), ("small", (10, 7))):
+        for tag in EXTRA | {"LAT26_WEST", "LAT26_REPUBLIC"}:
+            raw = (ROOT / "gfx/flags" / folder / (tag + ".tga")).read_bytes()
+            assert (raw[12], raw[14]) == size, tag
+    modern = read(ROOT / "common/technologies/LAT26_modern.txt")
+    techs = set(re.findall(r"^\t(LAT26_\w+) = \{", modern, re.M))
+    assert len(techs) == 20
+    graphics = read(ROOT / "interface/LAT26_modern.gfx")
+    panel = read(ROOT / "interface/countrytechtreeview.gui")
+    for key in techs:
+        assert key in loc and key + "_desc" in loc
+        assert f"GFX_{key}_medium" in graphics
+        if key.endswith("_1"):
+            assert key + "_tree" in panel
+        else:
+            assert f"leads_to_tech = {key}" in modern
+    for folder, file in (("ideas", "government"), ("decisions", "relief"), ("national_focus", "recovery")):
+        data = read(ROOT / f"common/{folder}/LAT26_{file}.txt")
+        pattern = r"^\s*id = (LAT26_\w+)" if folder == "national_focus" else r"^\s*(LAT26_\w+) = \{$"
+        for key in re.findall(pattern, data, re.M):
+            assert key in loc, key
+            assert key.endswith("_peace") or key + "_desc" in loc, key
+    gui = read(ROOT / "interface/LAT26_politics.gui")
+    script = read(ROOT / "common/scripted_guis/LAT26_politics.txt")
+    for key in re.findall(r'(?:text|pdx_tooltip|buttonText) = "(LAT26_\w+)"', gui):
+        assert key in loc, key
+    for name in re.findall(r'name = "(LAT26_\w+_button)"', gui):
+        assert f"{name}_click =" in script
+    print("World partition, 198 countries, flag dimensions, 20 technologies, cabinet and recovery checked")
 
 
 def check_focuses(game, loc, opening, wartime):
     goals = (game / "interface/goals.gfx").read_text(encoding="utf-8-sig", errors="replace")
-    ideas = read(ROOT / "common/ideas/LAT26_emergency.txt")
+    ideas = read(ROOT / "common/ideas/LAT26_emergency.txt") + read(ROOT / "common/ideas/LAT26_government.txt")
+    recovery = read(ROOT / "common/national_focus/LAT26_recovery.txt")
     sprites = (game / "interface/ideas.gfx").read_text(encoding="utf-8-sig", errors="replace")
 
     def check_sprite(source, name):
@@ -88,7 +144,8 @@ def check_focuses(game, loc, opening, wartime):
     for picture in re.findall(r"picture = (\w+)", ideas):
         check_sprite(sprites, f"GFX_idea_{picture}")
     costs, parents, exclusions = {}, {}, {}
-    for source, gate in ((opening, "LAT26_before_vote"), (wartime, "LAT26_internal_war")):
+    for source, gate in ((opening, "LAT26_before_vote"), (wartime, "LAT26_internal_war"),
+                         (recovery, "LAT26_reconstruction")):
         for match in re.finditer(r"^(\t?)(?:shared_)?focus = \{(.*?)^\1\}", source, re.M | re.S):
             block = match[2]
             key = re.search(r"id = (\w+)", block)[1]
@@ -103,7 +160,7 @@ def check_focuses(game, loc, opening, wartime):
                 assert spirit in loc and spirit + "_desc" in loc and f"{spirit} = {{" in ideas
             if source == wartime:
                 assert costs[key] == 7
-    assert len(costs) == 28 and list(costs.values()).count(7) == 17
+    assert len(costs) == 50 and list(costs.values()).count(7) == 26
     for key in costs:
         assert parents[key] <= costs.keys()
         assert all(key in exclusions[other] for other in exclusions[key])
@@ -120,7 +177,7 @@ def check_focuses(game, loc, opening, wartime):
     while extra := set().union(*(parents[k] for k in required)) - required:
         required.update(extra)
     assert len(required) == 11
-    print("Five emergency orders, six shared wartime focuses and three city branches checked")
+    print("25 opening, 12 wartime and 13 reconstruction focuses checked")
     return sum(costs[key] for key in required)
 
 
@@ -131,7 +188,7 @@ def check_finance(game, loc):
         assert key in loc, key
     for key in re.findall(r'window_name = "(\w+)"|(\w+)_click =', logic):
         assert f'name = "{key[0] or key[1]}"' in gui, key
-    decisions = read(ROOT / "common/decisions/LAT26_finance.txt")
+    decisions = read(ROOT / "common/decisions/LAT26_finance.txt") + read(ROOT / "common/decisions/LAT26_relief.txt")
     icons = (game / "interface/decisions.gfx").read_text(encoding="utf-8-sig", errors="replace")
     for key in re.findall(r"^\t(LAT26_\w+) = \{", decisions, re.M):
         assert key in loc and key + "_desc" in loc, key
@@ -160,6 +217,8 @@ def check_history(directory):
     assert first["date"] == "2026.2.1" and third["date"] == "2026.4.1"
     assert len(first["countries"]["LAT"]["fully_controlled_states"]) == 8
     active = {k: v for k, v in first["countries"].items() if v.get("name")}
+    assert len(active) == 198 and all(v.get("armies") for v in active.values())
+    assert sum("took idea: LAT26_union" in line for line in first["logs"]) == 27
     diplomacy = read(ROOT / "common/scripted_effects/LAT26_diplomacy.txt")
     members = set(re.findall(r"add_to_faction = (\w+)", diplomacy))
     assert members <= active.keys(), members - active.keys()

@@ -1,0 +1,258 @@
+shared_focus = {
+	id = LAT26_reconnect
+	icon = GFX_goal_generic_construct_infrastructure
+	x = 3
+	y = 0
+	cost = 1
+	available = {
+		LAT26_reconstruction = yes
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	completion_reward = {
+		add_timed_idea = { idea = LAT26_repairs days = 90 }
+	}
+}
+shared_focus = {
+	id = LAT26_families
+	icon = GFX_goal_generic_consumer_goods
+	x = 1
+	y = 1
+	cost = 2
+	prerequisite = { focus = LAT26_reconnect }
+	available = {
+		LAT26_reconstruction = yes
+		LAT26_afford_40 = yes
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	completion_reward = {
+		LAT26_pay_40 = yes
+		add_stability = 0.06
+	}
+}
+shared_focus = {
+	id = LAT26_audit
+	icon = GFX_goal_generic_political_pressure
+	x = 5
+	y = 1
+	cost = 2
+	prerequisite = { focus = LAT26_reconnect }
+	available = {
+		LAT26_reconstruction = yes
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	completion_reward = {
+		custom_effect_tooltip = LAT26_audit_tt
+		hidden_effect = {
+			add_to_variable = { LAT26_cash = 60 }
+			LAT26_settle_payroll = yes
+		}
+	}
+}
+shared_focus = {
+	id = LAT26_settlement
+	icon = GFX_goal_generic_improve_relations
+	x = 3
+	y = 2
+	cost = 2
+	prerequisite = { focus = LAT26_families }
+	prerequisite = { focus = LAT26_audit }
+	available = {
+		LAT26_reconstruction = yes
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	completion_reward = {
+		add_stability = 0.05
+		add_political_power = 75
+	}
+}
+
+focus_tree = {
+	id = LAT26_riga_peace
+	country = { factor = 0 }
+	default = no
+	initial_show_position = { focus = LAT26_riga_civil }
+	shared_focus = LAT26_reconnect
+
+	focus = {
+		id = LAT26_riga_civil
+		icon = GFX_goal_generic_national_unity
+		x = 9
+		y = 0
+		cost = 2
+		available = {
+			LAT26_reconstruction = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			add_political_power = 90
+		}
+	}
+	focus = {
+		id = LAT26_riga_works
+		icon = GFX_goal_generic_construction
+		x = 9
+		y = 1
+		cost = 2
+		prerequisite = { focus = LAT26_riga_civil }
+		available = {
+			LAT26_reconstruction = yes
+			LAT26_afford_80 = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			LAT26_pay_80 = yes
+			808 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = LAT26_riga_mandate
+		icon = GFX_goal_generic_trade
+		x = 9
+		y = 2
+		cost = 3
+		prerequisite = { focus = LAT26_riga_works }
+		available = {
+			LAT26_reconstruction = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			add_stability = 0.07
+			add_political_power = 45
+		}
+	}
+}
+
+focus_tree = {
+	id = LAT26_liepaja_peace
+	country = { factor = 0 }
+	default = no
+	initial_show_position = { focus = LAT26_liepaja_civil }
+	shared_focus = LAT26_reconnect
+
+	focus = {
+		id = LAT26_liepaja_civil
+		icon = GFX_goal_generic_national_unity
+		x = 9
+		y = 0
+		cost = 2
+		available = {
+			LAT26_reconstruction = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 40
+		}
+	}
+	focus = {
+		id = LAT26_liepaja_works
+		icon = GFX_goal_generic_construction
+		x = 9
+		y = 1
+		cost = 2
+		prerequisite = { focus = LAT26_liepaja_civil }
+		available = {
+			LAT26_reconstruction = yes
+			LAT26_afford_80 = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			LAT26_pay_80 = yes
+			1082 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = LAT26_liepaja_mandate
+		icon = GFX_goal_generic_trade
+		x = 9
+		y = 2
+		cost = 3
+		prerequisite = { focus = LAT26_liepaja_works }
+		available = {
+			LAT26_reconstruction = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			add_to_variable = { LAT26_tax_bonus = 15 }
+			custom_effect_tooltip = LAT26_freight_tt
+			LAT26_forecast = yes
+		}
+	}
+}
+
+focus_tree = {
+	id = LAT26_daugavpils_peace
+	country = { factor = 0 }
+	default = no
+	initial_show_position = { focus = LAT26_daugavpils_civil }
+	shared_focus = LAT26_reconnect
+
+	focus = {
+		id = LAT26_daugavpils_civil
+		icon = GFX_goal_generic_national_unity
+		x = 9
+		y = 0
+		cost = 2
+		available = {
+			LAT26_reconstruction = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			add_stability = 0.08
+		}
+	}
+	focus = {
+		id = LAT26_daugavpils_works
+		icon = GFX_goal_generic_construction
+		x = 9
+		y = 1
+		cost = 2
+		prerequisite = { focus = LAT26_daugavpils_civil }
+		available = {
+			LAT26_reconstruction = yes
+			LAT26_afford_80 = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			LAT26_pay_80 = yes
+			1083 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+	focus = {
+		id = LAT26_daugavpils_mandate
+		icon = GFX_goal_generic_trade
+		x = 9
+		y = 2
+		cost = 3
+		prerequisite = { focus = LAT26_daugavpils_works }
+		available = {
+			LAT26_reconstruction = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+}

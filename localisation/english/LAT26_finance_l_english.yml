@@ -26,7 +26,7 @@
  LAT26_members: "[LAT26_label_eu][LAT26_label_nato][LAT26_label_csto][LAT26_label_jef][LAT26_label_aukus][LAT26_label_quad][LAT26_label_mercosur][LAT26_label_none]"
  LAT26_blank: ""
  LAT26_badge_none: "No active programmes"
- LAT26_ledger_hint: "Use Decisions to invest or raise funds. A shortfall costs 2% stability and 15 political power each month."
+ LAT26_ledger_hint: "Unpaid wages   EUR [?LAT26_debt|0]M\nUse Decisions to pay arrears and resume recruitment."
  LAT26_audit_tt: "Release §GEUR 60M§! from the emergency reserve."
  LAT26_quay_tt: "The country controlling Liepāja earns §GEUR 8M§! in monthly port fees."
  LAT26_rail_tt: "The EU reimburses §GEUR 60M§! of the construction cost."

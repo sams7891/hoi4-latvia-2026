@@ -1,0 +1,66 @@
+scripted_gui = {
+	LAT26_tax_info = {
+		context_type = selected_state_context
+		parent_window_token = selected_state_view
+		window_name = "LAT26_state_tax"
+		visible = { has_variable = LAT26_local_tax }
+		ai_enabled = { always = no }
+	}
+	LAT26_politics = {
+		context_type = player_context
+		parent_window_token = politics_tab
+		window_name = "LAT26_cabinet"
+		visible = { has_variable = LAT26_cash }
+		ai_enabled = { always = no }
+		triggers = {
+			LAT26_treasurer_button_click_enabled = { has_political_power > 34 NOT = { has_idea = LAT26_treasurer } }
+			LAT26_engineer_button_click_enabled = { has_political_power > 34 NOT = { has_idea = LAT26_engineer } }
+			LAT26_quartermaster_button_click_enabled = { has_political_power > 34 NOT = { has_idea = LAT26_quartermaster } }
+		}
+		effects = {
+			LAT26_treasurer_button_click = {
+				LAT26_replace_minister = yes
+				add_ideas = LAT26_treasurer
+				LAT26_forecast = yes
+			}
+			LAT26_engineer_button_click = {
+				LAT26_replace_minister = yes
+				add_ideas = LAT26_engineer
+				LAT26_forecast = yes
+			}
+			LAT26_quartermaster_button_click = {
+				LAT26_replace_minister = yes
+				add_ideas = LAT26_quartermaster
+				LAT26_forecast = yes
+			}
+			LAT26_eu_button_click = {
+				if = {
+					limit = { has_country_flag = LAT26_eu_open }
+					clr_country_flag = LAT26_eu_open
+					else = { set_country_flag = LAT26_eu_open }
+				}
+			}
+		}
+	}
+	LAT26_eu_panel = {
+		context_type = player_context
+		parent_window_token = politics_tab
+		window_name = "LAT26_eu_menu"
+		visible = { has_country_flag = LAT26_eu_open }
+		ai_enabled = { always = no }
+		triggers = {
+			LAT26_grant_button_click_enabled = { LAT26_eu_project = yes }
+			LAT26_exchange_button_click_enabled = { LAT26_eu_project = yes }
+		}
+		effects = {
+			LAT26_grant_button_click = {
+				LAT26_pay_60 = yes
+				add_timed_idea = { idea = LAT26_grant days = 180 }
+			}
+			LAT26_exchange_button_click = {
+				LAT26_pay_60 = yes
+				add_timed_idea = { idea = LAT26_exchange days = 180 }
+			}
+		}
+	}
+}

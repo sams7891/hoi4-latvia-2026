@@ -1,0 +1,41 @@
+add_namespace = lat26
+
+news_event = {
+	id = lat26.4
+	title = lat26.4.t
+	desc = lat26.4.d
+	picture = GFX_news_event_generic_riot
+	major = yes
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = { name = lat26.4.a }
+}
+
+country_event = {
+	id = lat26.5
+	title = lat26.5.t
+	desc = lat26.5.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = lat26.5.a
+		trigger = { controls_state = 808 }
+		ai_chance = { factor = 4 }
+		set_capital = { state = 808 remember_old_capital = no }
+		LAT26_restore_republic = yes
+	}
+	option = {
+		name = lat26.5.b
+		trigger = { controls_state = 1082 }
+		ai_chance = { factor = 1 }
+		set_capital = { state = 1082 remember_old_capital = no }
+		LAT26_restore_republic = yes
+	}
+	option = {
+		name = lat26.5.c
+		trigger = { controls_state = 1083 }
+		ai_chance = { factor = 1 }
+		set_capital = { state = 1083 remember_old_capital = no }
+		LAT26_restore_republic = yes
+	}
+}

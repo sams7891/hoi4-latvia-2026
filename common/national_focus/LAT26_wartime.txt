@@ -39,6 +39,7 @@ shared_focus = {
 			hidden_effect = {
 				add_to_variable = { LAT26_cash = 20 }
 				clamp_variable = { var = LAT26_cash max = 9999 }
+			LAT26_settle_payroll = yes
 			}
 		}
 	}
@@ -62,6 +63,7 @@ shared_focus = {
 		hidden_effect = {
 			add_to_variable = { LAT26_cash = 60 }
 			clamp_variable = { var = LAT26_cash max = 9999 }
+			LAT26_settle_payroll = yes
 		}
 		add_stability = -0.02
 	}
@@ -74,6 +76,7 @@ shared_focus = {
 	y = 0
 	cost = 1
 	available = {
+		NOT = { has_idea = LAT26_unpaid }
 		LAT26_internal_war = yes
 	}
 	cancel_if_invalid = yes
