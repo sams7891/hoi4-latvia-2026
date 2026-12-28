@@ -1,0 +1,47 @@
+sub_units = {
+	LAT26_territorial = {
+		abbreviation = "TDF"
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 600
+		ai_priority = 200
+		active = yes
+		type = { infantry }
+		group = infantry
+		categories = { category_front_line category_light_infantry category_all_infantry category_army }
+		combat_width = 2
+		max_strength = 18
+		max_organisation = 63
+		default_morale = 0.35
+		manpower = 480
+		training_time = 40
+		suppression = 1
+		weight = 0.4
+		supply_consumption = 0.045
+		need = { infantry_equipment = 60 }
+		urban = { defence = 0.1 }
+	}
+	LAT26_mobile = {
+		abbreviation = "IFV"
+		sprite = mechanized
+		map_icon_category = infantry
+		priority = 610
+		ai_priority = 180
+		active = yes
+		type = { mechanized }
+		group = mobile
+		categories = { category_front_line category_all_infantry category_army category_vehicle_infantry category_mobile_and_mobile_combat_sup }
+		combat_width = 2
+		max_strength = 24
+		max_organisation = 55
+		default_morale = 0.3
+		manpower = 620
+		training_time = 75
+		suppression = 1.5
+		weight = 0.85
+		supply_consumption = 0.11
+		essential = { infantry_equipment mechanized_equipment }
+		transport = mechanized_equipment
+		need = { infantry_equipment = 65 mechanized_equipment = 24 }
+	}
+}

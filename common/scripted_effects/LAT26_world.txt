@@ -1,0 +1,21 @@
+LAT26_world_start = {
+	LAT26_modern_start = yes
+	set_politics = { ruling_party = democratic elections_allowed = no }
+	set_popularities = { democratic = 65 neutrality = 25 communism = 10 fascism = 0 }
+	set_stability = 0.65
+	set_war_support = 0.35
+}
+
+LAT26_form_garrison = {
+	capital_scope = {
+		create_unit = {
+			division = "division_template = \"Territorial Defence Group\" start_experience_factor = 0.3 start_equipment_factor = 1.0"
+			owner = PREV
+			count = 3
+		}
+		create_unit = {
+			division = "division_template = \"Mechanized Task Force\" start_experience_factor = 0.4 start_equipment_factor = 1.0"
+			owner = PREV
+		}
+	}
+}

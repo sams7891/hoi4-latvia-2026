@@ -1,0 +1,44 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_unit_LAT26_territorial_icon_medium"
+		textureFile = "gfx/interface/counters/divisions_large/unit_infantry_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_LAT26_territorial_icon_medium_white"
+		textureFile = "gfx/interface/counters/divisions_small/onmap_unit_infantry_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_LAT26_territorial_icon_small"
+		textureFile = "gfx/texticons/unit_infantry_icon_small.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_unit_LAT26_mobile_icon_medium"
+		textureFile = "gfx/interface/counters/divisions_large/unit_mechanized_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_LAT26_mobile_icon_medium_white"
+		textureFile = "gfx/interface/counters/divisions_small/onmap_unit_mechanized_icon.dds"
+		noOfFrames = 2
+	}
+	spriteType = {
+		name = "GFX_unit_LAT26_mobile_icon_small"
+		textureFile = "gfx/texticons/unit_mechanized_icon_small.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_LAT26_rifle_kit_medium"
+		textureFile = "gfx/interface/technologies/infantry_weapons3.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_wheeled_ifv_medium"
+		textureFile = "gfx/interface/technologies/mechanized_equipment_3.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_logistics_truck_medium"
+		textureFile = "gfx/interface/technologies/motorized_equipment_1.dds"
+	}
+}

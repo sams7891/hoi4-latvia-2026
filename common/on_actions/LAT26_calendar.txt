@@ -1,0 +1,25 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			# One deployment pass for countries that actually own land at game start.
+			if = {
+				limit = { NOT = { has_global_flag = LAT26_garrisons_ready } }
+				set_global_flag = LAT26_garrisons_ready
+				every_country = {
+					limit = { NOT = { tag = LAT } }
+					LAT26_form_garrison = yes
+				}
+			}
+			LAT = {
+				if = {
+					limit = { NOT = { has_global_flag = LAT26_calendar_set } }
+					set_global_flag = LAT26_calendar_set
+					activate_mission = LAT26_march_vote
+					country_event = { id = lat26.1 hours = 2 }
+					country_event = { id = lat26.2 days = 56 }
+					country_event = { id = lat26.3 days = 84 }
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,92 @@
+LAT26_mobilize = {
+	if = {
+		limit = { tag = LAT }
+		add_stability = 0.13
+		add_war_support = 0.46
+		else = {
+			set_stability = 0.52
+			set_war_support = 0.78
+		}
+	}
+	add_manpower = 6500
+	add_equipment_to_stockpile = { type = LAT26_rifle_kit amount = 550 }
+	add_equipment_to_stockpile = { type = LAT26_wheeled_ifv amount = 85 }
+	add_equipment_to_stockpile = { type = LAT26_logistics_truck amount = 60 }
+	add_equipment_to_stockpile = { type = train_equipment_1 amount = 6 }
+}
+
+LAT26_start_war = {
+	set_global_flag = LAT26_split
+	# HOI4 permits a single native revolt. The eastern side forms separately.
+	start_civil_war = {
+		ruling_party = democratic
+		ideology = neutrality
+		capital = 1082
+		states = { 190 1082 }
+		size = 0.33
+		army_ratio = 0.33
+	}
+	random_other_country = {
+		limit = { original_tag = LAT has_government = neutrality }
+		save_global_event_target_as = LAT26_west
+		set_cosmetic_tag = LAT26_WEST
+		LAT26_mobilize = yes
+		load_oob = "LAT26_west"
+		if = {
+			limit = { has_global_flag = LAT26_workshops }
+			add_equipment_to_stockpile = { type = LAT26_wheeled_ifv amount = 100 }
+			army_experience = 25
+		}
+	}
+	create_dynamic_country = {
+		original_tag = LAT
+		copy_tag = LAT
+		save_global_event_target_as = LAT26_east
+		transfer_state = 1083
+		transfer_state = 810
+		set_capital = { state = 1083 }
+		LAT = {
+			every_core_state = { add_core_of = event_target:LAT26_east }
+		}
+		set_politics = { ruling_party = communism elections_allowed = no }
+		set_popularities = { democratic = 20 neutrality = 15 communism = 65 fascism = 0 }
+		set_party_name = { ideology = communism name = LAT26_congress long_name = LAT26_congress_long }
+		create_country_leader = {
+			name = "Zane Krūmiņa"
+			picture = GFX_portrait_generic_europe_female_03
+			ideology = marxism
+			expire = "2050.1.1"
+			traits = { }
+		}
+		set_cosmetic_tag = LAT26_EAST
+		if = {
+			limit = { NOT = { has_template = "Territorial Defence Group" } }
+			load_oob = "LAT26_modern"
+		}
+		LAT26_mobilize = yes
+		load_oob = "LAT26_east"
+		1083 = {
+			create_unit = {
+				division = "division_template = \"Territorial Defence Group\" start_experience_factor = 0.30 start_equipment_factor = 1.0"
+				owner = PREV
+				count = 2
+			}
+		}
+		if = {
+			limit = { has_global_flag = LAT26_apprentices }
+			add_manpower = 3500
+			add_equipment_to_stockpile = { type = LAT26_rifle_kit amount = 500 }
+		}
+		declare_war_on = { target = LAT type = annex_everything }
+		declare_war_on = { target = event_target:LAT26_west type = annex_everything }
+	}
+	set_cosmetic_tag = LAT26_CENTRE
+	LAT26_mobilize = yes
+	load_oob = "LAT26_central"
+	if = {
+		limit = { has_global_flag = LAT26_interchange }
+		add_equipment_to_stockpile = { type = LAT26_logistics_truck amount = 150 }
+		add_equipment_to_stockpile = { type = train_equipment_1 amount = 25 }
+	}
+	log = "LAT26: [ROOT.GetName] faces [LAT26_west.GetName] and [LAT26_east.GetName]"
+}

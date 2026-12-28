@@ -1,0 +1,4 @@
+LAT26_inactive = {
+	allowed = { always = no }
+	visible = { always = no }
+}

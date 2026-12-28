@@ -1,0 +1,68 @@
+add_namespace = lat26
+
+country_event = {
+	id = lat26.1
+	title = lat26.1.t
+	desc = lat26.1.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	fire_only_once = yes
+	option = {
+		name = lat26.1.a
+		add_political_power = 35
+	}
+	option = {
+		name = lat26.1.b
+		add_stability = 0.04
+	}
+}
+
+country_event = {
+	id = lat26.2
+	title = lat26.2.t
+	desc = lat26.2.d
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = { LAT26_before_vote = yes }
+	option = {
+		name = lat26.2.a
+		add_war_support = 0.07
+	}
+	option = {
+		name = lat26.2.b
+		add_equipment_to_stockpile = { type = LAT26_rifle_kit amount = 300 }
+	}
+}
+
+country_event = {
+	id = lat26.3
+	title = lat26.3.t
+	desc = lat26.3.d
+	picture = GFX_report_event_generic_riot
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = LAT
+		NOT = { has_global_flag = LAT26_split }
+	}
+	# The war begins even when the player leaves this window unanswered.
+	immediate = { LAT26_start_war = yes }
+	option = {
+		name = lat26.3.a
+		ai_chance = { factor = 100 }
+		custom_effect_tooltip = LAT26_centre_tt
+	}
+	option = {
+		name = lat26.3.b
+		ai_chance = { factor = 0 }
+		custom_effect_tooltip = LAT26_west_tt
+		hidden_effect = { event_target:LAT26_west = { change_tag_from = ROOT } }
+	}
+	option = {
+		name = lat26.3.c
+		ai_chance = { factor = 0 }
+		custom_effect_tooltip = LAT26_east_tt
+		hidden_effect = { event_target:LAT26_east = { change_tag_from = ROOT } }
+	}
+}

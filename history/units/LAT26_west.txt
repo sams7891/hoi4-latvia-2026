@@ -1,0 +1,43 @@
+units = {
+	division = {
+		name = "Karosta"
+		location = 9262
+		division_template = "Mechanized Task Force"
+		start_experience_factor = 0.45
+		start_equipment_factor = 1.0
+		force_equipment_variants = {
+			LAT26_rifle_kit = { owner = "LAT" }
+			LAT26_wheeled_ifv = { owner = "LAT" }
+		}
+	}
+	division = {
+		name = "Osta"
+		location = 9262
+		division_template = "Territorial Defence Group"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+		force_equipment_variants = {
+			LAT26_rifle_kit = { owner = "LAT" }
+		}
+	}
+	division = {
+		name = "Ventspils"
+		location = 3296
+		division_template = "Territorial Defence Group"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+		force_equipment_variants = {
+			LAT26_rifle_kit = { owner = "LAT" }
+		}
+	}
+	division = {
+		name = "Grobiņa"
+		location = 11246
+		division_template = "Territorial Defence Group"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+		force_equipment_variants = {
+			LAT26_rifle_kit = { owner = "LAT" }
+		}
+	}
+}

@@ -1,0 +1,19 @@
+state = {
+	id = 12
+	name = "STATE_12"
+	manpower = 220000
+	state_category = town
+	resources = { steel = 1 }
+	provinces = { 3388 9317 9501 10493 11302 }
+	history = {
+		owner = LAT
+		add_core_of = LAT
+		victory_points = { 10493 3 }
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 2
+			air_base = 2
+		}
+	}
+	local_supplies = 2.0
+}

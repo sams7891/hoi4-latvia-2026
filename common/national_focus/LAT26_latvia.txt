@@ -1,0 +1,184 @@
+focus_tree = {
+	id = LAT26_latvia
+	country = {
+		factor = 0
+		modifier = { add = 100 tag = LAT }
+	}
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = LAT26_hearing }
+
+	focus = {
+		id = LAT26_hearing
+		icon = GFX_goal_generic_political_pressure
+		x = 5
+		y = 0
+		cost = 2
+		available = { LAT26_before_vote = yes }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			add_political_power = 55
+		}
+	}
+
+	focus = {
+		id = LAT26_metalurgs
+		icon = GFX_goal_generic_construction
+		x = 1
+		y = 1
+		cost = 2
+		prerequisite = { focus = LAT26_hearing }
+		available = { LAT26_before_vote = yes }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			1082 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = LAT26_berth
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 1
+		y = 2
+		cost = 2
+		prerequisite = { focus = LAT26_metalurgs }
+		available = { LAT26_before_vote = yes }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			1082 = { add_building_construction = { type = naval_base level = 2 province = 9262 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = LAT26_karosta
+		icon = GFX_goal_generic_army_motorized
+		x = 1
+		y = 3
+		cost = 2
+		prerequisite = { focus = LAT26_berth }
+		available = { LAT26_before_vote = yes }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			1082 = { add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			set_global_flag = LAT26_workshops
+			custom_effect_tooltip = LAT26_workshops_tt
+		}
+	}
+
+	focus = {
+		id = LAT26_clinics
+		icon = GFX_goal_generic_national_unity
+		x = 5
+		y = 1
+		cost = 2
+		prerequisite = { focus = LAT26_hearing }
+		available = { LAT26_before_vote = yes }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			add_stability = 0.06
+		}
+	}
+
+	focus = {
+		id = LAT26_housing
+		icon = GFX_goal_generic_consumer_goods
+		x = 5
+		y = 2
+		cost = 2
+		prerequisite = { focus = LAT26_clinics }
+		available = { LAT26_before_vote = yes }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			12 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
+			add_stability = 0.03
+		}
+	}
+
+	focus = {
+		id = LAT26_skills
+		icon = GFX_goal_generic_production
+		x = 5
+		y = 3
+		cost = 2
+		prerequisite = { focus = LAT26_housing }
+		available = { LAT26_before_vote = yes }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			1083 = { add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
+			set_global_flag = LAT26_apprentices
+			custom_effect_tooltip = LAT26_apprentices_tt
+		}
+	}
+
+	focus = {
+		id = LAT26_iecava
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 9
+		y = 1
+		cost = 2
+		prerequisite = { focus = LAT26_hearing }
+		available = { LAT26_before_vote = yes }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			809 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+	}
+
+	focus = {
+		id = LAT26_southern
+		icon = GFX_focus_NOR_complete_the_sourthern_railway_network
+		x = 9
+		y = 2
+		cost = 2
+		prerequisite = { focus = LAT26_iecava }
+		available = { LAT26_before_vote = yes }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			build_railway = { level = 4 path = { 9340 6222 6342 } }
+		}
+	}
+
+	focus = {
+		id = LAT26_terminal
+		icon = GFX_goal_generic_trade
+		x = 9
+		y = 3
+		cost = 2
+		prerequisite = { focus = LAT26_southern }
+		available = { LAT26_before_vote = yes }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			1084 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			set_global_flag = LAT26_interchange
+			custom_effect_tooltip = LAT26_interchange_tt
+		}
+	}
+
+	focus = {
+		id = LAT26_compact
+		icon = GFX_goal_generic_improve_relations
+		x = 5
+		y = 4
+		cost = 5
+		prerequisite = { focus = LAT26_karosta }
+		prerequisite = { focus = LAT26_skills }
+		prerequisite = { focus = LAT26_terminal }
+		available = { LAT26_before_vote = yes }
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		completion_reward = {
+			add_stability = 0.15
+			add_political_power = 120
+		}
+	}
+}

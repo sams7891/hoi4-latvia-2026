@@ -1,0 +1,30 @@
+LAT26_modern_start = {
+	set_research_slots = 3
+	set_technology = {
+		infantry_weapons = 1
+		infantry_weapons1 = 1
+		infantry_weapons2 = 1
+		improved_infantry_weapons = 1
+		improved_infantry_weapons_2 = 1
+		advanced_infantry_weapons = 1
+		tech_trucks = 1
+		motorised_infantry = 1
+		mechanised_infantry = 1
+		mechanised_infantry2 = 1
+		mechanised_infantry3 = 1
+		tech_support = 1
+		basic_train = 1
+		basic_machine_tools = 1
+		improved_machine_tools = 1
+		advanced_machine_tools = 1
+		concentrated_industry = 1
+		concentrated_industry2 = 1
+		concentrated_industry3 = 1
+		concentrated_industry4 = 1
+		concentrated_industry5 = 1
+	}
+	add_equipment_to_stockpile = { type = LAT26_rifle_kit amount = 450 }
+	add_equipment_to_stockpile = { type = LAT26_wheeled_ifv amount = 60 }
+	add_equipment_to_stockpile = { type = LAT26_logistics_truck amount = 100 }
+	add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 }
+}

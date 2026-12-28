@@ -1,0 +1,22 @@
+bookmarks = {
+	bookmark = {
+		name = "LAT26_bookmark"
+		desc = "LAT26_bookmark_desc"
+		date = 2026.1.1.12
+		picture = "GFX_select_date_1936"
+		default_country = "LAT"
+		default = yes
+		"LAT" = {
+			history = "LAT26_history"
+			ideology = democratic
+			version = base_game
+			focuses = {
+				LAT26_hearing
+				LAT26_metalurgs
+				LAT26_iecava
+			}
+		}
+		"---" = { history = "LAT26_other" }
+		effect = { randomize_weather = 22345 }
+	}
+}

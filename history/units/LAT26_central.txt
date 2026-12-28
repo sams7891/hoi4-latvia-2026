@@ -1,0 +1,22 @@
+units = {
+	division = {
+		name = "Mārupes rezerve"
+		location = 9340
+		division_template = "Territorial Defence Group"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+		force_equipment_variants = {
+			LAT26_rifle_kit = { owner = "LAT" }
+		}
+	}
+	division = {
+		name = "Gauja"
+		location = 9317
+		division_template = "Territorial Defence Group"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+		force_equipment_variants = {
+			LAT26_rifle_kit = { owner = "LAT" }
+		}
+	}
+}

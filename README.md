@@ -1,0 +1,53 @@
+# Latvia 2026 · Eighty-Four Days
+
+A single-player, English-language Hearts of Iron IV scenario for the 1.20.2 series. Start a new game as Latvia on 1 January 2026. A fictional confidence vote on 26 March splits the country into three armed camps.
+
+## Playing the opening
+
+Open the national focus tree and take **A Hearing in the Saeima**. Follow the countdown in Decisions. One uninterrupted run fits the hearing and five more two-week projects. Ratifying the whole compact takes 175 days. The calendar event fires after 84 days even if you ignore the tree or accelerate focus progress.
+
+| Command | Starting territory | Project that helps it |
+| --- | --- | --- |
+| Rīga Emergency Government | Rīga, Pierīga, Vidzeme and Zemgale | Rīga Central Interchange supplies 150 trucks and 25 trains. |
+| Liepāja Port Council | Liepāja and Kurzeme | The Karosta Repair Shift supplies 100 IFVs and 25 army experience. |
+| Daugavpils Workers’ Congress | Daugavpils and Latgale | Daugavpils Training Guarantee adds 3,500 reservists and 500 rifle kits. |
+
+Choose a side in **Three orders for the same train**. The fighting begins as the window opens. Pause before deciding. The AI stays with Rīga. Each side relies on territorial battalions and wheeled infantry fighting vehicles.
+
+## Install
+
+This workspace is prepared locally. Select **Latvia 2026 - Eighty-Four Days** in the Paradox launcher, enable it alone in a playset and start a fresh campaign. The previous playset is unchanged.
+
+A fresh Git checkout needs one preparation pass. Python 3.10 or later reads the local game installation and writes a launcher descriptor and text overrides. From the repository root in PowerShell, run
+
+```powershell
+$hoi = Join-Path ([Environment]::GetFolderPath("MyDocuments")) "Paradox Interactive\Hearts of Iron IV"
+python tools/LAT26_prepare.py --register "$hoi"
+python tools/LAT26_check.py
+```
+
+For another Steam library, supply `--game "path to Hearts of Iron IV"` to both scripts. Re-run preparation after moving the folder or updating the generator. Check the state IDs and building coordinates before porting to another game version. No game installation files are modified.
+
+## Scope and files
+
+- `descriptor.mod`, `common/bookmarks/LAT26_january.txt` and `common/defines/LAT26_dates.lua` define the 2026–2046 scenario and isolate historical scripts.
+- `history/states/` contains five intentional Latvian overrides and the three additions 1082–1084. City provinces 9340, 9262 and 310 are single-province states. All 29 original Latvian provinces are retained. Populations and factory counts are gameplay estimates.
+- `common/national_focus/`, `common/continuous_focus/`, `common/decisions/`, `common/on_actions/`, `common/scripted_triggers/`, `common/scripted_effects/` and `events/LAT26_crisis.txt` implement the opening and handover. Only Latvia has playable national focuses. There is no postwar tree yet.
+- `history/countries/LAT - Latvia.txt`, `history/units/`, `common/units/` and `interface/LAT26_units.gfx` define the armies and equipment. Other countries use a common placeholder government and four ground formations per active country. The map outside Latvia is based on the earlier vanilla borders. Worldwide borders, politicians, research, aviation and fleets have not been converted to 2026.
+- `localisation/english/LAT26_l_english.yml` supplies the English text. The mod reuses game icons, generic portraits, flags and a period bookmark illustration. Custom modern artwork, faction flags, portraits and unit models are absent.
+- `tools/LAT26_prepare.py` generates local copies of building positions, background country files, dated state overrides, script enums, title styles and inactive WWII identifiers. Those generated files are excluded from Git. The inactive IDs satisfy references in vanilla characters, ideas and interface conditions.
+- `tools/LAT26_check.py` checks the province partition, script braces, localisation, sprites, timing and player handover references. With `--history "$hoi\history_dump"` it also checks the February through April snapshots from a fresh `-debug -hands_off` run.
+
+## Test results
+
+On HOI4 1.20.2.1, the final unattended run started on 1 January 2026 and reached June. The February snapshot showed all eight Latvian states and four ground formations in each of 96 other active countries. The log recorded the split at noon on 26 March. The April snapshot showed three mutually hostile commands with six formations apiece. The AI finished the southern railway and Rīga interchange before the vote.
+
+HOI4 reported internal trade influence and army theatre assertions during the split. An earlier run also reported a front assignment assertion. The simulation continued. Interactive tag switching, the countdown display, visual placement of buildings and the final peace settlement still need manual verification.
+
+## Manual test
+
+Launch with `-debug` and the mod enabled. Start as Latvia, verify the city map labels and inspect the focus and decision screens. Save just before the March vote and try each option from the same save. Check the controlled side, its capital, six starting formations in a normal run and two enemies. For a quick handover test, enter `event lat26.3 LAT` in a fresh campaign. Review `logs/error.log` and `logs/game.log` in the HOI4 documents folder.
+
+## Inspiration
+
+The cabinet, politicians and conflict are fictional. The focus branches draw on the [OECD’s 2026 Latvia survey](https://www.oecd.org/en/publications/oecd-economic-surveys-latvia-2026_34d15460-en/full-report/strengthening-fiscal-sustainability-and-economic-growth_64ae73fe.html), [Liepāja’s industrial park](https://liepaja-sez.lv/en/news-1/liepaja-industrial-park-development-continues-with-site-remediation/), [Berth No. 46](https://liepaja-sez.lv/en/home/decisions-adopted-by-the-liepaja-sez-board-on-19-august/) and [Rail Baltica’s southern section and Iecava site](https://www.railbaltica.org/news/green-light-for-large-scale-construction-works-on-the-rail-baltica-mainline-in-latvia/).

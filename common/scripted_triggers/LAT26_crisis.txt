@@ -1,0 +1,5 @@
+LAT26_before_vote = {
+	tag = LAT
+	NOT = { has_global_flag = LAT26_split }
+	date < 2026.3.26
+}

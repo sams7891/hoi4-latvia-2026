@@ -1,0 +1,33 @@
+capital = 808
+set_convoys = 20
+LAT26_modern_start = yes
+set_politics = { ruling_party = democratic elections_allowed = no }
+set_popularities = { democratic = 55 neutrality = 25 communism = 20 fascism = 0 }
+set_stability = 0.39
+set_war_support = 0.32
+add_ideas = limited_conscription
+set_party_name = { ideology = democratic name = LAT26_cabinet long_name = LAT26_cabinet_long }
+set_party_name = { ideology = neutrality name = LAT26_council long_name = LAT26_council_long }
+set_party_name = { ideology = communism name = LAT26_congress long_name = LAT26_congress_long }
+create_country_leader = {
+	name = "Ilze Straume"
+	picture = GFX_portrait_generic_europe_female_01
+	ideology = liberalism
+	expire = "2050.1.1"
+	traits = { }
+}
+create_country_leader = {
+	name = "Māris Vilnis"
+	picture = GFX_Portrait_Europe_Generic_2
+	ideology = centrism
+	expire = "2050.1.1"
+	traits = { }
+}
+create_country_leader = {
+	name = "Zane Krūmiņa"
+	picture = GFX_portrait_generic_europe_female_03
+	ideology = marxism
+	expire = "2050.1.1"
+	traits = { }
+}
+oob = "LAT26_guard"

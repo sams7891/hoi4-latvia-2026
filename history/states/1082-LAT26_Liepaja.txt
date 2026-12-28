@@ -1,0 +1,20 @@
+state = {
+	id = 1082
+	name = "STATE_1082"
+	manpower = 67000
+	state_category = city
+	provinces = { 9262 }
+	history = {
+		owner = LAT
+		add_core_of = LAT
+		victory_points = { 9262 10 }
+		buildings = {
+			infrastructure = 3
+			arms_factory = 1
+			industrial_complex = 2
+			dockyard = 1
+			9262 = { naval_base = 3 }
+		}
+	}
+	local_supplies = 2.0
+}

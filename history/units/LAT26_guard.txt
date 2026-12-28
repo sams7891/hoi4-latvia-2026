@@ -1,0 +1,79 @@
+division_template = {
+	name = "Territorial Defence Group"
+	regiments = {
+		LAT26_territorial = { x = 0 y = 0 }
+		LAT26_territorial = { x = 0 y = 1 }
+		LAT26_territorial = { x = 0 y = 2 }
+	}
+}
+division_template = {
+	name = "Mechanized Task Force"
+	regiments = {
+		LAT26_mobile = { x = 0 y = 0 }
+		LAT26_mobile = { x = 0 y = 1 }
+		LAT26_mobile = { x = 0 y = 2 }
+	}
+}
+units = {
+	division = {
+		name = "Ādaži"
+		location = 9340
+		division_template = "Mechanized Task Force"
+		start_experience_factor = 0.45
+		start_equipment_factor = 1.0
+		force_equipment_variants = {
+			LAT26_rifle_kit = { owner = "LAT" }
+			LAT26_wheeled_ifv = { owner = "LAT" }
+		}
+	}
+	division = {
+		name = "Vidzeme"
+		location = 10493
+		division_template = "Territorial Defence Group"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+		force_equipment_variants = {
+			LAT26_rifle_kit = { owner = "LAT" }
+		}
+	}
+	division = {
+		name = "Kurzeme"
+		location = 9262
+		division_template = "Territorial Defence Group"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+		force_equipment_variants = {
+			LAT26_rifle_kit = { owner = "LAT" }
+		}
+	}
+	division = {
+		name = "Latgale"
+		location = 310
+		division_template = "Territorial Defence Group"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+		force_equipment_variants = {
+			LAT26_rifle_kit = { owner = "LAT" }
+		}
+	}
+	division = {
+		name = "Zemgale"
+		location = 6222
+		division_template = "Territorial Defence Group"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+		force_equipment_variants = {
+			LAT26_rifle_kit = { owner = "LAT" }
+		}
+	}
+	division = {
+		name = "Rīgas sardze"
+		location = 9240
+		division_template = "Territorial Defence Group"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+		force_equipment_variants = {
+			LAT26_rifle_kit = { owner = "LAT" }
+		}
+	}
+}

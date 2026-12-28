@@ -1,0 +1,12 @@
+LAT26_emergency_session = {
+	LAT26_march_vote = {
+		icon = generic_political_discourse
+		allowed = { original_tag = LAT }
+		available = { has_completed_focus = LAT26_compact }
+		days_mission_timeout = 84
+		fire_only_once = yes
+		is_good = no
+		# The scheduled event starts the war, independently of this display.
+		timeout_effect = { custom_effect_tooltip = LAT26_vote_tt }
+	}
+}

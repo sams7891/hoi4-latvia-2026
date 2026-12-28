@@ -1,0 +1,18 @@
+version="0.1.0"
+tags={
+	"Alternative History"
+	"National Focuses"
+	"Military"
+}
+name="Latvia 2026 - Eighty-Four Days"
+supported_version="1.20.2.*"
+replace_path="common/bookmarks"
+replace_path="common/national_focus"
+replace_path="common/continuous_focus"
+replace_path="common/ai_focuses"
+replace_path="common/ai_strategy_plans"
+replace_path="common/ai_strategy"
+replace_path="common/on_actions"
+replace_path="common/decisions"
+replace_path="events"
+replace_path="history/countries"

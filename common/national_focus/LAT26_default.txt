@@ -1,0 +1,18 @@
+focus_tree = {
+	id = generic_focus
+	country = { factor = 1 }
+	default = yes
+	reset_on_civilwar = no
+}
+
+# Referenced by historical scripted effects. Neither tree is assigned.
+focus_tree = {
+	id = italian_focus
+	country = { factor = 0 }
+	default = no
+}
+focus_tree = {
+	id = soviet_focus
+	country = { factor = 0 }
+	default = no
+}

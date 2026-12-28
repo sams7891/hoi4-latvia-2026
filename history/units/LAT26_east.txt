@@ -1,0 +1,43 @@
+units = {
+	division = {
+		name = "Daugava"
+		location = 310
+		division_template = "Mechanized Task Force"
+		start_experience_factor = 0.45
+		start_equipment_factor = 1.0
+		force_equipment_variants = {
+			LAT26_rifle_kit = { owner = "LAT" }
+			LAT26_wheeled_ifv = { owner = "LAT" }
+		}
+	}
+	division = {
+		name = "Cietoksnis"
+		location = 310
+		division_template = "Territorial Defence Group"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+		force_equipment_variants = {
+			LAT26_rifle_kit = { owner = "LAT" }
+		}
+	}
+	division = {
+		name = "Rēzekne"
+		location = 222
+		division_template = "Territorial Defence Group"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+		force_equipment_variants = {
+			LAT26_rifle_kit = { owner = "LAT" }
+		}
+	}
+	division = {
+		name = "Austrumi"
+		location = 7482
+		division_template = "Territorial Defence Group"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+		force_equipment_variants = {
+			LAT26_rifle_kit = { owner = "LAT" }
+		}
+	}
+}
