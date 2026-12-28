@@ -75,11 +75,13 @@ LAT26_close_month = {
 
 # Snapshot the balance before HOI4 copies variables to the breakaway countries.
 LAT26_freeze_accounts = {
+	log = "LAT26 undivided cash [?LAT26_cash|0]"
 	set_variable = { global.LAT26_share = LAT26_cash }
 	divide_variable = { global.LAT26_share = 3 }
 	round_variable = global.LAT26_share
 	subtract_from_variable = { LAT26_cash = global.LAT26_share }
 	subtract_from_variable = { LAT26_cash = global.LAT26_share }
+	log = "LAT26 opening share [?LAT26_cash|0]"
 	if = {
 		limit = { LAT26_in_nato = yes }
 		leave_faction = yes
@@ -89,6 +91,7 @@ LAT26_freeze_accounts = {
 
 LAT26_regional_accounts = {
 	set_variable = { LAT26_cash = global.LAT26_share }
+	log = "LAT26 opening share [?LAT26_cash|0]"
 	set_variable = { LAT26_debt = 0 }
 	country_lock_all_division_template = no
 	LAT26_settle_payroll = yes

@@ -230,17 +230,25 @@ def check_history(directory):
     print("Background armies:", sum(bool(v.get("armies")) for k, v in active.items() if k != "LAT"), "/", len(active) - 1)
     sides = {"LAT", *third["countries"]["LAT"]["enemies"]}
     assert len(sides) == 3, sides
+    # Decisions and missed payroll can change balances before the April report.
+    def split_amount(tag, label):
+        prefix = f"untagged|{tag}|2026.3.26: LAT26 {label} "
+        rows = [line for line in third["logs"] if line.startswith(prefix)]
+        assert len(rows) == 1, (prefix, rows)
+        return int(rows[0][len(prefix):])
+
+    original = split_amount("LAT", "undivided cash")
     shares = []
     for tag in sorted(sides):
         side = third["countries"][tag]
         print(tag, side["name"], side["fully_controlled_states"], len(side["armies"]), "formations", side["enemies"])
         assert set(side["enemies"]) == sides - {tag} and side["armies"]
         row, = [line for line in third["logs"] if f"|{tag}|" in line and "LAT26 budget" in line]
-        cash, net, transfers = map(int, re.search(r"cash (\d+) net (-?\d+) transfers (\d+)", row).groups())
-        assert transfers == 0
-        shares.append(cash - net)
+        assert re.search(r"cash \d+ net -?\d+ transfers 0$", row), row
+        shares.append(split_amount(tag, "opening share"))
+    assert sum(shares) == original, (shares, original)
     assert max(shares) - min(shares) <= 1, shares
-    print("Pre-settlement cash shares (EUR millions):", shares)
+    print("March cash split (EUR millions):", original, "->", shares)
     print("March split confirmed in the April snapshot")
     if (directory / "3.txt").exists():
         check_campaign_focuses(sides, first, second, third, month(3))
