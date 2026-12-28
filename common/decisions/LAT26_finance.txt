@@ -1,0 +1,272 @@
+LAT26_public_budget = {
+	LAT26_levy = {
+		icon = generic_political_address
+		available = { check_variable = { LAT26_cash < 300 } }
+		cost = 35
+		days_re_enable = 90
+		complete_effect = {
+			custom_effect_tooltip = LAT26_levy_tt
+			hidden_effect = {
+				add_to_variable = { LAT26_cash = 160 }
+				clamp_variable = { var = LAT26_cash max = 9999 }
+			}
+			add_stability = -0.04
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	LAT26_tax = {
+		icon = generic_industry
+		custom_cost_trigger = { LAT26_afford_160 = yes }
+		custom_cost_text = LAT26_cost_160
+		fire_only_once = yes
+		complete_effect = {
+			LAT26_pay_160 = yes
+			custom_effect_tooltip = LAT26_tax_tt
+			hidden_effect = {
+				add_to_variable = { LAT26_tax_bonus = 12 }
+				LAT26_forecast = yes
+			}
+		}
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 0 check_variable = { LAT26_cash < 480 } }
+		}
+	}
+
+	LAT26_works = {
+		icon = generic_factory
+		custom_cost_trigger = { LAT26_afford_240 = yes }
+		custom_cost_text = LAT26_cost_240
+		days_re_enable = 120
+		complete_effect = {
+			LAT26_pay_240 = yes
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 0 check_variable = { LAT26_cash < 480 } }
+		}
+	}
+
+	LAT26_relief = {
+		icon = generic_civil_support
+		custom_cost_trigger = { LAT26_afford_80 = yes }
+		custom_cost_text = LAT26_cost_80
+		days_re_enable = 60
+		complete_effect = {
+			LAT26_pay_80 = yes
+			add_stability = 0.04
+		}
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 0 check_variable = { LAT26_cash < 480 } }
+		}
+	}
+
+	LAT26_reserves = {
+		icon = generic_army_support
+		custom_cost_trigger = { LAT26_afford_100 = yes }
+		custom_cost_text = LAT26_cost_100
+		days_re_enable = 45
+		complete_effect = {
+			LAT26_pay_100 = yes
+			add_manpower = 1800
+			add_equipment_to_stockpile = { type = LAT26_rifle_kit amount = 350 }
+		}
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 0 check_variable = { LAT26_cash < 480 } }
+		}
+	}
+
+	LAT26_motor_pool = {
+		icon = generic_trucks
+		custom_cost_trigger = { LAT26_afford_60 = yes }
+		custom_cost_text = LAT26_cost_60
+		days_re_enable = 30
+		complete_effect = {
+			LAT26_pay_60 = yes
+			add_equipment_to_stockpile = { type = LAT26_logistics_truck amount = 80 }
+			add_fuel = 5000
+		}
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 0 check_variable = { LAT26_cash < 480 } }
+		}
+	}
+
+	LAT26_armour = {
+		icon = generic_tank
+		custom_cost_trigger = { LAT26_afford_120 = yes }
+		custom_cost_text = LAT26_cost_120
+		days_re_enable = 45
+		complete_effect = {
+			LAT26_pay_120 = yes
+			add_equipment_to_stockpile = { type = LAT26_wheeled_ifv amount = 24 }
+			army_experience = 5
+		}
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 0 check_variable = { LAT26_cash < 480 } }
+		}
+	}
+}
+
+LAT26_cooperation = {
+	LAT26_cohesion = {
+		icon = generic_construction
+		visible = { LAT26_in_eu = yes }
+		custom_cost_trigger = { LAT26_afford_120 = yes }
+		custom_cost_text = LAT26_cost_120
+		days_re_enable = 180
+		complete_effect = {
+			LAT26_pay_120 = yes
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 0 check_variable = { LAT26_cash < 480 } }
+		}
+	}
+
+	LAT26_exercise = {
+		icon = generic_military
+		visible = { LAT26_in_nato = yes }
+		custom_cost_trigger = { LAT26_afford_60 = yes }
+		custom_cost_text = LAT26_cost_60
+		days_re_enable = 60
+		complete_effect = {
+			LAT26_pay_60 = yes
+			add_command_power = 20
+			army_experience = 20
+		}
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 0 check_variable = { LAT26_cash < 480 } }
+		}
+	}
+
+	LAT26_winter = {
+		icon = generic_trucks
+		visible = { LAT26_in_jef = yes }
+		custom_cost_trigger = { LAT26_afford_40 = yes }
+		custom_cost_text = LAT26_cost_40
+		days_re_enable = 60
+		complete_effect = {
+			LAT26_pay_40 = yes
+			add_equipment_to_stockpile = { type = LAT26_logistics_truck amount = 60 }
+			army_experience = 10
+		}
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 0 check_variable = { LAT26_cash < 480 } }
+		}
+	}
+
+	LAT26_rapid = {
+		icon = generic_army_support
+		visible = { LAT26_in_csto = yes }
+		custom_cost_trigger = { LAT26_afford_60 = yes }
+		custom_cost_text = LAT26_cost_60
+		days_re_enable = 60
+		complete_effect = {
+			LAT26_pay_60 = yes
+			add_manpower = 1200
+			army_experience = 15
+		}
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 0 check_variable = { LAT26_cash < 480 } }
+		}
+	}
+
+	LAT26_maritime = {
+		icon = generic_merge_plant_ship
+		visible = { LAT26_in_aukus = yes }
+		custom_cost_trigger = { LAT26_afford_80 = yes }
+		custom_cost_text = LAT26_cost_80
+		days_re_enable = 90
+		complete_effect = {
+			LAT26_pay_80 = yes
+			navy_experience = 30
+			add_command_power = 10
+		}
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 0 check_variable = { LAT26_cash < 480 } }
+		}
+	}
+
+	LAT26_sea_lift = {
+		icon = generic_trucks
+		visible = { LAT26_in_quad = yes }
+		custom_cost_trigger = { LAT26_afford_60 = yes }
+		custom_cost_text = LAT26_cost_60
+		days_re_enable = 60
+		complete_effect = {
+			LAT26_pay_60 = yes
+			add_fuel = 7000
+			add_equipment_to_stockpile = { type = LAT26_logistics_truck amount = 60 }
+		}
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 0 check_variable = { LAT26_cash < 480 } }
+		}
+	}
+
+	LAT26_customs = {
+		icon = generic_train
+		visible = { LAT26_in_mercosur = yes }
+		custom_cost_trigger = { LAT26_afford_80 = yes }
+		custom_cost_text = LAT26_cost_80
+		days_re_enable = 90
+		complete_effect = {
+			LAT26_pay_80 = yes
+			add_political_power = 35
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 15 }
+		}
+		ai_will_do = {
+			factor = 0.35
+			modifier = { factor = 0 check_variable = { LAT26_cash < 480 } }
+		}
+	}
+
+	LAT26_restore_seat = {
+		icon = generic_political_discourse
+		allowed = { original_tag = LAT }
+		visible = {
+			has_global_flag = LAT26_split
+			NOT = { has_country_flag = LAT26_recognition }
+		}
+		available = {
+			has_war = no
+			controls_state = 808
+			controls_state = 1082
+			controls_state = 1083
+			is_in_faction = no
+			USA = { is_faction_leader = yes }
+		}
+		custom_cost_trigger = { LAT26_afford_80 = yes }
+		custom_cost_text = LAT26_cost_80
+		fire_only_once = yes
+		complete_effect = {
+			LAT26_pay_80 = yes
+			set_country_flag = LAT26_recognition
+			set_rule = { can_join_factions = yes }
+			USA = { add_to_faction = ROOT }
+			hidden_effect = { LAT26_forecast = yes }
+			custom_effect_tooltip = LAT26_recognition_tt
+		}
+		ai_will_do = { factor = 1 }
+	}
+}

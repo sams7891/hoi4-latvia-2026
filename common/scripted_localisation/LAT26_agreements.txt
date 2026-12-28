@@ -1,0 +1,83 @@
+defined_text = {
+	name = LAT26_label_none
+	text = {
+		trigger = {
+			NOT = {
+				OR = {
+					LAT26_in_eu = yes
+					LAT26_in_nato = yes
+					LAT26_in_csto = yes
+					LAT26_in_jef = yes
+					LAT26_in_aukus = yes
+					LAT26_in_quad = yes
+					LAT26_in_mercosur = yes
+				}
+			}
+		}
+		localization_key = LAT26_badge_none
+	}
+	text = { localization_key = LAT26_blank }
+}
+
+defined_text = {
+	name = LAT26_label_nato
+	text = {
+		trigger = { LAT26_in_nato = yes }
+		localization_key = LAT26_badge_nato
+	}
+	text = { localization_key = LAT26_blank }
+}
+
+defined_text = {
+	name = LAT26_label_csto
+	text = {
+		trigger = { LAT26_in_csto = yes }
+		localization_key = LAT26_badge_csto
+	}
+	text = { localization_key = LAT26_blank }
+}
+
+defined_text = {
+	name = LAT26_label_eu
+	text = {
+		trigger = { LAT26_in_eu = yes }
+		localization_key = LAT26_badge_eu
+	}
+	text = { localization_key = LAT26_blank }
+}
+
+defined_text = {
+	name = LAT26_label_jef
+	text = {
+		trigger = { LAT26_in_jef = yes }
+		localization_key = LAT26_badge_jef
+	}
+	text = { localization_key = LAT26_blank }
+}
+
+defined_text = {
+	name = LAT26_label_aukus
+	text = {
+		trigger = { LAT26_in_aukus = yes }
+		localization_key = LAT26_badge_aukus
+	}
+	text = { localization_key = LAT26_blank }
+}
+
+defined_text = {
+	name = LAT26_label_quad
+	text = {
+		trigger = { LAT26_in_quad = yes }
+		localization_key = LAT26_badge_quad
+	}
+	text = { localization_key = LAT26_blank }
+}
+
+defined_text = {
+	name = LAT26_label_mercosur
+	text = {
+		trigger = { LAT26_in_mercosur = yes }
+		localization_key = LAT26_badge_mercosur
+	}
+	text = { localization_key = LAT26_blank }
+}

@@ -1,0 +1,31 @@
+scripted_gui = {
+	LAT26_treasury_counter = {
+		context_type = player_context
+		parent_window_token = top_bar
+		window_name = "LAT26_treasury_bar"
+		visible = { has_variable = LAT26_cash }
+		ai_enabled = { always = no }
+		effects = {
+			LAT26_toggle_click = {
+				if = {
+					limit = { has_country_flag = LAT26_ledger_open }
+					clr_country_flag = LAT26_ledger_open
+					else = {
+						LAT26_forecast = yes
+						set_country_flag = LAT26_ledger_open
+					}
+				}
+			}
+		}
+	}
+	LAT26_treasury_details = {
+		context_type = player_context
+		parent_window_token = top_bar
+		window_name = "LAT26_ledger"
+		visible = { has_country_flag = LAT26_ledger_open }
+		ai_enabled = { always = no }
+		effects = {
+			LAT26_close_click = { clr_country_flag = LAT26_ledger_open }
+		}
+	}
+}

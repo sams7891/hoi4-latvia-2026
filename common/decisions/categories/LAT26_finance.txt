@@ -1,0 +1,22 @@
+LAT26_public_budget = {
+	icon = GFX_decision_category_generic_economy
+	visible = { has_variable = LAT26_cash }
+	priority = 95
+}
+
+LAT26_cooperation = {
+	icon = GFX_decision_category_generic_foreign_policy
+	visible = {
+		OR = {
+			original_tag = LAT
+			LAT26_in_eu = yes
+			LAT26_in_nato = yes
+			LAT26_in_csto = yes
+			LAT26_in_jef = yes
+			LAT26_in_aukus = yes
+			LAT26_in_quad = yes
+			LAT26_in_mercosur = yes
+		}
+	}
+	priority = 94
+}

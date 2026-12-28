@@ -1,0 +1,137 @@
+# Establish the missing member countries before the one-time army deployment.
+LAT26_member_states = {
+	SLO = {
+		transfer_state = 70
+		transfer_state = 71
+		transfer_state = 664
+		set_capital = { state = 70 }
+	}
+	SLV = {
+		transfer_state = 853
+		transfer_state = 102
+		set_capital = { state = 853 }
+	}
+	CRO = {
+		transfer_state = 109
+		transfer_state = 103
+		transfer_state = 163
+		transfer_state = 852
+		set_capital = { state = 109 }
+	}
+	MAC = {
+		transfer_state = 106
+		transfer_state = 970
+		set_capital = { state = 106 }
+	}
+	MNT = {
+		transfer_state = 105
+		set_capital = { state = 105 }
+	}
+	MLT = {
+		transfer_state = 116
+		set_capital = { state = 116 }
+	}
+	CYP = {
+		transfer_state = 183
+		set_capital = { state = 183 }
+	}
+	ARM = {
+		transfer_state = 230
+		set_capital = { state = 230 }
+	}
+	BLR = {
+		transfer_state = 206
+		transfer_state = 94
+		transfer_state = 95
+		transfer_state = 96
+		transfer_state = 194
+		transfer_state = 204
+		transfer_state = 207
+		transfer_state = 241
+		set_capital = { state = 206 }
+	}
+	KAZ = {
+		transfer_state = 586
+		transfer_state = 402
+		transfer_state = 404
+		transfer_state = 406
+		transfer_state = 407
+		transfer_state = 583
+		transfer_state = 587
+		transfer_state = 588
+		transfer_state = 589
+		transfer_state = 590
+		transfer_state = 881
+		transfer_state = 882
+		set_capital = { state = 586 }
+	}
+	KYR = {
+		transfer_state = 732
+		set_capital = { state = 732 }
+	}
+	TAJ = {
+		transfer_state = 742
+		set_capital = { state = 742 }
+	}
+	CZE = { set_cosmetic_tag = LAT26_CZE }
+	MAC = { set_cosmetic_tag = LAT26_MAC }
+}
+
+LAT26_form_alliances = {
+	USA = {
+		create_faction_from_template = {
+			template = faction_template_generic
+			name = LAT26_nato_name
+			icon = GFX_faction_logo_generic_democratic
+			color = { 0.15 0.39 0.67 }
+		}
+		add_to_faction = USA
+		add_to_faction = ALB
+		add_to_faction = BEL
+		add_to_faction = BUL
+		add_to_faction = CAN
+		add_to_faction = CRO
+		add_to_faction = CZE
+		add_to_faction = DEN
+		add_to_faction = EST
+		add_to_faction = FIN
+		add_to_faction = FRA
+		add_to_faction = GER
+		add_to_faction = GRE
+		add_to_faction = HUN
+		add_to_faction = ICE
+		add_to_faction = ITA
+		add_to_faction = LAT
+		add_to_faction = LIT
+		add_to_faction = LUX
+		add_to_faction = MNT
+		add_to_faction = HOL
+		add_to_faction = MAC
+		add_to_faction = NOR
+		add_to_faction = POL
+		add_to_faction = POR
+		add_to_faction = ROM
+		add_to_faction = SLO
+		add_to_faction = SLV
+		add_to_faction = SPR
+		add_to_faction = SWE
+		add_to_faction = TUR
+		add_to_faction = ENG
+	}
+	SOV = {
+		create_faction_from_template = {
+			template = faction_template_generic
+			name = LAT26_csto_name
+			icon = GFX_faction_logo_generic_15
+			color = { 0.69 0.32 0.21 }
+		}
+		add_to_faction = SOV
+		add_to_faction = ARM
+		add_to_faction = BLR
+		add_to_faction = KAZ
+		add_to_faction = KYR
+		add_to_faction = TAJ
+	}
+	USA = { log = "LAT26 NATO membership [?num_faction_members|0]" }
+	SOV = { log = "LAT26 CSTO membership [?num_faction_members|0]" }
+}

@@ -10,6 +10,8 @@ country_event = {
 	option = {
 		name = lat26.1.a
 		add_political_power = 35
+		custom_effect_tooltip = LAT26_audit_tt
+		hidden_effect = { add_to_variable = { LAT26_cash = 60 } }
 	}
 	option = {
 		name = lat26.1.b
@@ -31,6 +33,8 @@ country_event = {
 	}
 	option = {
 		name = lat26.2.b
+		trigger = { LAT26_afford_40 = yes }
+		LAT26_pay_40 = yes
 		add_equipment_to_stockpile = { type = LAT26_rifle_kit amount = 300 }
 	}
 }

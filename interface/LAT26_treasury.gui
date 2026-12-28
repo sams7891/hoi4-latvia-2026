@@ -1,0 +1,241 @@
+guiTypes = {
+	# Second row, to the right of the officer corps button.
+	containerWindowType = {
+		name = "LAT26_treasury_bar"
+		position = { x = 678 y = 37 }
+		size = { width = 168 height = 30 }
+		background = {
+			name = "LAT26_bar_background"
+			quadTextureSprite = "GFX_tiled_generic_bg_1"
+		}
+		iconType = {
+			name = "LAT26_currency"
+			spriteType = "GFX_idea_generic_devalue_currency"
+			position = { x = 5 y = 2 }
+			scale = 0.38
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_total"
+			position = { x = 30 y = 6 }
+			font = "hoi_18mbs"
+			text = "LAT26_bar_cash"
+			format = left
+			maxWidth = 89
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_change"
+			position = { x = 119 y = 6 }
+			font = "hoi_16mbs"
+			text = "LAT26_bar_net"
+			format = right
+			maxWidth = 42
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		buttonType = {
+			name = "LAT26_toggle"
+			position = { x = 0 y = 0 }
+			size = { x = 168 y = 30 }
+			quadTextureSprite = "GFX_tiled_window_transparent"
+			clicksound = click_default
+			pdx_tooltip = "LAT26_bar_tt"
+		}
+	}
+
+	containerWindowType = {
+		name = "LAT26_ledger"
+		position = { x = 626 y = 72 }
+		size = { width = 336 height = 342 }
+		background = {
+			name = "LAT26_ledger_background"
+			quadTextureSprite = "GFX_tiled_window_1b_border"
+		}
+		buttonType = {
+			name = "LAT26_close"
+			position = { x = 302 y = 12 }
+			quadTextureSprite = "GFX_closebutton_16"
+			clicksound = click_close
+		}
+		instantTextBoxType = {
+			name = "LAT26_title"
+			position = { x = 18 y = 14 }
+			font = "hoi_20bs"
+			text = "LAT26_accounts"
+			format = left
+			maxWidth = 276
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_left_receipts"
+			position = { x = 18 y = 47 }
+			font = "hoi_18mbs"
+			text = "LAT26_line_receipts"
+			format = left
+			maxWidth = 205
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_right_receipts"
+			position = { x = 225 y = 47 }
+			font = "hoi_18mbs"
+			text = "LAT26_value_receipts"
+			format = right
+			maxWidth = 90
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_left_transfers"
+			position = { x = 18 y = 72 }
+			font = "hoi_18mbs"
+			text = "LAT26_line_transfers"
+			format = left
+			maxWidth = 205
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_right_transfers"
+			position = { x = 225 y = 72 }
+			font = "hoi_18mbs"
+			text = "LAT26_value_transfers"
+			format = right
+			maxWidth = 90
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_left_upkeep"
+			position = { x = 18 y = 97 }
+			font = "hoi_18mbs"
+			text = "LAT26_line_upkeep"
+			format = left
+			maxWidth = 205
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_right_upkeep"
+			position = { x = 225 y = 97 }
+			font = "hoi_18mbs"
+			text = "LAT26_value_upkeep"
+			format = right
+			maxWidth = 90
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_left_war_cost"
+			position = { x = 18 y = 122 }
+			font = "hoi_18mbs"
+			text = "LAT26_line_war_cost"
+			format = left
+			maxWidth = 205
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_right_war_cost"
+			position = { x = 225 y = 122 }
+			font = "hoi_18mbs"
+			text = "LAT26_value_war_cost"
+			format = right
+			maxWidth = 90
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_left_net"
+			position = { x = 18 y = 147 }
+			font = "hoi_18mbs"
+			text = "LAT26_line_net"
+			format = left
+			maxWidth = 205
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_right_net"
+			position = { x = 225 y = 147 }
+			font = "hoi_18mbs"
+			text = "LAT26_value_net"
+			format = right
+			maxWidth = 90
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_left_cash"
+			position = { x = 18 y = 172 }
+			font = "hoi_18mbs"
+			text = "LAT26_line_cash"
+			format = left
+			maxWidth = 205
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_right_cash"
+			position = { x = 225 y = 172 }
+			font = "hoi_18mbs"
+			text = "LAT26_value_cash"
+			format = right
+			maxWidth = 90
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_member_heading"
+			position = { x = 18 y = 207 }
+			font = "hoi_18mbs"
+			text = "LAT26_agreements"
+			format = left
+			maxWidth = 298
+			maxHeight = 22
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_member_list"
+			position = { x = 18 y = 232 }
+			font = "hoi_16mbs"
+			text = "LAT26_members"
+			format = left
+			maxWidth = 302
+			maxHeight = 42
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "LAT26_hint"
+			position = { x = 18 y = 285 }
+			font = "hoi_16mbs"
+			text = "LAT26_ledger_hint"
+			format = left
+			maxWidth = 302
+			maxHeight = 48
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+}

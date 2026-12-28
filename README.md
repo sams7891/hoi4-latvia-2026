@@ -14,6 +14,28 @@ Open the national focus tree and take **A Hearing in the Saeima**. Follow the co
 
 Choose a side in **Three orders for the same train**. The fighting begins as the window opens. Pause before deciding. The AI stays with Rīga. Each side relies on territorial battalions and wheeled infantry fighting vehicles.
 
+## Money and international support
+
+The counter below command power shows treasury reserves and the estimated monthly change, in millions of euros. Click it to open the ledger. Open **Decisions → National Budget** to buy supplies, equip reserves, build workshops, pay heating bills, modernise tax collection or impose an emergency levy.
+
+Each government starts with EUR 300M. Every month it takes in EUR 32M plus EUR 2M per civilian factory. Army payroll costs EUR 1M per division, and wartime operations cost another EUR 30M. Reserves are capped at EUR 9,999M. A monthly shortfall empties the reserve and costs two percentage points of stability and 15 political power. All figures are game balance choices.
+
+The Saeima hearing releases EUR 60M. Keep the listed cost of each subsequent focus in reserve until it finishes. Spending below the threshold cancels the focus. For example, the southern railway needs EUR 120M up front and refunds EUR 60M on completion through the EU programme. Berth No. 46 adds EUR 8M a month for whoever controls Liepāja.
+
+| Agreement | Scenario benefit |
+| --- | --- |
+| [NATO](https://www.nato.int/en/about-us/organization/nato-member-countries) | US-led faction, staff exercises and extra army experience for Karosta |
+| [CSTO](https://en.odkb-csto.org/news/news_odkb/k-godovshchine-podpisaniya-ustava-odkb/) | Russian-led faction and rapid reaction training |
+| [European Union](https://european-union.europa.eu/principles-countries-history/eu-countries_en) | EUR 20M monthly, regional co-financing and the railway refund |
+| [Joint Expeditionary Force](https://www.gov.uk/government/news/joint-expeditionary-force-chiefs-of-defence-meet-in-helsinki) | Winter logistics drills |
+| [AUKUS](https://ministers.dfat.gov.au/minister/pat-conroy/media-release/south-australian-company-strengthen-aukus-industrial-base) | Naval engineering exchange |
+| [Quad](https://www.state.gov/releases/office-of-the-spokesperson/2026/09/joint-statement-on-the-quad-tabletop-exercise-in-tokyo-to-advance-indo-pacific-logistics-network/) | Disaster relief equipment and fuel |
+| [Mercosur](https://www.mercosur.int/acerca-del-mercosur/paises) | EUR 15M monthly and customs cooperation |
+
+NATO and the CSTO use HOI4's faction system. The other five groups can overlap and unlock programmes under **International Agreements**. The scenario assigns states to twelve missing members at startup using the available vanilla state boundaries. This approximates borders and treats all six CSTO signatories as active.
+
+In the fictional March crisis Latvia leaves NATO and suspends EU and JEF programmes. Each regional government takes a rounded third of the treasury and Rīga keeps the remainder. The side holding all three cities at peace can spend EUR 80M to restore the Latvian seat while the US leads NATO.
+
 ## Install
 
 This workspace is prepared locally. Select **Latvia 2026 - Eighty-Four Days** in the Paradox launcher, enable it alone in a playset and start a fresh campaign. The previous playset is unchanged.
@@ -34,19 +56,22 @@ For another Steam library, supply `--game "path to Hearts of Iron IV"` to both s
 - `history/states/` contains five intentional Latvian overrides and the three additions 1082–1084. City provinces 9340, 9262 and 310 are single-province states. All 29 original Latvian provinces are retained. Populations and factory counts are gameplay estimates.
 - `common/national_focus/`, `common/continuous_focus/`, `common/decisions/`, `common/on_actions/`, `common/scripted_triggers/`, `common/scripted_effects/` and `events/LAT26_crisis.txt` implement the opening and handover. Only Latvia has playable national focuses. There is no postwar tree yet.
 - `history/countries/LAT - Latvia.txt`, `history/units/`, `common/units/` and `interface/LAT26_units.gfx` define the armies and equipment. Other countries use a common placeholder government and four ground formations per active country. The map outside Latvia is based on the earlier vanilla borders. Worldwide borders, politicians, research, aviation and fleets have not been converted to 2026.
-- `localisation/english/LAT26_l_english.yml` supplies the English text. The mod reuses game icons, generic portraits, flags and a period bookmark illustration. Custom modern artwork, faction flags, portraits and unit models are absent.
+- `interface/LAT26_treasury.gui`, `common/scripted_guis/` and `common/scripted_localisation/` provide the counter, ledger and membership labels. The finance and diplomacy scripts live alongside the crisis scripts in `common/`.
+- `localisation/english/` supplies the English text. The mod reuses game icons, generic portraits, flags and a period bookmark illustration. Custom modern artwork, faction flags, portraits and unit models are absent.
 - `tools/LAT26_prepare.py` generates local copies of building positions, background country files, dated state overrides, script enums, title styles and inactive WWII identifiers. Those generated files are excluded from Git. The inactive IDs satisfy references in vanilla characters, ideas and interface conditions.
-- `tools/LAT26_check.py` checks the province partition, script braces, localisation, sprites, timing and player handover references. With `--history "$hoi\history_dump"` it also checks the February through April snapshots from a fresh `-debug -hands_off` run.
+- `tools/LAT26_check.py` checks the province partition, script braces, localisation, sprite references, focus prices, membership lists, timing and player handover references. With `--history "$hoi\history_dump"` it also checks the February through April snapshots from a fresh `-debug -hands_off` run.
 
 ## Test results
 
-On HOI4 1.20.2.1, the final unattended run started on 1 January 2026 and reached June. The February snapshot showed all eight Latvian states and four ground formations in each of 96 other active countries. The log recorded the split at noon on 26 March. The April snapshot showed three mutually hostile commands with six formations apiece. The AI finished the southern railway and Rīga interchange before the vote.
+An unattended HOI4 1.20.2.1 run recorded 32 NATO members and six CSTO members at startup. The February snapshot showed all eight Latvian states and ground forces in each of 108 other active countries. Latvia received EUR 20M in EU transfers in February and March. The AI used the EU, NATO, CSTO and AUKUS decisions.
 
-HOI4 reported internal trade influence and army theatre assertions during the split. An earlier run also reported a front assignment assertion. The simulation continued. Interactive tag switching, the countdown display, visual placement of buildings and the final peace settlement still need manual verification.
+The split began at noon on 26 March. After Latvia completed the clinics and Karosta projects in March, EUR 146M remained. Rīga received EUR 48M and each other side received EUR 49M. The April snapshot showed three mutually hostile commands with six formations apiece and no EU transfers. These balances vary with the projects selected.
+
+HOI4 reported internal trade influence and army theatre assertions during the split. An earlier run also reported a front assignment assertion. The simulation continued. The interactive ledger, tag switching, countdown display, visual placement of buildings and postwar recognition still need manual verification.
 
 ## Manual test
 
-Launch with `-debug` and the mod enabled. Start as Latvia, verify the city map labels and inspect the focus and decision screens. Save just before the March vote and try each option from the same save. Check the controlled side, its capital, six starting formations in a normal run and two enemies. For a quick handover test, enter `event lat26.3 LAT` in a fresh campaign. Review `logs/error.log` and `logs/game.log` in the HOI4 documents folder.
+Launch with `-debug` and the mod enabled. Start as Latvia, verify the city map labels and inspect the focus and decision screens. Before unpausing, click the EUR 300M counter. Check for EU, NATO and JEF membership and close the ledger. Buy a motor pool for EUR 60M and check that EUR 240M remains. Save just before the March vote and try each option from the same save. Check the controlled side, its capital, cash balance and two enemies. For a quick handover test, enter `event lat26.3 LAT` in a fresh campaign. Review `logs/error.log` and `logs/game.log` in the HOI4 documents folder.
 
 ## Inspiration
 

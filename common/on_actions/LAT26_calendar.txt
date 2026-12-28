@@ -5,9 +5,16 @@ on_actions = {
 			if = {
 				limit = { NOT = { has_global_flag = LAT26_garrisons_ready } }
 				set_global_flag = LAT26_garrisons_ready
+				LAT = {
+					LAT26_member_states = yes
+					LAT26_form_alliances = yes
+				}
 				every_country = {
-					limit = { NOT = { tag = LAT } }
-					LAT26_form_garrison = yes
+					if = {
+						limit = { NOT = { tag = LAT } }
+						LAT26_form_garrison = yes
+					}
+					LAT26_open_accounts = yes
 				}
 			}
 			LAT = {
@@ -21,5 +28,9 @@ on_actions = {
 				}
 			}
 		}
+	}
+	# HOI4 already scopes this hook to each country.
+	on_monthly = {
+		effect = { LAT26_close_month = yes }
 	}
 }

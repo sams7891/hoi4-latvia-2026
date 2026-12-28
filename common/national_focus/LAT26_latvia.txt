@@ -19,6 +19,8 @@ focus_tree = {
 		continue_if_invalid = no
 		completion_reward = {
 			add_political_power = 55
+			custom_effect_tooltip = LAT26_audit_tt
+			hidden_effect = { add_to_variable = { LAT26_cash = 60 } }
 		}
 	}
 
@@ -29,10 +31,14 @@ focus_tree = {
 		y = 1
 		cost = 2
 		prerequisite = { focus = LAT26_hearing }
-		available = { LAT26_before_vote = yes }
+		available = {
+			LAT26_before_vote = yes
+			LAT26_afford_80 = yes
+		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		completion_reward = {
+			LAT26_pay_80 = yes
 			1082 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 		}
 	}
@@ -44,10 +50,16 @@ focus_tree = {
 		y = 2
 		cost = 2
 		prerequisite = { focus = LAT26_metalurgs }
-		available = { LAT26_before_vote = yes }
+		available = {
+			LAT26_before_vote = yes
+			LAT26_afford_100 = yes
+		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		completion_reward = {
+			LAT26_pay_100 = yes
+			set_global_flag = LAT26_quay
+			custom_effect_tooltip = LAT26_quay_tt
 			1082 = { add_building_construction = { type = naval_base level = 2 province = 9262 instant_build = yes } }
 		}
 	}
@@ -59,10 +71,18 @@ focus_tree = {
 		y = 3
 		cost = 2
 		prerequisite = { focus = LAT26_berth }
-		available = { LAT26_before_vote = yes }
+		available = {
+			LAT26_before_vote = yes
+			LAT26_afford_120 = yes
+		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		completion_reward = {
+			LAT26_pay_120 = yes
+			if = {
+				limit = { LAT26_in_nato = yes }
+				army_experience = 15
+			}
 			1082 = { add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 			set_global_flag = LAT26_workshops
 			custom_effect_tooltip = LAT26_workshops_tt
@@ -76,10 +96,14 @@ focus_tree = {
 		y = 1
 		cost = 2
 		prerequisite = { focus = LAT26_hearing }
-		available = { LAT26_before_vote = yes }
+		available = {
+			LAT26_before_vote = yes
+			LAT26_afford_40 = yes
+		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		completion_reward = {
+			LAT26_pay_40 = yes
 			add_stability = 0.06
 		}
 	}
@@ -91,10 +115,14 @@ focus_tree = {
 		y = 2
 		cost = 2
 		prerequisite = { focus = LAT26_clinics }
-		available = { LAT26_before_vote = yes }
+		available = {
+			LAT26_before_vote = yes
+			LAT26_afford_80 = yes
+		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		completion_reward = {
+			LAT26_pay_80 = yes
 			12 = { add_building_construction = { type = industrial_complex level = 1 instant_build = yes } }
 			add_stability = 0.03
 		}
@@ -107,10 +135,14 @@ focus_tree = {
 		y = 3
 		cost = 2
 		prerequisite = { focus = LAT26_housing }
-		available = { LAT26_before_vote = yes }
+		available = {
+			LAT26_before_vote = yes
+			LAT26_afford_100 = yes
+		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		completion_reward = {
+			LAT26_pay_100 = yes
 			1083 = { add_building_construction = { type = arms_factory level = 1 instant_build = yes } }
 			set_global_flag = LAT26_apprentices
 			custom_effect_tooltip = LAT26_apprentices_tt
@@ -124,10 +156,14 @@ focus_tree = {
 		y = 1
 		cost = 2
 		prerequisite = { focus = LAT26_hearing }
-		available = { LAT26_before_vote = yes }
+		available = {
+			LAT26_before_vote = yes
+			LAT26_afford_60 = yes
+		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		completion_reward = {
+			LAT26_pay_60 = yes
 			809 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 		}
 	}
@@ -139,10 +175,19 @@ focus_tree = {
 		y = 2
 		cost = 2
 		prerequisite = { focus = LAT26_iecava }
-		available = { LAT26_before_vote = yes }
+		available = {
+			LAT26_before_vote = yes
+			LAT26_afford_120 = yes
+		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		completion_reward = {
+			LAT26_pay_120 = yes
+			if = {
+				limit = { LAT26_in_eu = yes }
+				custom_effect_tooltip = LAT26_rail_tt
+				hidden_effect = { add_to_variable = { LAT26_cash = 60 } }
+			}
 			build_railway = { level = 4 path = { 9340 6222 6342 } }
 		}
 	}
@@ -154,10 +199,14 @@ focus_tree = {
 		y = 3
 		cost = 2
 		prerequisite = { focus = LAT26_southern }
-		available = { LAT26_before_vote = yes }
+		available = {
+			LAT26_before_vote = yes
+			LAT26_afford_160 = yes
+		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		completion_reward = {
+			LAT26_pay_160 = yes
 			1084 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
 			set_global_flag = LAT26_interchange
 			custom_effect_tooltip = LAT26_interchange_tt
@@ -173,10 +222,14 @@ focus_tree = {
 		prerequisite = { focus = LAT26_karosta }
 		prerequisite = { focus = LAT26_skills }
 		prerequisite = { focus = LAT26_terminal }
-		available = { LAT26_before_vote = yes }
+		available = {
+			LAT26_before_vote = yes
+			LAT26_afford_240 = yes
+		}
 		cancel_if_invalid = yes
 		continue_if_invalid = no
 		completion_reward = {
+			LAT26_pay_240 = yes
 			add_stability = 0.15
 			add_political_power = 120
 		}

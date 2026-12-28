@@ -1,0 +1,48 @@
+LAT26_afford_40 = {
+	custom_trigger_tooltip = {
+		tooltip = LAT26_need_40
+		check_variable = { var = LAT26_cash value = 40 compare = greater_than_or_equals }
+	}
+}
+
+LAT26_afford_60 = {
+	custom_trigger_tooltip = {
+		tooltip = LAT26_need_60
+		check_variable = { var = LAT26_cash value = 60 compare = greater_than_or_equals }
+	}
+}
+
+LAT26_afford_80 = {
+	custom_trigger_tooltip = {
+		tooltip = LAT26_need_80
+		check_variable = { var = LAT26_cash value = 80 compare = greater_than_or_equals }
+	}
+}
+
+LAT26_afford_100 = {
+	custom_trigger_tooltip = {
+		tooltip = LAT26_need_100
+		check_variable = { var = LAT26_cash value = 100 compare = greater_than_or_equals }
+	}
+}
+
+LAT26_afford_120 = {
+	custom_trigger_tooltip = {
+		tooltip = LAT26_need_120
+		check_variable = { var = LAT26_cash value = 120 compare = greater_than_or_equals }
+	}
+}
+
+LAT26_afford_160 = {
+	custom_trigger_tooltip = {
+		tooltip = LAT26_need_160
+		check_variable = { var = LAT26_cash value = 160 compare = greater_than_or_equals }
+	}
+}
+
+LAT26_afford_240 = {
+	custom_trigger_tooltip = {
+		tooltip = LAT26_need_240
+		check_variable = { var = LAT26_cash value = 240 compare = greater_than_or_equals }
+	}
+}

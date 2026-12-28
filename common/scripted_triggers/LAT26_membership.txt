@@ -1,0 +1,98 @@
+# Recognition of the Latvian seat stops at the vote and can be restored by a winner.
+LAT26_recognised = {
+	original_tag = LAT
+	OR = {
+		NOT = { has_global_flag = LAT26_split }
+		has_country_flag = LAT26_recognition
+	}
+}
+
+LAT26_in_nato = {
+	is_in_faction = yes
+	OR = {
+		tag = USA
+		is_in_faction_with = USA
+	}
+}
+
+LAT26_in_csto = {
+	is_in_faction = yes
+	OR = {
+		tag = SOV
+		is_in_faction_with = SOV
+	}
+}
+
+LAT26_in_eu = {
+	OR = {
+		tag = AUS
+		tag = BEL
+		tag = BUL
+		tag = CRO
+		tag = CYP
+		tag = CZE
+		tag = DEN
+		tag = EST
+		tag = FIN
+		tag = FRA
+		tag = GER
+		tag = GRE
+		tag = HUN
+		tag = IRE
+		tag = ITA
+		LAT26_recognised = yes
+		tag = LIT
+		tag = LUX
+		tag = MLT
+		tag = HOL
+		tag = POL
+		tag = POR
+		tag = ROM
+		tag = SLO
+		tag = SLV
+		tag = SPR
+		tag = SWE
+	}
+}
+
+LAT26_in_jef = {
+	OR = {
+		tag = ENG
+		tag = DEN
+		tag = EST
+		tag = FIN
+		tag = ICE
+		LAT26_recognised = yes
+		tag = LIT
+		tag = HOL
+		tag = NOR
+		tag = SWE
+	}
+}
+
+LAT26_in_aukus = {
+	OR = {
+		tag = AST
+		tag = ENG
+		tag = USA
+	}
+}
+
+LAT26_in_quad = {
+	OR = {
+		tag = AST
+		tag = RAJ
+		tag = JAP
+		tag = USA
+	}
+}
+
+LAT26_in_mercosur = {
+	OR = {
+		tag = ARG
+		tag = BOL
+		tag = BRA
+		tag = PAR
+		tag = URG
+	}
+}

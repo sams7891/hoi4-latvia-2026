@@ -1,0 +1,111 @@
+# All figures are millions of EUR. The top bar shows the last budget estimate.
+LAT26_open_accounts = {
+	set_variable = { LAT26_cash = 300 }
+	set_variable = { LAT26_tax_bonus = 0 }
+	LAT26_forecast = yes
+}
+
+LAT26_forecast = {
+	set_variable = { LAT26_receipts = num_of_civilian_factories }
+	multiply_variable = { LAT26_receipts = 2 }
+	add_to_variable = { LAT26_receipts = 32 }
+	add_to_variable = { LAT26_receipts = LAT26_tax_bonus }
+	if = {
+		limit = { has_global_flag = LAT26_quay controls_state = 1082 }
+		add_to_variable = { LAT26_receipts = 8 }
+	}
+	set_variable = { LAT26_transfers = 0 }
+	if = {
+		limit = { LAT26_in_eu = yes }
+		add_to_variable = { LAT26_transfers = 20 }
+	}
+	if = {
+		limit = { LAT26_in_mercosur = yes }
+		add_to_variable = { LAT26_transfers = 15 }
+	}
+	set_variable = { LAT26_upkeep = num_divisions }
+	set_variable = { LAT26_war_cost = 0 }
+	if = {
+		limit = { has_war = yes }
+		set_variable = { LAT26_war_cost = 30 }
+	}
+	set_variable = { LAT26_net = LAT26_receipts }
+	add_to_variable = { LAT26_net = LAT26_transfers }
+	subtract_from_variable = { LAT26_net = LAT26_upkeep }
+	subtract_from_variable = { LAT26_net = LAT26_war_cost }
+	round_variable = LAT26_net
+}
+
+LAT26_close_month = {
+	if = {
+		limit = { NOT = { has_variable = LAT26_cash } }
+		LAT26_open_accounts = yes
+	}
+	LAT26_forecast = yes
+	add_to_variable = { LAT26_cash = LAT26_net }
+	if = {
+		limit = { check_variable = { LAT26_cash < 0 } }
+		add_stability = -0.02
+		add_political_power = -15
+	}
+	clamp_variable = { var = LAT26_cash min = 0 max = 9999 }
+	if = {
+		limit = { original_tag = LAT }
+		log = "LAT26 budget [This.GetName] cash [?LAT26_cash|0] net [?LAT26_net|0] transfers [?LAT26_transfers|0]"
+	}
+}
+
+# Snapshot the balance before HOI4 copies variables to the breakaway countries.
+LAT26_freeze_accounts = {
+	set_variable = { global.LAT26_share = LAT26_cash }
+	divide_variable = { global.LAT26_share = 3 }
+	round_variable = global.LAT26_share
+	subtract_from_variable = { LAT26_cash = global.LAT26_share }
+	subtract_from_variable = { LAT26_cash = global.LAT26_share }
+	if = {
+		limit = { LAT26_in_nato = yes }
+		leave_faction = yes
+	}
+	set_rule = { can_join_factions = no }
+}
+
+LAT26_regional_accounts = {
+	set_variable = { LAT26_cash = global.LAT26_share }
+	set_variable = { LAT26_tax_bonus = 0 }
+	set_rule = { can_join_factions = no }
+}
+
+LAT26_pay_40 = {
+	custom_effect_tooltip = LAT26_spend_40
+	hidden_effect = { subtract_from_variable = { LAT26_cash = 40 } }
+}
+
+LAT26_pay_60 = {
+	custom_effect_tooltip = LAT26_spend_60
+	hidden_effect = { subtract_from_variable = { LAT26_cash = 60 } }
+}
+
+LAT26_pay_80 = {
+	custom_effect_tooltip = LAT26_spend_80
+	hidden_effect = { subtract_from_variable = { LAT26_cash = 80 } }
+}
+
+LAT26_pay_100 = {
+	custom_effect_tooltip = LAT26_spend_100
+	hidden_effect = { subtract_from_variable = { LAT26_cash = 100 } }
+}
+
+LAT26_pay_120 = {
+	custom_effect_tooltip = LAT26_spend_120
+	hidden_effect = { subtract_from_variable = { LAT26_cash = 120 } }
+}
+
+LAT26_pay_160 = {
+	custom_effect_tooltip = LAT26_spend_160
+	hidden_effect = { subtract_from_variable = { LAT26_cash = 160 } }
+}
+
+LAT26_pay_240 = {
+	custom_effect_tooltip = LAT26_spend_240
+	hidden_effect = { subtract_from_variable = { LAT26_cash = 240 } }
+}
