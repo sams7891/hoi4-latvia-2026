@@ -1,0 +1,13 @@
+ideas = {
+	country = {
+		LAT26_intelligence_liaison = {
+			picture = generic_war_preparation
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.10
+				recon_factor = 0.10
+			}
+		}
+	}
+}

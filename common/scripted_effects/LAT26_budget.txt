@@ -17,6 +17,10 @@ LAT26_forecast = {
 			limit = { state = 1082 has_global_flag = LAT26_quay }
 			add_to_variable = { LAT26_local_tax = 8 }
 		}
+		if = {
+			limit = { state = 1082 PREV = { has_idea = LAT26_special_economic_zone } }
+			add_to_variable = { LAT26_local_tax = 12 }
+		}
 		round_variable = LAT26_local_tax
 		add_to_variable = { PREV.LAT26_receipts = LAT26_local_tax }
 	}
@@ -34,8 +38,29 @@ LAT26_forecast = {
 		limit = { LAT26_in_mercosur = yes }
 		add_to_variable = { LAT26_transfers = 15 }
 	}
+	if = {
+		limit = {
+			tag = LAT
+			has_global_flag = LAT26_sez_chartered
+			event_target:LAT26_sez = {
+				is_subject_of = LAT
+				has_idea = LAT26_special_economic_zone
+				controls_state = 1082
+			}
+		}
+		add_to_variable = { LAT26_transfers = 6 }
+	}
+	if = {
+		limit = {
+			is_subject_of = LAT
+			has_idea = LAT26_special_economic_zone
+			controls_state = 1082
+		}
+		subtract_from_variable = { LAT26_transfers = 6 }
+	}
 	set_variable = { LAT26_upkeep = num_divisions }
 	multiply_variable = { LAT26_upkeep = 2 }
+	LAT26_apply_law_budget = yes
 	set_variable = { LAT26_war_cost = 0 }
 	if = {
 		limit = { has_war = yes }
@@ -67,6 +92,7 @@ LAT26_close_month = {
 	}
 	clamp_variable = { var = LAT26_cash min = 0 max = 9999 }
 	LAT26_settle_payroll = yes
+	LAT26_settle_contracts = yes
 	if = {
 		limit = { original_tag = LAT }
 		log = "LAT26 budget [This.GetName] cash [?LAT26_cash|0] net [?LAT26_net|0] transfers [?LAT26_transfers|0]"

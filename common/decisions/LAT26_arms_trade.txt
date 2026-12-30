@@ -1,0 +1,93 @@
+LAT26_arms_trade = {
+	LAT26_contact_brokers = {
+		icon = generic_political_discourse
+		cost = 10
+		fire_only_once = yes
+		visible = { LAT26_internal_war = yes }
+		available = { LAT26_afford_40 = yes }
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			if = {
+				limit = { has_country_flag = LAT26_broker_intro }
+				add_political_power = 10
+			}
+			LAT26_pay_40 = yes
+			set_country_flag = LAT26_arms_contacts
+		}
+	}
+	LAT26_buy_surplus = {
+		icon = generic_political_discourse
+		cost = 0
+		days_re_enable = 30
+		visible = { LAT26_internal_war = yes }
+		available = { LAT26_afford_40 = yes }
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 check_variable = { LAT26_cash < 100 } }
+			modifier = { factor = 0 has_equipment = { infantry_equipment > 200 } }
+		}
+		complete_effect = {
+			LAT26_pay_40 = yes
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 350 producer = GER }
+		}
+	}
+	LAT26_buy_modern = {
+		icon = generic_political_discourse
+		cost = 0
+		days_re_enable = 30
+		visible = { LAT26_internal_war = yes }
+		available = { LAT26_afford_120 = yes }
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			LAT26_pay_120 = yes
+			add_equipment_to_stockpile = { type = LAT26_rifle_kit amount = 400 }
+			add_equipment_to_stockpile = { type = LAT26_wheeled_ifv amount = 25 }
+		}
+	}
+	LAT26_sell_surplus = {
+		icon = generic_political_discourse
+		cost = 0
+		days_re_enable = 30
+		visible = { LAT26_internal_war = yes has_country_flag = LAT26_arms_contacts }
+		available = { has_equipment = { infantry_equipment > 249 } }
+		ai_will_do = { factor = 0 }
+		complete_effect = {
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -250 }
+			add_to_variable = { LAT26_cash = 25 }
+			clamp_variable = { var = LAT26_cash max = 9999 }
+			LAT26_settle_payroll = yes
+		}
+	}
+	LAT26_hire_auxiliaries = {
+		icon = generic_political_discourse
+		cost = 0
+		days_re_enable = 30
+		visible = { LAT26_internal_war = yes }
+		available = {
+			LAT26_afford_80 = yes
+			NOT = { has_country_flag = LAT26_auxiliary_contract }
+			capital_scope = { is_controlled_by = ROOT }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 check_variable = { LAT26_cash < 160 } }
+		}
+		complete_effect = {
+			LAT26_pay_80 = yes
+			if = {
+				limit = { NOT = { has_template = "LAT26 Contract Company" } }
+				load_oob = "LAT26_auxiliaries"
+			}
+			set_country_flag = LAT26_auxiliary_contract
+			add_manpower = 960
+			add_equipment_to_stockpile = { type = LAT26_rifle_kit amount = 120 }
+			capital_scope = {
+				create_unit = {
+					division = "name = \"Contract Company\" division_template = \"LAT26 Contract Company\" start_experience_factor = 0.6 start_equipment_factor = 1.0"
+					owner = PREV
+				}
+			}
+			LAT26_forecast = yes
+		}
+	}
+}

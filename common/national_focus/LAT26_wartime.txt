@@ -1,4 +1,174 @@
-# Each tree imports the two common roots and their descendants.
+shared_focus = {
+	id = LAT26_foreign_missions
+	icon = GFX_goal_generic_trade
+	x = 18
+	y = 0
+	cost = 1
+	available = {
+		LAT26_internal_war = yes
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	ai_will_do = { factor = 2 }
+	completion_reward = {
+		add_political_power = 15
+	}
+}
+
+shared_focus = {
+	id = LAT26_nordic_loan
+	icon = GFX_goal_generic_trade
+	x = 13
+	y = 1
+	cost = 1
+	prerequisite = { focus = LAT26_foreign_missions }
+	available = {
+		LAT26_internal_war = yes
+		custom_trigger_tooltip = { tooltip = LAT26_offer_claimed NOT = { has_global_flag = LAT26_claimed_nordic_loan } }
+		SWE = { exists = yes }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	ai_will_do = { factor = 2 }
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_global_flag = LAT26_claimed_nordic_loan } }
+			set_global_flag = LAT26_claimed_nordic_loan
+			add_to_variable = { LAT26_cash = 100 }
+			set_variable = { LAT26_nordic_instalments = 6 }
+			clamp_variable = { var = LAT26_cash max = 9999 }
+			LAT26_settle_payroll = yes
+		}
+	}
+}
+
+shared_focus = {
+	id = LAT26_polish_stock
+	icon = GFX_goal_generic_trade
+	x = 15
+	y = 1
+	cost = 1
+	prerequisite = { focus = LAT26_foreign_missions }
+	available = {
+		LAT26_internal_war = yes
+		custom_trigger_tooltip = { tooltip = LAT26_offer_claimed NOT = { has_global_flag = LAT26_claimed_polish_stock } }
+		POL = { exists = yes }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	ai_will_do = { factor = 2 }
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_global_flag = LAT26_claimed_polish_stock } }
+			set_global_flag = LAT26_claimed_polish_stock
+			add_equipment_to_stockpile = { type = LAT26_rifle_kit amount = 450 }
+			add_equipment_to_stockpile = { type = LAT26_logistics_truck amount = 50 }
+		}
+	}
+}
+
+shared_focus = {
+	id = LAT26_us_intelligence
+	icon = GFX_goal_generic_trade
+	x = 17
+	y = 1
+	cost = 1
+	prerequisite = { focus = LAT26_foreign_missions }
+	available = {
+		LAT26_internal_war = yes
+		custom_trigger_tooltip = { tooltip = LAT26_offer_claimed NOT = { has_global_flag = LAT26_claimed_us_intelligence } }
+		USA = { exists = yes }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	ai_will_do = { factor = 2 }
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_global_flag = LAT26_claimed_us_intelligence } }
+			set_global_flag = LAT26_claimed_us_intelligence
+			add_timed_idea = { idea = LAT26_intelligence_liaison days = 60 }
+		}
+	}
+}
+
+shared_focus = {
+	id = LAT26_eu_rebuilding
+	icon = GFX_goal_generic_trade
+	x = 19
+	y = 1
+	cost = 1
+	prerequisite = { focus = LAT26_foreign_missions }
+	available = {
+		LAT26_internal_war = yes
+		custom_trigger_tooltip = { tooltip = LAT26_offer_claimed NOT = { has_global_flag = LAT26_claimed_eu_rebuilding } }
+		GER = { exists = yes }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	ai_will_do = { factor = 2 }
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_global_flag = LAT26_claimed_eu_rebuilding } }
+			set_global_flag = LAT26_claimed_eu_rebuilding
+			add_to_variable = { LAT26_cash = 120 }
+			clamp_variable = { var = LAT26_cash max = 9999 }
+			LAT26_settle_payroll = yes
+		}
+	}
+}
+
+shared_focus = {
+	id = LAT26_china_investment
+	icon = GFX_goal_generic_trade
+	x = 21
+	y = 1
+	cost = 1
+	prerequisite = { focus = LAT26_foreign_missions }
+	available = {
+		LAT26_internal_war = yes
+		custom_trigger_tooltip = { tooltip = LAT26_offer_claimed NOT = { has_global_flag = LAT26_claimed_china_investment } }
+		PRC = { exists = yes }
+		any_controlled_state = { is_coastal = yes }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	ai_will_do = { factor = 2 }
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_global_flag = LAT26_claimed_china_investment } }
+			set_global_flag = LAT26_claimed_china_investment
+			add_to_variable = { LAT26_cash = 100 }
+			add_stability = -0.04
+			clamp_variable = { var = LAT26_cash max = 9999 }
+			LAT26_settle_payroll = yes
+		}
+	}
+}
+
+shared_focus = {
+	id = LAT26_foreign_brokers
+	icon = GFX_goal_generic_trade
+	x = 23
+	y = 1
+	cost = 1
+	prerequisite = { focus = LAT26_foreign_missions }
+	available = {
+		LAT26_internal_war = yes
+		custom_trigger_tooltip = { tooltip = LAT26_offer_claimed NOT = { has_global_flag = LAT26_claimed_foreign_brokers } }
+	}
+	cancel_if_invalid = yes
+	continue_if_invalid = no
+	ai_will_do = { factor = 2 }
+	completion_reward = {
+		if = {
+			limit = { NOT = { has_global_flag = LAT26_claimed_foreign_brokers } }
+			set_global_flag = LAT26_claimed_foreign_brokers
+			set_country_flag = LAT26_broker_intro
+		}
+	}
+}
+
+# All three trees import the common civil and international branches.
 shared_focus = {
 	id = LAT26_broadcast
 	icon = GFX_focus_generic_radio_communication
@@ -140,6 +310,7 @@ focus_tree = {
 	initial_show_position = { focus = LAT26_daugava_bridges }
 	shared_focus = LAT26_broadcast
 	shared_focus = LAT26_muster
+	shared_focus = LAT26_foreign_missions
 
 	focus = {
 		id = LAT26_daugava_bridges
@@ -181,6 +352,43 @@ focus_tree = {
 			add_equipment_to_stockpile = { type = LAT26_wheeled_ifv amount = 12 }
 		}
 	}
+	focus = {
+		id = LAT26_riga_estonia
+		icon = GFX_goal_generic_trade
+		x = 5
+		y = 2
+		cost = 1
+		prerequisite = { focus = LAT26_daugava_bridges }
+		available = {
+			LAT26_internal_war = yes
+			EST = { exists = yes }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = LAT26_logistics_truck amount = 45 }
+		}
+	}
+
+	focus = {
+		id = LAT26_riga_lithuania
+		icon = GFX_goal_generic_trade
+		x = 7
+		y = 2
+		cost = 1
+		prerequisite = { focus = LAT26_daugava_bridges }
+		available = {
+			LAT26_internal_war = yes
+			LIT = { exists = yes }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = LAT26_rifle_kit amount = 300 }
+		}
+	}
 }
 
 focus_tree = {
@@ -191,6 +399,7 @@ focus_tree = {
 	initial_show_position = { focus = LAT26_freeport_stores }
 	shared_focus = LAT26_broadcast
 	shared_focus = LAT26_muster
+	shared_focus = LAT26_foreign_missions
 
 	focus = {
 		id = LAT26_freeport_stores
@@ -232,6 +441,43 @@ focus_tree = {
 			army_experience = 10
 		}
 	}
+	focus = {
+		id = LAT26_liepaja_germany
+		icon = GFX_goal_generic_trade
+		x = 5
+		y = 2
+		cost = 1
+		prerequisite = { focus = LAT26_freeport_stores }
+		available = {
+			LAT26_internal_war = yes
+			GER = { exists = yes }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = 20 }
+		}
+	}
+
+	focus = {
+		id = LAT26_liepaja_denmark
+		icon = GFX_goal_generic_trade
+		x = 7
+		y = 2
+		cost = 1
+		prerequisite = { focus = LAT26_freeport_stores }
+		available = {
+			LAT26_internal_war = yes
+			DEN = { exists = yes }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			add_fuel = 7000
+		}
+	}
 }
 
 focus_tree = {
@@ -242,6 +488,7 @@ focus_tree = {
 	initial_show_position = { focus = LAT26_fortress_stores }
 	shared_focus = LAT26_broadcast
 	shared_focus = LAT26_muster
+	shared_focus = LAT26_foreign_missions
 
 	focus = {
 		id = LAT26_fortress_stores
@@ -282,6 +529,45 @@ focus_tree = {
 			add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 }
 			add_equipment_to_stockpile = { type = LAT26_logistics_truck amount = 65 }
 			add_fuel = 3000
+		}
+	}
+	focus = {
+		id = LAT26_daugavpils_russia
+		icon = GFX_goal_generic_trade
+		x = 5
+		y = 2
+		cost = 1
+		prerequisite = { focus = LAT26_fortress_stores }
+		available = {
+			LAT26_internal_war = yes
+			SOV = { exists = yes }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 10 }
+			add_fuel = 4500
+		}
+	}
+
+	focus = {
+		id = LAT26_daugavpils_belarus
+		icon = GFX_goal_generic_trade
+		x = 7
+		y = 2
+		cost = 1
+		prerequisite = { focus = LAT26_fortress_stores }
+		available = {
+			LAT26_internal_war = yes
+			BLR = { exists = yes }
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 2 }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = LAT26_rifle_kit amount = 250 }
+			add_equipment_to_stockpile = { type = LAT26_logistics_truck amount = 35 }
 		}
 	}
 }

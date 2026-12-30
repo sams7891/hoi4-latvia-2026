@@ -106,3 +106,12 @@ country_event = {
 		ai_chance = { factor = 25 }
 	}
 }
+
+country_event = {
+	id = lat26.8
+	title = lat26.8.t
+	desc = lat26.8.d
+	picture = GFX_report_event_generic_strike
+	is_triggered_only = yes
+	option = { name = lat26.8.a }
+}

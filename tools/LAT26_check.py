@@ -64,7 +64,8 @@ def check(game):
     assert days == 175 and days > deadline
     assert f"id = lat26.3 days = {deadline}" in read(ROOT / "common/on_actions/LAT26_calendar.txt")
     assert f"days_mission_timeout = {deadline}" in read(ROOT / "common/decisions/LAT26_vote.txt")
-    for key in ("LAT26_march_vote", "LAT26_emergency_session", "LAT26_charter_sez", "LAT26_foreign_volunteers"):
+    for key in ("LAT26_march_vote", "LAT26_emergency_session", "LAT26_charter_sez", "LAT26_foreign_volunteers",
+                "LAT26_arms_trade", "LAT26_military_laws", "LAT26_economy_laws", "LAT26_society_laws"):
         assert key in loc and key + "_desc" in loc
     events = read(ROOT / "events/LAT26_crisis.txt")
     more = read(ROOT / "events/LAT26_recovery.txt") + read(ROOT / "common/national_focus/LAT26_recovery.txt")
@@ -116,7 +117,8 @@ def check_world(game, buildings, loc):
             assert key + "_tree" in panel
         else:
             assert f"leads_to_tech = {key}" in modern
-    for folder, file in (("ideas", "government"), ("ideas", "volunteers"),
+    for folder, file in (("ideas", "government"), ("ideas", "volunteers"), ("ideas", "sez"), ("ideas", "foreign_aid"),
+                         ("ideas", "laws"), ("decisions", "arms_trade"), ("decisions", "laws"),
                          ("decisions", "relief"), ("decisions", "volunteers"),
                          ("national_focus", "recovery"), ("national_focus", "liepaja_sez")):
         data = read(ROOT / f"common/{folder}/LAT26_{file}.txt")
@@ -135,7 +137,7 @@ def check_world(game, buildings, loc):
 
 def check_focuses(game, loc, opening, wartime):
     goals = (game / "interface/goals.gfx").read_text(encoding="utf-8-sig", errors="replace")
-    ideas = read(ROOT / "common/ideas/LAT26_emergency.txt") + read(ROOT / "common/ideas/LAT26_government.txt")
+    ideas = read(ROOT / "common/ideas/LAT26_emergency.txt") + read(ROOT / "common/ideas/LAT26_government.txt") + read(ROOT / "common/ideas/LAT26_foreign_aid.txt")
     recovery = read(ROOT / "common/national_focus/LAT26_recovery.txt")
     sprites = (game / "interface/ideas.gfx").read_text(encoding="utf-8-sig", errors="replace")
 
@@ -162,7 +164,7 @@ def check_focuses(game, loc, opening, wartime):
                 assert spirit in loc and spirit + "_desc" in loc and f"{spirit} = {{" in ideas
             if source == wartime:
                 assert costs[key] == 7
-    assert len(costs) == 50 and list(costs.values()).count(7) == 26
+    assert len(costs) == 64 and list(costs.values()).count(7) == 39
     for key in costs:
         assert parents[key] <= costs.keys()
         assert all(key in exclusions[other] for other in exclusions[key])
@@ -173,13 +175,13 @@ def check_focuses(game, loc, opening, wartime):
         assert f"\n\t{scope}load_focus_tree = {tree}" in split
         body = wartime.split(f"id = {tree}")[1].split("\n}")[0]
         assert body.count(f"controls_state = {state}\n") == 2
-        assert set(re.findall(r"shared_focus = (\w+)", body)) == {"LAT26_broadcast", "LAT26_muster"}
+        assert set(re.findall(r"shared_focus = (\w+)", body)) == {"LAT26_broadcast", "LAT26_muster", "LAT26_foreign_missions"}
     # Optional emergency orders and mutually exclusive paths do not extend the compact.
     required = {"LAT26_compact"}
     while extra := set().union(*(parents[k] for k in required)) - required:
         required.update(extra)
     assert len(required) == 11
-    print("25 opening, 12 wartime and 13 reconstruction focuses checked")
+    print("26 opening, 25 wartime and 13 reconstruction focuses checked")
     return sum(costs[key] for key in required)
 
 

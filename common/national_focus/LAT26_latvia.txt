@@ -9,6 +9,28 @@ focus_tree = {
 	initial_show_position = { focus = LAT26_hearing }
 
 	focus = {
+		id = LAT26_charter_sez
+		icon = GFX_goal_generic_trade
+		x = 0
+		y = 0
+		cost = 2
+		available = {
+			LAT26_before_vote = yes
+			owns_state = 1082
+			controls_state = 1082
+			LAT26_afford_100 = yes
+		}
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		ai_will_do = { factor = 0 }
+		completion_reward = {
+			LAT26_pay_100 = yes
+			LAT26_establish_sez = yes
+			country_event = { id = lat26.6 }
+		}
+	}
+
+	focus = {
 		id = LAT26_hearing
 		icon = GFX_goal_generic_political_pressure
 		x = 5

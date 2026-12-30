@@ -19,24 +19,6 @@ LAT26_foreign_volunteers = {
 		}
 	}
 
-	LAT26_request_lit_volunteers = {
-		icon = generic_political_discourse
-		cost = 15
-		fire_only_once = yes
-		visible = { has_country_flag = LAT26_port_authority LAT26_internal_war = yes }
-		available = {
-			LAT26_afford_40 = yes
-			LIT = { exists = yes has_war = no }
-		}
-		ai_will_do = {
-			factor = 1
-			modifier = { factor = 0 check_variable = { LAT26_cash < 100 } }
-		}
-		complete_effect = {
-			LAT26_pay_40 = yes
-			LIT = { country_event = { id = lat26.7 } }
-		}
-	}
 
 	LAT26_request_blr_volunteers = {
 		icon = generic_political_discourse
@@ -54,6 +36,82 @@ LAT26_foreign_volunteers = {
 		complete_effect = {
 			LAT26_pay_40 = yes
 			BLR = { country_event = { id = lat26.7 } }
+		}
+	}
+
+	LAT26_request_lit_volunteers = {
+		icon = generic_political_discourse
+		cost = 15
+		fire_only_once = yes
+		visible = { tag = LAT LAT26_internal_war = yes }
+		available = {
+			LAT26_afford_40 = yes
+			LIT = { exists = yes has_war = no }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 check_variable = { LAT26_cash < 100 } }
+		}
+		complete_effect = {
+			LAT26_pay_40 = yes
+			LIT = { country_event = { id = lat26.7 } }
+		}
+	}
+
+	LAT26_request_ger_volunteers = {
+		icon = generic_political_discourse
+		cost = 15
+		fire_only_once = yes
+		visible = { has_country_flag = LAT26_port_authority LAT26_internal_war = yes }
+		available = {
+			LAT26_afford_40 = yes
+			GER = { exists = yes has_war = no }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 check_variable = { LAT26_cash < 100 } }
+		}
+		complete_effect = {
+			LAT26_pay_40 = yes
+			GER = { country_event = { id = lat26.7 } }
+		}
+	}
+
+	LAT26_request_den_volunteers = {
+		icon = generic_political_discourse
+		cost = 15
+		fire_only_once = yes
+		visible = { has_country_flag = LAT26_port_authority LAT26_internal_war = yes }
+		available = {
+			LAT26_afford_40 = yes
+			DEN = { exists = yes has_war = no }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 check_variable = { LAT26_cash < 100 } }
+		}
+		complete_effect = {
+			LAT26_pay_40 = yes
+			DEN = { country_event = { id = lat26.7 } }
+		}
+	}
+
+	LAT26_request_sov_volunteers = {
+		icon = generic_political_discourse
+		cost = 15
+		fire_only_once = yes
+		visible = { has_country_flag = LAT26_congress_authority LAT26_internal_war = yes }
+		available = {
+			LAT26_afford_40 = yes
+			SOV = { exists = yes has_war = no }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 check_variable = { LAT26_cash < 100 } }
+		}
+		complete_effect = {
+			LAT26_pay_40 = yes
+			SOV = { country_event = { id = lat26.7 } }
 		}
 	}
 }

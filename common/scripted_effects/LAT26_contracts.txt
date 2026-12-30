@@ -1,0 +1,27 @@
+LAT26_end_auxiliary_contract = {
+	delete_units = { division_template = "LAT26 Contract Company" disband = no }
+	clr_country_flag = LAT26_auxiliary_contract
+}
+
+LAT26_settle_contracts = {
+	if = {
+		limit = { has_country_flag = LAT26_auxiliary_contract }
+		if = {
+			limit = { LAT26_internal_war = no }
+			LAT26_end_auxiliary_contract = yes
+		}
+		else_if = {
+			limit = { check_variable = { var = LAT26_cash value = 20 compare = greater_than_or_equals } }
+			subtract_from_variable = { LAT26_cash = 20 }
+		}
+		else = {
+			LAT26_end_auxiliary_contract = yes
+			country_event = { id = lat26.8 }
+		}
+	}
+	if = {
+		limit = { check_variable = { LAT26_nordic_instalments > 0 } check_variable = { var = LAT26_cash value = 20 compare = greater_than_or_equals } }
+		subtract_from_variable = { LAT26_cash = 20 }
+		subtract_from_variable = { LAT26_nordic_instalments = 1 }
+	}
+}

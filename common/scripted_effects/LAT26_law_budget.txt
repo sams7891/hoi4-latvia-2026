@@ -1,0 +1,35 @@
+LAT26_apply_law_budget = {
+	if = {
+		limit = { has_idea = LAT26_policy_active_reserves }
+		add_to_variable = { LAT26_upkeep = 4 }
+	}
+	if = {
+		limit = { has_idea = LAT26_policy_inactive_reserves }
+		add_to_variable = { LAT26_upkeep = -3 }
+	}
+	if = {
+		limit = { has_idea = LAT26_policy_lower_taxes }
+		add_to_variable = { LAT26_receipts = -7 }
+	}
+	if = {
+		limit = { has_idea = LAT26_policy_higher_taxes }
+		add_to_variable = { LAT26_receipts = 9 }
+	}
+	if = {
+		limit = { has_idea = LAT26_policy_basic_welfare }
+		add_to_variable = { LAT26_upkeep = -3 }
+	}
+	if = {
+		limit = { has_idea = LAT26_policy_extended_welfare }
+		add_to_variable = { LAT26_upkeep = 6 }
+	}
+	if = {
+		limit = { has_idea = LAT26_policy_limited_budget }
+		add_to_variable = { LAT26_upkeep = -4 }
+	}
+	if = {
+		limit = { has_idea = LAT26_policy_expanded_budget }
+		add_to_variable = { LAT26_upkeep = 7 }
+	}
+	clamp_variable = { var = LAT26_upkeep min = 0 }
+}

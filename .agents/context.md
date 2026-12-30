@@ -5,7 +5,7 @@
 - Latvia has eight states. Rīga is 808 (province 9340), Liepāja is 1082 (9262), Daugavpils is 1083 (310), and Pierīga is 1084.
 - The campaign starts 1 January 2026. Event `lat26.3` splits Latvia on 26 March after 84 days. The opening compact takes 175 days. Players can choose any of the three commands.
 - The treasury uses millions of euros. NATO and CSTO use HOI4 factions. EU, JEF, AUKUS, Quad and Mercosur use membership triggers and decisions.
-- Public commit `9177669` adds the world map, research, cabinet, finances, wartime and postwar content. There are 25 opening, 12 wartime and 13 reconstruction focuses.
+- Public commit `9177669` adds the world map, research, cabinet, finances, wartime and postwar content. There are 26 opening, 25 wartime and 13 reconstruction focuses.
 
 ## Decisions
 
@@ -24,7 +24,9 @@
 - Fresh Git archive preparation and checks passed. The validator reported zero errors and 21 warnings including reused coordinates in separate trees, intentional overrides and capital scopes.
 - Use fresh debug history for the treasury check. The March 26 log records the original balance and each share before spending or missed payroll can affect April balances. A EUR 6M balance split into three EUR 2M shares.
 
-- The prewar Liepāja charter transfers state 1082 to an independent dynamic country with an opening focus tree. If chartered, the Free Port becomes the March western belligerent and keeps its accounts. Rīga, Liepāja and Daugavpils can request volunteers from Estonia, Lithuania and Belarus respectively. The project checker passed and the debug startup logged no new LAT26 errors. Campaign behavior and UI placement are untested.
+- Checkpoint a13c156 records the state before CODEX_TASKS.md implementation. The charter is now a Latvia focus. It releases Liepāja as a subject with a Special Economic Zone economy law. The prewar law adds EUR 12M in Liepāja and sends EUR 6M to Latvia each month. The March split ends subject status.
+- The civil war trees have two exclusive patrons per command and six shared aid offers claimed on completion. Arms trading uses the existing treasury. A contract company leaves when unpaid, and new laws use a shared 30-day cooldown.
+- The full project checker passed. HOI4 started in debug mode and the corrected startup log had no LAT26 errors. The state tax row was moved inside the state panel. Interactive checks and screenshots at multiple UI scales are pending.
 
 ## Open problems
 

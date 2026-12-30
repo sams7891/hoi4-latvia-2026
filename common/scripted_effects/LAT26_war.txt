@@ -20,7 +20,15 @@ LAT26_start_war = {
 	set_global_flag = LAT26_split
 	if = {
 		limit = { has_global_flag = LAT26_sez_chartered event_target:LAT26_sez = { exists = yes } }
+		if = {
+			limit = { event_target:LAT26_sez = { is_subject_of = LAT } }
+			end_puppet = event_target:LAT26_sez
+		}
 		event_target:LAT26_sez = {
+			if = {
+				limit = { has_idea = LAT26_special_economic_zone }
+				add_ideas = civilian_economy
+			}
 			save_global_event_target_as = LAT26_west
 			LAT = { every_core_state = { add_core_of = event_target:LAT26_west } }
 			transfer_state = 190

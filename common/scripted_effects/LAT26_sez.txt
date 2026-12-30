@@ -40,6 +40,10 @@ LAT26_establish_sez = {
 		add_equipment_to_stockpile = { type = convoy_1 amount = 20 }
 		load_focus_tree = LAT26_liepaja_sez
 		LAT26_update_eu = yes
+	}
+	puppet = event_target:LAT26_sez
+	event_target:LAT26_sez = {
+		add_ideas = LAT26_special_economic_zone
 		LAT26_forecast = yes
 	}
 	LAT26_forecast = yes

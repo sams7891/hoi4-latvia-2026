@@ -1,0 +1,17 @@
+LAT26_military_laws = {
+	icon = GFX_decision_category_generic_propaganda
+	allowed = { original_tag = LAT }
+	visible = { has_variable = LAT26_cash }
+}
+
+LAT26_economy_laws = {
+	icon = GFX_decision_category_generic_propaganda
+	allowed = { original_tag = LAT }
+	visible = { has_variable = LAT26_cash }
+}
+
+LAT26_society_laws = {
+	icon = GFX_decision_category_generic_propaganda
+	allowed = { original_tag = LAT }
+	visible = { has_variable = LAT26_cash }
+}

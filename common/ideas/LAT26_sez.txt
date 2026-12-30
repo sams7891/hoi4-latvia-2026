@@ -1,0 +1,19 @@
+ideas = {
+	economy = {
+		LAT26_special_economic_zone = {
+			picture = generic_consumer_goods
+			allowed = { original_tag = LAT }
+			available = {
+				has_country_flag = LAT26_port_authority
+				is_subject_of = LAT
+				NOT = { has_global_flag = LAT26_split }
+			}
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = 0.20
+				industrial_capacity_dockyard = 0.08
+				conscription_factor = -0.15
+			}
+		}
+	}
+}

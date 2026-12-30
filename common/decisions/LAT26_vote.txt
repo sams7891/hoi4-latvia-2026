@@ -1,25 +1,4 @@
 LAT26_emergency_session = {
-	LAT26_charter_sez = {
-		icon = generic_political_discourse
-		cost = 25
-		fire_only_once = yes
-		visible = {
-			LAT26_before_vote = yes
-			NOT = { has_global_flag = LAT26_sez_chartered }
-		}
-		available = {
-			owns_state = 1082
-			controls_state = 1082
-			LAT26_afford_100 = yes
-		}
-		ai_will_do = { factor = 0 }
-		complete_effect = {
-			LAT26_pay_100 = yes
-			LAT26_establish_sez = yes
-			country_event = { id = lat26.6 }
-		}
-	}
-
 	LAT26_march_vote = {
 		icon = generic_political_discourse
 		allowed = { original_tag = LAT }

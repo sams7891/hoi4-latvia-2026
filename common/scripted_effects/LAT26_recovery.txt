@@ -27,6 +27,10 @@ LAT26_check_recovery = {
 		}
 		set_global_flag = LAT26_peace
 		if = {
+			limit = { has_country_flag = LAT26_auxiliary_contract }
+			LAT26_end_auxiliary_contract = yes
+		}
+		if = {
 			limit = { has_country_flag = LAT26_port_authority }
 			load_focus_tree = LAT26_liepaja_peace
 			log = "LAT26 reconstruction Liepaja"
