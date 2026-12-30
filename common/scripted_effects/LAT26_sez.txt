@@ -1,0 +1,46 @@
+LAT26_establish_sez = {
+	set_global_flag = LAT26_sez_chartered
+	create_dynamic_country = {
+		original_tag = LAT
+		copy_tag = LAT
+		save_global_event_target_as = LAT26_sez
+		transfer_state = 1082
+		set_capital = { state = 1082 }
+		1082 = { add_core_of = event_target:LAT26_sez }
+		set_cosmetic_tag = LAT26_SEZ
+		set_country_flag = LAT26_port_authority
+		set_variable = { LAT26_cash = 100 }
+		set_variable = { LAT26_debt = 0 }
+		set_variable = { LAT26_tax_bonus = 0 }
+		if = { limit = { is_in_faction = yes } leave_faction = yes }
+		set_rule = { can_join_factions = no }
+		set_politics = { ruling_party = neutrality elections_allowed = no }
+		set_popularities = { democratic = 30 neutrality = 65 communism = 5 fascism = 0 }
+		create_country_leader = {
+			name = "Marta Lejiņa"
+			picture = GFX_portrait_generic_europe_female_03
+			ideology = despotism
+			expire = "2050.1.1"
+			traits = { }
+		}
+		if = {
+			limit = { NOT = { has_template = "Territorial Defence Group" } }
+			load_oob = "LAT26_modern"
+		}
+		add_manpower = 2000
+		add_equipment_to_stockpile = { type = LAT26_rifle_kit amount = 300 }
+		add_equipment_to_stockpile = { type = LAT26_logistics_truck amount = 30 }
+		1082 = {
+			create_unit = {
+				division = "division_template = \"Territorial Defence Group\" start_experience_factor = 0.30 start_equipment_factor = 1.0"
+				owner = PREV
+				count = 1
+			}
+		}
+		add_equipment_to_stockpile = { type = convoy_1 amount = 20 }
+		load_focus_tree = LAT26_liepaja_sez
+		LAT26_update_eu = yes
+		LAT26_forecast = yes
+	}
+	LAT26_forecast = yes
+}

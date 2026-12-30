@@ -2,7 +2,7 @@
 LAT26_recognised = {
 	original_tag = LAT
 	OR = {
-		NOT = { has_global_flag = LAT26_split }
+		AND = { tag = LAT NOT = { has_global_flag = LAT26_split } }
 		has_country_flag = LAT26_recognition
 	}
 }

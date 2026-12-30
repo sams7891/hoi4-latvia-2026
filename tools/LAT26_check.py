@@ -64,13 +64,13 @@ def check(game):
     assert days == 175 and days > deadline
     assert f"id = lat26.3 days = {deadline}" in read(ROOT / "common/on_actions/LAT26_calendar.txt")
     assert f"days_mission_timeout = {deadline}" in read(ROOT / "common/decisions/LAT26_vote.txt")
-    for key in ("LAT26_march_vote", "LAT26_emergency_session"):
+    for key in ("LAT26_march_vote", "LAT26_emergency_session", "LAT26_charter_sez", "LAT26_foreign_volunteers"):
         assert key in loc and key + "_desc" in loc
     events = read(ROOT / "events/LAT26_crisis.txt")
     more = read(ROOT / "events/LAT26_recovery.txt") + read(ROOT / "common/national_focus/LAT26_recovery.txt")
     for key in re.findall(r"(?:title|desc|name|custom_effect_tooltip) = ([\w.]+)", events + opening + wartime + more):
         assert key in loc, key
-    assert events.count("change_tag_from = ROOT") == 2
+    assert events.split("id = lat26.6", 1)[0].count("change_tag_from = ROOT") == 2
     for target in ("west", "east"):
         assert f"save_global_event_target_as = LAT26_{target}" in read(ROOT / "common/scripted_effects/LAT26_war.txt")
     for texture in re.findall(r'textureFile = "([^"]+)"', read(ROOT / "interface/LAT26_units.gfx")):
@@ -106,7 +106,7 @@ def check_world(game, buildings, loc):
             assert (raw[12], raw[14]) == size, tag
     modern = read(ROOT / "common/technologies/LAT26_modern.txt")
     techs = set(re.findall(r"^\t(LAT26_\w+) = \{", modern, re.M))
-    assert len(techs) == 20
+    assert len(techs) == 30
     graphics = read(ROOT / "interface/LAT26_modern.gfx")
     panel = read(ROOT / "interface/countrytechtreeview.gui")
     for key in techs:
@@ -116,19 +116,21 @@ def check_world(game, buildings, loc):
             assert key + "_tree" in panel
         else:
             assert f"leads_to_tech = {key}" in modern
-    for folder, file in (("ideas", "government"), ("decisions", "relief"), ("national_focus", "recovery")):
+    for folder, file in (("ideas", "government"), ("ideas", "volunteers"),
+                         ("decisions", "relief"), ("decisions", "volunteers"),
+                         ("national_focus", "recovery"), ("national_focus", "liepaja_sez")):
         data = read(ROOT / f"common/{folder}/LAT26_{file}.txt")
         pattern = r"^\s*id = (LAT26_\w+)" if folder == "national_focus" else r"^\s*(LAT26_\w+) = \{$"
         for key in re.findall(pattern, data, re.M):
             assert key in loc, key
-            assert key.endswith("_peace") or key + "_desc" in loc, key
+            assert key.endswith(("_peace", "_sez")) or key + "_desc" in loc, key
     gui = read(ROOT / "interface/LAT26_politics.gui")
     script = read(ROOT / "common/scripted_guis/LAT26_politics.txt")
     for key in re.findall(r'(?:text|pdx_tooltip|buttonText) = "(LAT26_\w+)"', gui):
         assert key in loc, key
     for name in re.findall(r'name = "(LAT26_\w+_button)"', gui):
         assert f"{name}_click =" in script
-    print("World partition, 198 countries, flag dimensions, 20 technologies, cabinet and recovery checked")
+    print("World partition, 198 countries, flag dimensions, 30 technologies, cabinet and recovery checked")
 
 
 def check_focuses(game, loc, opening, wartime):

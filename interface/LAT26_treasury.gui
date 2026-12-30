@@ -1,8 +1,9 @@
 guiTypes = {
-	# Second row, to the right of the officer corps button.
+	# Below the date controls and away from the alerts row.
 	containerWindowType = {
 		name = "LAT26_treasury_bar"
-		position = { x = 678 y = 37 }
+		position = { x = -180 y = 98 }
+		orientation = upper_right
 		size = { width = 168 height = 30 }
 		background = {
 			name = "LAT26_bar_background"
@@ -49,7 +50,8 @@ guiTypes = {
 
 	containerWindowType = {
 		name = "LAT26_ledger"
-		position = { x = 626 y = 72 }
+		position = { x = -348 y = 132 }
+		orientation = upper_right
 		size = { width = 336 height = 342 }
 		background = {
 			name = "LAT26_ledger_background"

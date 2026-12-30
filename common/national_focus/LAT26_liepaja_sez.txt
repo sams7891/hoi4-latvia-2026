@@ -1,0 +1,49 @@
+focus_tree = {
+	id = LAT26_liepaja_sez
+	country = { factor = 0 }
+	default = no
+	reset_on_civilwar = no
+	initial_show_position = { focus = LAT26_sez_free_port }
+
+	focus = {
+		id = LAT26_sez_free_port
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 2
+		y = 0
+		cost = 2
+		bypass = { has_global_flag = LAT26_quay }
+		available = { owns_state = 1082 LAT26_afford_100 = yes }
+		completion_reward = {
+			LAT26_pay_100 = yes
+			set_global_flag = LAT26_quay
+			custom_effect_tooltip = LAT26_quay_tt
+			LAT26_forecast = yes
+		}
+	}
+	focus = {
+		id = LAT26_sez_customs
+		icon = GFX_goal_generic_political_pressure
+		x = 1
+		y = 1
+		cost = 2
+		prerequisite = { focus = LAT26_sez_free_port }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 35
+		}
+	}
+	focus = {
+		id = LAT26_sez_workshops
+		icon = GFX_goal_generic_army_motorized
+		x = 3
+		y = 1
+		cost = 2
+		prerequisite = { focus = LAT26_sez_free_port }
+		available = { LAT26_afford_60 = yes }
+		completion_reward = {
+			LAT26_pay_60 = yes
+			set_global_flag = LAT26_workshops
+			custom_effect_tooltip = LAT26_workshops_tt
+		}
+	}
+}

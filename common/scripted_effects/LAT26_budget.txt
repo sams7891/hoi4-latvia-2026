@@ -79,7 +79,13 @@ LAT26_freeze_accounts = {
 	set_variable = { global.LAT26_share = LAT26_cash }
 	divide_variable = { global.LAT26_share = 3 }
 	round_variable = global.LAT26_share
-	subtract_from_variable = { LAT26_cash = global.LAT26_share }
+	if = {
+		limit = { has_global_flag = LAT26_sez_chartered event_target:LAT26_sez = { exists = yes } }
+		set_variable = { global.LAT26_share = LAT26_cash }
+		divide_variable = { global.LAT26_share = 2 }
+		round_variable = global.LAT26_share
+	}
+	else = { subtract_from_variable = { LAT26_cash = global.LAT26_share } }
 	subtract_from_variable = { LAT26_cash = global.LAT26_share }
 	log = "LAT26 opening share [?LAT26_cash|0]"
 	if = {

@@ -1,15 +1,15 @@
 guiTypes = {
 	containerWindowType = {
 		name = "LAT26_state_tax"
-		position = { x = 435 y = 12 }
-		size = { width = 307 height = 45 }
+		position = { x = 12 y = -42 }
+		size = { width = 307 height = 38 }
 		background = {
 			name = "LAT26_state_tax_bg"
 			quadTextureSprite = "GFX_tiled_window_1b_border"
 		}
 		instantTextBoxType = {
 			name = "LAT26_state_income_text"
-			position = { x = 16 y = 13 }
+			position = { x = 16 y = 8 }
 			text = "LAT26_state_income"
 			font = "hoi_18mbs"
 			maxWidth = 282

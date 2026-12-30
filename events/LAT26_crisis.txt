@@ -70,3 +70,39 @@ country_event = {
 		hidden_effect = { event_target:LAT26_east = { change_tag_from = ROOT } }
 	}
 }
+
+country_event = {
+	id = lat26.6
+	title = lat26.6.t
+	desc = lat26.6.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = lat26.6.a
+		ai_chance = { factor = 100 }
+	}
+	option = {
+		name = lat26.6.b
+		ai_chance = { factor = 0 }
+		hidden_effect = { event_target:LAT26_sez = { change_tag_from = ROOT } }
+	}
+}
+
+country_event = {
+	id = lat26.7
+	title = lat26.7.t
+	desc = lat26.7.d
+	picture = GFX_report_event_generic_parliament
+	is_triggered_only = yes
+	option = {
+		name = lat26.7.a
+		trigger = { has_war = no FROM = { LAT26_internal_war = yes } }
+		ai_chance = { factor = 75 }
+		add_timed_idea = { idea = LAT26_volunteer_mission days = 180 }
+		add_ai_strategy = { type = send_volunteers_desire id = FROM value = 300 }
+	}
+	option = {
+		name = lat26.7.b
+		ai_chance = { factor = 25 }
+	}
+}

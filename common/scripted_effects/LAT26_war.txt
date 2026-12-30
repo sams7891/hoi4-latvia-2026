@@ -18,25 +18,38 @@ LAT26_mobilize = {
 LAT26_start_war = {
 	LAT26_freeze_accounts = yes
 	set_global_flag = LAT26_split
-	# HOI4 permits a single native revolt. The eastern side forms separately.
-	start_civil_war = {
-		ruling_party = democratic
-		ideology = neutrality
-		capital = 1082
-		states = { 190 1082 }
-		size = 0.33
-		army_ratio = 0.33
+	if = {
+		limit = { has_global_flag = LAT26_sez_chartered event_target:LAT26_sez = { exists = yes } }
+		event_target:LAT26_sez = {
+			save_global_event_target_as = LAT26_west
+			LAT = { every_core_state = { add_core_of = event_target:LAT26_west } }
+			transfer_state = 190
+			declare_war_on = { target = LAT type = annex_everything }
+		}
 	}
-	random_other_country = {
-		limit = { original_tag = LAT has_government = neutrality }
-		save_global_event_target_as = LAT26_west
+	else = {
+		# Without the charter, the port council forms as the native revolt.
+		start_civil_war = {
+			ruling_party = democratic
+			ideology = neutrality
+			capital = 1082
+			states = { 190 1082 }
+			size = 0.33
+			army_ratio = 0.33
+		}
+		random_other_country = {
+			limit = { original_tag = LAT has_government = neutrality }
+			save_global_event_target_as = LAT26_west
+			LAT26_regional_accounts = yes
+		}
+	}
+	event_target:LAT26_west = {
 		set_cosmetic_tag = LAT26_WEST
 		set_country_flag = LAT26_port_authority
 		if = {
 			limit = { has_global_flag = LAT26_technicians }
 			add_equipment_to_stockpile = { type = LAT26_logistics_truck amount = 50 }
 		}
-		LAT26_regional_accounts = yes
 		LAT26_mobilize = yes
 		load_oob = "LAT26_west"
 		if = {

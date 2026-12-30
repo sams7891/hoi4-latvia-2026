@@ -26,7 +26,7 @@ def research(root, game, write):
     # The historical background and year markers are children of size_filler.
     # Shift that container and its five sibling grids/highlights as a group.
     def lower(match):
-        return match[1] + str(int(match[2]) + 620)
+        return match[1] + str(int(match[2]) + 780)
 
     base, moved = re.subn(
         r'(name\s*=\s*"(?:size_filler|basic_machine_tools_tree|fuel_silos_tree|construction1_tree|highlight_industry_[12])"[^{}]*?position\s*=\s*\{[^}]*?y\s*=\s*)(\d+)',
@@ -48,7 +48,7 @@ def research(root, game, write):
 			gridboxtype = {{
 				name = "LAT26_{name}_1_tree"
 				position = {{ x = {x} y = 83 }}
-				size = {{ width = 232 height = 560 }}
+				size = {{ width = 232 height = 700 }}
 				slotsize = {{ width = 70 height = 56 }}
 				format = "UP"
 			}}

@@ -32,6 +32,7 @@ focus_tree = {
 		cost = 2
 		prerequisite = { focus = LAT26_hearing }
 		available = {
+			owns_state = 1082
 			LAT26_before_vote = yes
 			LAT26_afford_80 = yes
 		}
@@ -51,6 +52,7 @@ focus_tree = {
 		cost = 2
 		prerequisite = { focus = LAT26_metalurgs }
 		available = {
+			owns_state = 1082
 			LAT26_before_vote = yes
 			LAT26_afford_100 = yes
 		}
@@ -72,6 +74,7 @@ focus_tree = {
 		cost = 2
 		prerequisite = { focus = LAT26_berth }
 		available = {
+			owns_state = 1082
 			LAT26_before_vote = yes
 			LAT26_afford_120 = yes
 		}

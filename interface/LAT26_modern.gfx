@@ -79,4 +79,44 @@ spriteTypes = {
 		name = "GFX_LAT26_mobility_4_medium"
 		texturefile = "gfx/interface/technologies/motorized_equipment_0.dds"
 	}
+	spriteType = {
+		name = "GFX_LAT26_digital_5_medium"
+		texturefile = "gfx/interface/technologies/computing_machine.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_digital_6_medium"
+		texturefile = "gfx/interface/technologies/computing_machine.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_industry_5_medium"
+		texturefile = "gfx/interface/technologies/basic_machine_tools.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_industry_6_medium"
+		texturefile = "gfx/interface/technologies/basic_machine_tools.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_energy_5_medium"
+		texturefile = "gfx/interface/technologies/fuel_refining1.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_energy_6_medium"
+		texturefile = "gfx/interface/technologies/fuel_refining1.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_guard_5_medium"
+		texturefile = "gfx/interface/technologies/radio.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_guard_6_medium"
+		texturefile = "gfx/interface/technologies/radio.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_mobility_5_medium"
+		texturefile = "gfx/interface/technologies/motorised_infantry.dds"
+	}
+	spriteType = {
+		name = "GFX_LAT26_mobility_6_medium"
+		texturefile = "gfx/interface/technologies/motorised_infantry.dds"
+	}
 }

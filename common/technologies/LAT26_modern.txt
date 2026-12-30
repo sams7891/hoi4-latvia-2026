@@ -33,6 +33,7 @@ technologies = {
 		folder = { name = industry_folder position = { x = 0 y = 6 } }
 		categories = { electronics }
 		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_digital_5 research_cost_coeff = 1 }
 	}
 	LAT26_industry_1 = {
 		production_factory_efficiency_gain_factor = 0.06
@@ -68,6 +69,7 @@ technologies = {
 		folder = { name = industry_folder position = { x = 0 y = 6 } }
 		categories = { industry }
 		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_industry_5 research_cost_coeff = 1 }
 	}
 	LAT26_energy_1 = {
 		production_speed_buildings_factor = 0.04
@@ -103,6 +105,7 @@ technologies = {
 		folder = { name = industry_folder position = { x = 0 y = 6 } }
 		categories = { industry }
 		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_energy_5 research_cost_coeff = 1 }
 	}
 	LAT26_guard_1 = {
 		army_org_factor = 0.04
@@ -138,6 +141,7 @@ technologies = {
 		folder = { name = industry_folder position = { x = 0 y = 6 } }
 		categories = { infantry_weapons }
 		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_guard_5 research_cost_coeff = 1 }
 	}
 	LAT26_mobility_1 = {
 		supply_consumption_factor = -0.04
@@ -172,6 +176,92 @@ technologies = {
 		start_year = 2032
 		folder = { name = industry_folder position = { x = 0 y = 6 } }
 		categories = { motorized_equipment }
+		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_mobility_5 research_cost_coeff = 1 }
+	}
+	LAT26_digital_5 = {
+		production_factory_efficiency_gain_factor = 0.06
+		research_cost = 2.2
+		start_year = 2034
+		folder = { name = industry_folder position = { x = 0 y = 8 } }
+		categories = { electronics }
+		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_digital_6 research_cost_coeff = 1 }
+	}
+	LAT26_digital_6 = {
+		research_speed_factor = 0.04
+		research_cost = 2.4
+		start_year = 2036
+		folder = { name = industry_folder position = { x = 0 y = 10 } }
+		categories = { electronics }
+		ai_will_do = { factor = 80 }
+	}
+	LAT26_industry_5 = {
+		industry_repair_factor = 0.10
+		research_cost = 2.2
+		start_year = 2034
+		folder = { name = industry_folder position = { x = 0 y = 8 } }
+		categories = { industry }
+		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_industry_6 research_cost_coeff = 1 }
+	}
+	LAT26_industry_6 = {
+		industrial_capacity_factory = 0.05
+		research_cost = 2.4
+		start_year = 2036
+		folder = { name = industry_folder position = { x = 0 y = 10 } }
+		categories = { industry }
+		ai_will_do = { factor = 80 }
+	}
+	LAT26_energy_5 = {
+		production_speed_buildings_factor = 0.04
+		research_cost = 2.2
+		start_year = 2034
+		folder = { name = industry_folder position = { x = 0 y = 8 } }
+		categories = { industry }
+		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_energy_6 research_cost_coeff = 1 }
+	}
+	LAT26_energy_6 = {
+		fuel_gain_factor = 0.10
+		research_cost = 2.4
+		start_year = 2036
+		folder = { name = industry_folder position = { x = 0 y = 10 } }
+		categories = { industry }
+		ai_will_do = { factor = 80 }
+	}
+	LAT26_guard_5 = {
+		planning_speed = 0.08
+		research_cost = 2.2
+		start_year = 2034
+		folder = { name = industry_folder position = { x = 0 y = 8 } }
+		categories = { infantry_weapons }
+		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_guard_6 research_cost_coeff = 1 }
+	}
+	LAT26_guard_6 = {
+		army_org_factor = 0.04
+		research_cost = 2.4
+		start_year = 2036
+		folder = { name = industry_folder position = { x = 0 y = 10 } }
+		categories = { infantry_weapons }
+		ai_will_do = { factor = 80 }
+	}
+	LAT26_mobility_5 = {
+		supply_consumption_factor = -0.04
+		research_cost = 2.2
+		start_year = 2034
+		folder = { name = industry_folder position = { x = 0 y = 8 } }
+		categories = { industry }
+		ai_will_do = { factor = 80 }
+		path = { leads_to_tech = LAT26_mobility_6 research_cost_coeff = 1 }
+	}
+	LAT26_mobility_6 = {
+		supply_node_range = 0.08
+		research_cost = 2.4
+		start_year = 2036
+		folder = { name = industry_folder position = { x = 0 y = 10 } }
+		categories = { industry }
 		ai_will_do = { factor = 80 }
 	}
 }
