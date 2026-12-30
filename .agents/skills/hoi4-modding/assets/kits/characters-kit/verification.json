@@ -1,0 +1,23 @@
+{
+  "target_contract": "HOI4 1.20.1.0 (Operation Postern)",
+  "method": "Structural lint via scripts/validate.py with --data and --game-dir (statement names, sprites, idea/event references)",
+  "checks": [
+    {
+      "tool": "python tools/validate.py skills/hoi4-modding/assets/kits/characters-kit --data extracted/1.20.1.0 --game-dir <install>",
+      "result": "0 errors, 0 warnings"
+    },
+    {
+      "tool": "claims-register.md",
+      "result": "character-files, character-roles, portrait-families verified 2026-10-30"
+    }
+  ],
+  "native_game_tested": false,
+  "not_established": [
+    "in-game rendering (politics view / leader list)",
+    "live AI interaction"
+  ],
+  "external_inputs": [
+    "User's mod namespace and tags"
+  ],
+  "static_verified_against": "1.20.1.0 install, 2026-12-11"
+}

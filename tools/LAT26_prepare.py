@@ -225,5 +225,12 @@ if __name__ == "__main__":
     compatibility(args.game)
     from LAT26_research import research
     research(ROOT, args.game, write)
+    idea_tags = Path("common/idea_tags/00_idea.txt")
+    vanilla_tags = (args.game / idea_tags).read_text(encoding="utf-8-sig")
+    law_categories = (ROOT / "tools/LAT26_government_laws.txt").read_text(encoding="utf-8")
+    heading = "idea_categories = {"
+    assert vanilla_tags.count(heading) == 1
+    assert law_categories.startswith(heading)
+    write(ROOT / idea_tags, vanilla_tags.replace(heading, law_categories.rstrip()[:-1], 1))
     if args.register:
         register(args.register)

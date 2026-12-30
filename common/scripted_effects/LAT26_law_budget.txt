@@ -1,3 +1,9 @@
+LAT26_enact_government_law = {
+	LAT26_pay_40 = yes
+	set_country_flag = { flag = LAT26_law_cooldown days = 30 }
+	LAT26_forecast = yes
+}
+
 LAT26_apply_law_budget = {
 	if = {
 		limit = { has_idea = LAT26_policy_active_reserves }

@@ -1,0 +1,28 @@
+{
+  "target_contract": "HOI4 1.20.1.0 (Operation Postern)",
+  "method": "Structural lint via scripts/validate.py; content sourced from vanilla events and the game's own documentation",
+  "checks": [
+    {
+      "tool": "python tools/validate.py skills/hoi4-modding/assets/kits/event-kit",
+      "result": "0 errors, 0 warnings (kit as shipped, with base-game awareness)"
+    },
+    {
+      "tool": "claims-register.md",
+      "result": "event-types, event-properties-not-triggers, loc-key-convention rows verified 2026-10-30; add-namespace row verified 2026-11-17 (claims-register.md Checked dates)"
+    },
+    {
+      "tool": "python tools/validate.py skills/hoi4-modding/assets/kits/event-kit --data extracted/1.20.1.0 --game-dir <install>",
+      "result": "0 errors, 0 warnings \u2014 statement names checked against extracted 1.20.1.0 effects/triggers DB; sprites checked against real game interface+dlc gfx inventory; namespace declared; loc BOM verified"
+    }
+  ],
+  "native_game_tested": false,
+  "not_established": [
+    "in-game popup rendering with custom namespace icons",
+    "ai_chance weighting behavior in live play"
+  ],
+  "external_inputs": [
+    "User's mod namespace (replace `mymod`)",
+    "User's localisation language folders"
+  ],
+  "static_verified_against": "1.20.1.0 install, 2026-12-11"
+}

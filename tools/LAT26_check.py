@@ -118,7 +118,7 @@ def check_world(game, buildings, loc):
         else:
             assert f"leads_to_tech = {key}" in modern
     for folder, file in (("ideas", "government"), ("ideas", "volunteers"), ("ideas", "sez"), ("ideas", "foreign_aid"),
-                         ("ideas", "laws"), ("decisions", "arms_trade"), ("decisions", "laws"),
+                         ("decisions", "arms_trade"),
                          ("decisions", "relief"), ("decisions", "volunteers"),
                          ("national_focus", "recovery"), ("national_focus", "liepaja_sez")):
         data = read(ROOT / f"common/{folder}/LAT26_{file}.txt")
@@ -126,6 +126,12 @@ def check_world(game, buildings, loc):
         for key in re.findall(pattern, data, re.M):
             assert key in loc, key
             assert key.endswith(("_peace", "_sez")) or key + "_desc" in loc, key
+    laws = read(ROOT / "common/ideas/LAT26_laws.txt")
+    law_slots = read(ROOT / "common/idea_tags/00_idea.txt")
+    for slot in re.findall(r"slot = (LAT26_law_\w+)", law_slots):
+        assert slot in loc and f"{slot} = {{" in laws
+    for policy in re.findall(r"^\t\t(LAT26_policy_\w+) = \{", laws, re.M):
+        assert policy in loc and policy + "_desc" in loc
     gui = read(ROOT / "interface/LAT26_politics.gui")
     script = read(ROOT / "common/scripted_guis/LAT26_politics.txt")
     for key in re.findall(r'(?:text|pdx_tooltip|buttonText) = "(LAT26_\w+)"', gui):
@@ -150,7 +156,7 @@ def check_focuses(game, loc, opening, wartime):
     costs, parents, exclusions = {}, {}, {}
     for source, gate in ((opening, "LAT26_before_vote"), (wartime, "LAT26_internal_war"),
                          (recovery, "LAT26_reconstruction")):
-        for match in re.finditer(r"^(\t?)(?:shared_)?focus = \{(.*?)^\1\}", source, re.M | re.S):
+        for match in re.finditer(r"^(\t?)(?:(?:joint|shared)_)?focus = \{(.*?)^\1\}", source, re.M | re.S):
             block = match[2]
             key = re.search(r"id = (\w+)", block)[1]
             assert key not in costs and key in loc and key + "_desc" in loc, key
@@ -176,6 +182,7 @@ def check_focuses(game, loc, opening, wartime):
         body = wartime.split(f"id = {tree}")[1].split("\n}")[0]
         assert body.count(f"controls_state = {state}\n") == 2
         assert set(re.findall(r"shared_focus = (\w+)", body)) == {"LAT26_broadcast", "LAT26_muster", "LAT26_foreign_missions"}
+    assert wartime.count("\njoint_focus = {") == 6 and wartime.startswith("joint_focus = {")
     # Optional emergency orders and mutually exclusive paths do not extend the compact.
     required = {"LAT26_compact"}
     while extra := set().union(*(parents[k] for k in required)) - required:

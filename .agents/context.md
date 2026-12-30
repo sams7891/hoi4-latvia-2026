@@ -11,7 +11,7 @@
 
 - User approved isolating the 2026 scenario, editing provinces, moving buildings and including modern national flags. Keep the game installation untouched.
 - Use the earlier [Latvia mod](https://github.com/sams7891/hoi4_latvia_mod) for inspiration, including Rail Baltica alternatives, minister reshuffles and Liepāja SEZ. The Liepāja flag assets were recovered from that project.
-- Published to the [public repository](https://github.com/sams7891/hoi4-latvia-2026) on master. Remote and local commit matched after push.
+- Published to the [public repository](https://github.com/sams7891/hoi4-latvia-2026) on master. The Windows task `LAT26 hourly Git checkpoint` checks tracked changes on master hourly and creates local commits. Review and push those commits on request.
 - Generate vanilla-derived overrides locally with `python tools/LAT26_prepare.py`. Keep those files out of the public repository. Use `python tools/LAT26_check.py` for static checks.
 
 ## Current work
@@ -25,7 +25,7 @@
 - Use fresh debug history for the treasury check. The March 26 log records the original balance and each share before spending or missed payroll can affect April balances. A EUR 6M balance split into three EUR 2M shares.
 
 - Checkpoint a13c156 records the state before CODEX_TASKS.md implementation. The charter is now a Latvia focus. It releases Liepāja as a subject with a Special Economic Zone economy law. The prewar law adds EUR 12M in Liepāja and sends EUR 6M to Latvia each month. The March split ends subject status.
-- The civil war trees have two exclusive patrons per command and six shared aid offers claimed on completion. Arms trading uses the existing treasury. A contract company leaves when unpaid, and new laws use a shared 30-day cooldown.
+- The civil war trees have two exclusive patrons per command and six native joint aid focuses with originator-only rewards. Arms trading uses the existing treasury. A contract company leaves when unpaid. The 26 policies use native government idea law slots and share a 30-day cooldown. Preparation generates common/idea_tags/00_idea.txt with the 13 custom slots.
 - The full project checker passed. HOI4 started in debug mode and the corrected startup log had no LAT26 errors. The state tax row was moved inside the state panel. Interactive checks and screenshots at multiple UI scales are pending.
 
 ## Open problems

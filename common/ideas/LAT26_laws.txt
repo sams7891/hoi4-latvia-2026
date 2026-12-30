@@ -1,286 +1,613 @@
 ideas = {
-	country = {
+	LAT26_law_adult_service = {
+		law = yes
+		use_list_view = yes
 		LAT26_policy_adult_service = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_war_preparation
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				conscription_factor = 0.04
 				training_time_factor = 0.04
 			}
 		}
-
 		LAT26_policy_mature_service = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_war_preparation
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				army_org_factor = 0.03
 				conscription_factor = -0.04
 			}
 		}
+	}
 
+	LAT26_law_short_terms = {
+		law = yes
+		use_list_view = yes
 		LAT26_policy_short_terms = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_war_preparation
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				training_time_factor = -0.07
 				army_org_factor = -0.03
 			}
 		}
-
 		LAT26_policy_long_terms = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_war_preparation
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				army_org_factor = 0.04
 				training_time_factor = 0.06
 			}
 		}
+	}
 
+	LAT26_law_men_only = {
+		law = yes
+		use_list_view = yes
 		LAT26_policy_men_only = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_war_preparation
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				training_time_factor = -0.04
 				conscription_factor = -0.06
 			}
 		}
-
 		LAT26_policy_all_genders = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_war_preparation
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				conscription_factor = 0.07
 				training_time_factor = 0.04
 			}
 		}
+	}
 
+	LAT26_law_strict_fitness = {
+		law = yes
+		use_list_view = yes
 		LAT26_policy_strict_fitness = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_war_preparation
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				army_org_factor = 0.035
 				conscription_factor = -0.04
 			}
 		}
-
 		LAT26_policy_role_fitness = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_war_preparation
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				conscription_factor = 0.04
 				training_time_factor = 0.03
 			}
 		}
+	}
 
+	LAT26_law_active_reserves = {
+		law = yes
+		use_list_view = yes
 		LAT26_policy_active_reserves = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_war_preparation
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				mobilization_speed = 0.12
 			}
 		}
-
 		LAT26_policy_inactive_reserves = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_war_preparation
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				mobilization_speed = -0.08
 			}
 		}
+	}
 
+	LAT26_law_lower_taxes = {
+		law = yes
+		use_list_view = yes
 		LAT26_policy_lower_taxes = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_devalue_currency
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				stability_factor = 0.04
 			}
 		}
-
 		LAT26_policy_higher_taxes = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_devalue_currency
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				stability_factor = -0.05
 			}
 		}
+	}
 
+	LAT26_law_open_trade = {
+		law = yes
+		use_list_view = yes
 		LAT26_policy_open_trade = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_devalue_currency
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				trade_opinion_factor = 0.12
 				min_export = 0.08
 			}
 		}
-
 		LAT26_policy_protected_trade = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_devalue_currency
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				min_export = -0.08
 				trade_opinion_factor = -0.12
 			}
 		}
+	}
 
+	LAT26_law_basic_welfare = {
+		law = yes
+		use_list_view = yes
 		LAT26_policy_basic_welfare = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_devalue_currency
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				stability_factor = -0.03
 			}
 		}
-
 		LAT26_policy_extended_welfare = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_devalue_currency
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				stability_factor = 0.05
 			}
 		}
+	}
 
+	LAT26_law_limited_budget = {
+		law = yes
+		use_list_view = yes
 		LAT26_policy_limited_budget = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_devalue_currency
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				industrial_capacity_factory = -0.04
 			}
 		}
-
 		LAT26_policy_expanded_budget = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_devalue_currency
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				industrial_capacity_factory = 0.05
 			}
 		}
+	}
 
+	LAT26_law_free_press = {
+		law = yes
+		use_list_view = yes
 		LAT26_policy_free_press = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_reserve_divisions
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+				custom_trigger_tooltip = { tooltip = LAT26_policy_free_press_government_tt has_government = democratic }
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			cancel = { NOT = { has_government = democratic } }
 			modifier = {
 				research_speed_factor = 0.03
 				political_power_gain = -0.07
 			}
 		}
-
 		LAT26_policy_controlled_press = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_reserve_divisions
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+				custom_trigger_tooltip = { tooltip = LAT26_policy_controlled_press_government_tt NOT = { has_government = democratic } }
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			cancel = { has_government = democratic }
 			modifier = {
 				political_power_gain = 0.08
 				research_speed_factor = -0.03
 			}
 		}
+	}
 
+	LAT26_law_civilian_policing = {
+		law = yes
+		use_list_view = yes
 		LAT26_policy_civilian_policing = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_reserve_divisions
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				stability_factor = 0.03
 				resistance_growth = 0.05
 			}
 		}
-
 		LAT26_policy_central_policing = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_reserve_divisions
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+				custom_trigger_tooltip = { tooltip = LAT26_policy_central_policing_government_tt NOT = { has_government = democratic } }
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			cancel = { has_government = democratic }
 			modifier = {
 				resistance_growth = -0.08
 				stability_factor = -0.04
 			}
 		}
+	}
 
+	LAT26_law_residence_citizenship = {
+		law = yes
+		use_list_view = yes
 		LAT26_policy_residence_citizenship = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_reserve_divisions
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+				custom_trigger_tooltip = { tooltip = LAT26_policy_residence_citizenship_government_tt has_government = democratic }
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			cancel = { NOT = { has_government = democratic } }
 			modifier = {
 				compliance_growth = 0.04
 				political_power_gain = -0.07
 			}
 		}
-
 		LAT26_policy_restrictive_citizenship = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_reserve_divisions
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				political_power_gain = 0.06
 				compliance_growth = -0.03
 			}
 		}
+	}
 
+	LAT26_law_local_languages = {
+		law = yes
+		use_list_view = yes
 		LAT26_policy_local_languages = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_reserve_divisions
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				stability_factor = 0.03
 				political_power_gain = -0.05
 			}
 		}
-
 		LAT26_policy_single_language = {
-			picture = generic_consumer_goods
-			allowed = { always = no }
+			picture = generic_reserve_divisions
+			allowed = { original_tag = LAT }
 			allowed_civil_war = { always = no }
+			cost = 25
 			removal_cost = -1
+			cancel_if_invalid = no
+			available = {
+				LAT26_afford_40 = yes
+				custom_trigger_tooltip = {
+					tooltip = LAT26_law_cooldown_tt
+					NOT = { has_country_flag = LAT26_law_cooldown }
+				}
+			}
+			on_add = { LAT26_enact_government_law = yes }
+			ai_will_do = { factor = 0 }
 			modifier = {
 				political_power_gain = 0.05
 				stability_factor = -0.03
 			}
 		}
-
 	}
+
 }

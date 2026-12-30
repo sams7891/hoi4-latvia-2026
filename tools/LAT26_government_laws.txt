@@ -1,0 +1,30 @@
+idea_categories = {
+	LAT26_military_laws = {
+		slot = LAT26_law_adult_service
+		slot = LAT26_law_short_terms
+		slot = LAT26_law_men_only
+		slot = LAT26_law_strict_fitness
+		slot = LAT26_law_active_reserves
+		ledger = civilian
+		cost = 25
+		removal_cost = -1
+	}
+	LAT26_economy_laws = {
+		slot = LAT26_law_lower_taxes
+		slot = LAT26_law_open_trade
+		slot = LAT26_law_basic_welfare
+		slot = LAT26_law_limited_budget
+		ledger = civilian
+		cost = 25
+		removal_cost = -1
+	}
+	LAT26_society_laws = {
+		slot = LAT26_law_free_press
+		slot = LAT26_law_civilian_policing
+		slot = LAT26_law_residence_citizenship
+		slot = LAT26_law_local_languages
+		ledger = civilian
+		cost = 25
+		removal_cost = -1
+	}
+}

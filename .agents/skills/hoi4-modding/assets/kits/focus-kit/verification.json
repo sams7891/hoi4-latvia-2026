@@ -1,0 +1,28 @@
+{
+  "target_contract": "HOI4 1.20.1.0 (Operation Postern)",
+  "method": "Structural lint via scripts/validate.py incl. focus rules; patterns sourced from vanilla germany.txt and claims register",
+  "checks": [
+    {
+      "tool": "python tools/validate.py skills/hoi4-modding/assets/kits/focus-kit",
+      "result": "0 errors, 1 warning (unknown-idea-reference: mymod_rearm_idea not defined in mod or vanilla; placeholder token the user replaces; focus rules active: prerequisites, bidirectional mutual exclusion, grid overlap)"
+    },
+    {
+      "tool": "claims-register.md",
+      "result": "focus-tree-placement, focus-fields, mutual-exclusive-both rows verified 2026-10-30; focus-cost-weeks, focus-tree-selection rows verified 2026-11-17 (claims-register.md Checked dates)"
+    },
+    {
+      "tool": "python tools/validate.py skills/hoi4-modding/assets/kits/focus-kit --data extracted/1.20.1.0 --game-dir <install>",
+      "result": "0 errors, 1 warning (unknown-idea-reference: mymod_rearm_idea placeholder) \u2014 focus rules (prereq/bidirectional ME/overlap) + sprite names vs real game gfx + loc BOM; tree selection matches vanilla factor=0 pattern"
+    }
+  ],
+  "native_game_tested": false,
+  "not_established": [
+    "tree rendering position relative to vanilla branches",
+    "ai_will_do weighting in live AI play"
+  ],
+  "external_inputs": [
+    "User's mod namespace (replace `mymod`)",
+    "Owning country tag (modifier in the tree's country block)"
+  ],
+  "static_verified_against": "1.20.1.0 install, 2026-12-11"
+}

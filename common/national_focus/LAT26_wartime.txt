@@ -1,4 +1,4 @@
-shared_focus = {
+joint_focus = {
 	id = LAT26_foreign_missions
 	icon = GFX_goal_generic_trade
 	x = 18
@@ -10,12 +10,12 @@ shared_focus = {
 	cancel_if_invalid = yes
 	continue_if_invalid = no
 	ai_will_do = { factor = 2 }
-	completion_reward = {
+	completion_reward_joint_originator = {
 		add_political_power = 15
 	}
 }
 
-shared_focus = {
+joint_focus = {
 	id = LAT26_nordic_loan
 	icon = GFX_goal_generic_trade
 	x = 13
@@ -30,7 +30,7 @@ shared_focus = {
 	cancel_if_invalid = yes
 	continue_if_invalid = no
 	ai_will_do = { factor = 2 }
-	completion_reward = {
+	completion_reward_joint_originator = {
 		if = {
 			limit = { NOT = { has_global_flag = LAT26_claimed_nordic_loan } }
 			set_global_flag = LAT26_claimed_nordic_loan
@@ -42,7 +42,7 @@ shared_focus = {
 	}
 }
 
-shared_focus = {
+joint_focus = {
 	id = LAT26_polish_stock
 	icon = GFX_goal_generic_trade
 	x = 15
@@ -57,7 +57,7 @@ shared_focus = {
 	cancel_if_invalid = yes
 	continue_if_invalid = no
 	ai_will_do = { factor = 2 }
-	completion_reward = {
+	completion_reward_joint_originator = {
 		if = {
 			limit = { NOT = { has_global_flag = LAT26_claimed_polish_stock } }
 			set_global_flag = LAT26_claimed_polish_stock
@@ -67,7 +67,7 @@ shared_focus = {
 	}
 }
 
-shared_focus = {
+joint_focus = {
 	id = LAT26_us_intelligence
 	icon = GFX_goal_generic_trade
 	x = 17
@@ -82,7 +82,7 @@ shared_focus = {
 	cancel_if_invalid = yes
 	continue_if_invalid = no
 	ai_will_do = { factor = 2 }
-	completion_reward = {
+	completion_reward_joint_originator = {
 		if = {
 			limit = { NOT = { has_global_flag = LAT26_claimed_us_intelligence } }
 			set_global_flag = LAT26_claimed_us_intelligence
@@ -91,7 +91,7 @@ shared_focus = {
 	}
 }
 
-shared_focus = {
+joint_focus = {
 	id = LAT26_eu_rebuilding
 	icon = GFX_goal_generic_trade
 	x = 19
@@ -106,7 +106,7 @@ shared_focus = {
 	cancel_if_invalid = yes
 	continue_if_invalid = no
 	ai_will_do = { factor = 2 }
-	completion_reward = {
+	completion_reward_joint_originator = {
 		if = {
 			limit = { NOT = { has_global_flag = LAT26_claimed_eu_rebuilding } }
 			set_global_flag = LAT26_claimed_eu_rebuilding
@@ -117,7 +117,7 @@ shared_focus = {
 	}
 }
 
-shared_focus = {
+joint_focus = {
 	id = LAT26_china_investment
 	icon = GFX_goal_generic_trade
 	x = 21
@@ -133,7 +133,7 @@ shared_focus = {
 	cancel_if_invalid = yes
 	continue_if_invalid = no
 	ai_will_do = { factor = 2 }
-	completion_reward = {
+	completion_reward_joint_originator = {
 		if = {
 			limit = { NOT = { has_global_flag = LAT26_claimed_china_investment } }
 			set_global_flag = LAT26_claimed_china_investment
@@ -145,7 +145,7 @@ shared_focus = {
 	}
 }
 
-shared_focus = {
+joint_focus = {
 	id = LAT26_foreign_brokers
 	icon = GFX_goal_generic_trade
 	x = 23
@@ -159,7 +159,7 @@ shared_focus = {
 	cancel_if_invalid = yes
 	continue_if_invalid = no
 	ai_will_do = { factor = 2 }
-	completion_reward = {
+	completion_reward_joint_originator = {
 		if = {
 			limit = { NOT = { has_global_flag = LAT26_claimed_foreign_brokers } }
 			set_global_flag = LAT26_claimed_foreign_brokers
